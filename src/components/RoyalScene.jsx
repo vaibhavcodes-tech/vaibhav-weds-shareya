@@ -374,12 +374,27 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               {WEDDING_TEXT.hindiTitle}
             </h1>
 
-            <p
-              className="font-serif-royal mt-0.5 text-[1.45rem] font-semibold tracking-[0.12em] text-[#FCE6AA] sm:text-[1.72rem]"
+            <div
+              className="font-en mt-0.5 flex items-center justify-center gap-2 text-[1.28rem] font-semibold tracking-[0.12em] text-[#FCE6AA] sm:text-[1.52rem]"
               style={{ filter: 'drop-shadow(0 3px 12px rgba(0,0,0,0.98))' }}
             >
-              Vaibhav <span className="mx-0.5 text-[1.08rem] italic font-medium text-[#E4BE6D] sm:text-[1.24rem]">weds</span> Shreya
-            </p>
+              <span>Vaibhav</span>
+              <motion.span
+                aria-hidden="true"
+                className="inline-flex items-center justify-center"
+                animate={{ scale: [1, 1.18, 1] }}
+                transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 text-[#F6C867] drop-shadow-[0_0_8px_rgba(246,200,103,0.85)] sm:h-[18px] sm:w-[18px]"
+                  fill="currentColor"
+                >
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </motion.span>
+              <span>Shreya</span>
+            </div>
           </motion.div>
 
           {/* Wordless golden touch-ripple hint & full-entrance tap target (tap ANYWHERE to open!) */}
@@ -602,7 +617,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               {WEDDING_TEXT.ganpatiShlokaLine2}
             </p>
 
-            <p className="font-serif-royal mt-1.5 text-[0.98rem] font-semibold italic tracking-[0.06em] text-[#F4D588] drop-shadow-[0_2px_8px_rgba(0,0,0,0.96)] sm:text-[1.12rem]">
+            <p className="font-en mt-1.5 text-[0.94rem] font-medium italic tracking-[0.04em] text-[#F4D588] drop-shadow-[0_2px_8px_rgba(0,0,0,0.96)] sm:text-[1.06rem]">
               {WEDDING_TEXT.ganpatiSubtitle}
             </p>
           </motion.div>
