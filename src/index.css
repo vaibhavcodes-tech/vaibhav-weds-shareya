@@ -37,12 +37,18 @@
     font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   }
 
+  .font-script {
+    font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+    padding: 0.18em 0.3em 0.24em;
+    margin: -0.18em -0.3em -0.24em;
+  }
+
   .font-serif-royal {
     font-family: 'Cormorant Garamond', Georgia, serif;
   }
 
   .font-hindi {
-    font-family: 'Noto Serif Devanagari', 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Tiro Devanagari Hindi', 'Cormorant Garamond', Georgia, serif;
   }
 
   .font-gujarati {
