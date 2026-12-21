@@ -2,12 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import RoyalAtmosphere from './components/RoyalAtmosphere';
 import RoyalScene from './components/RoyalScene';
-import { templeAudio } from './utils/templeAudio';
 
 export default function App() {
-  // Smooth movie-like sequence:
-  // 'closed' (full door + small TAP TO OPEN + 3D family group along bottom)
-  // -> 'opening' -> 'entering' -> 'mandir' ('arrive' -> 'diya' -> 'pray' -> 'clap')
+  // Smooth movie-like sequence (silent for now; sound will be added later):
+  // 'closed' -> 'opening' -> 'entering' -> 'mandir' ('arrive' -> 'diya' -> 'pray' -> 'clap')
   const [phase, setPhase] = useState('closed');
   const [mandirStage, setMandirStage] = useState('arrive');
   const timersRef = useRef([]);
@@ -20,14 +18,12 @@ export default function App() {
   useEffect(() => {
     return () => {
       clearTimers();
-      templeAudio.stop();
     };
   }, []);
 
   const handleOpenDoor = () => {
     if (phase !== 'closed') return;
     clearTimers();
-    templeAudio.startDarshanAmbience();
     setPhase('opening');
 
     // Smooth dolly-in straight through the open scalloped doorway
@@ -42,11 +38,10 @@ export default function App() {
       window.setTimeout(() => {
         setPhase('mandir');
         setMandirStage('arrive');
-        templeAudio.playTempleBell(587.33, 0.28);
       }, 4550)
     );
 
-    // Deep Pragatya across real clay rangoli diyas after family walks up to Ganpati Bappa
+    // Deep Pragatya across real clay rangoli diyas
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('diya');
@@ -57,25 +52,21 @@ export default function App() {
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('pray');
-        templeAudio.playTempleBell(659.25, 0.24);
       }, 10200)
     );
 
-    // Joyful rhythmic clapping aarti
+    // Joyful glowing finale
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('clap');
-        templeAudio.startAartiClaps();
       }, 13400)
     );
   };
 
   const handleReplay = () => {
     clearTimers();
-    templeAudio.stopAartiClaps();
     setPhase('closed');
     setMandirStage('arrive');
-    templeAudio.playTempleBell(523.25, 0.2);
   };
 
   return (

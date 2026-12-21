@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { templeAudio } from '../utils/templeAudio';
 
 /**
  * Interactive sculpted antique-brass Indian Mandir Ghant (hanging temple bell):
  * - Hangs from the top ceiling on a brass link chain
  * - Sways gently left & right continuously
- * - Tapping/clicking rings a real resonant mandir ghant sound, swings wide with damped physics,
- *   and radiates expanding golden sound-wave rings!
+ * - Tapping/clicking swings wide with damped physics & golden ripple rings (sound disabled for now)
  */
 export default function TempleBell({ className = '' }) {
   const [ringCount, setRingCount] = useState(0);
@@ -15,7 +13,6 @@ export default function TempleBell({ className = '' }) {
   const handleRing = (e) => {
     e.stopPropagation();
     setRingCount((n) => n + 1);
-    templeAudio.playMandirBell();
   };
 
   return (
