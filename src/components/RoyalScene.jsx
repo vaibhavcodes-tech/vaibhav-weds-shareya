@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Sparkles } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import palaceCutout from '../assets/palace-3d-cutout.webp';
 import door3d from '../assets/door-3d.jpg';
 import mandir3d from '../assets/mandir-3d.jpg';
@@ -10,18 +10,18 @@ import TempleBell from './TempleBell';
 
 /** Exact measured coordinates of the 5 visible real clay diyas encircling the rangoli */
 const RANGOLI_DIYAS = [
-  { id: 1, x: '14.0%', y: '69.9%', size: 24 },
-  { id: 2, x: '27.8%', y: '66.8%', size: 24 },
-  { id: 3, x: '50.0%', y: '65.9%', size: 27 },
-  { id: 4, x: '72.1%', y: '66.8%', size: 24 },
-  { id: 5, x: '85.9%', y: '69.9%', size: 24 },
+  { id: 1, x: '14.0%', y: '69.9%', size: 22 },
+  { id: 2, x: '27.8%', y: '66.8%', size: 22 },
+  { id: 3, x: '50.0%', y: '65.9%', size: 25 },
+  { id: 4, x: '72.1%', y: '66.8%', size: 22 },
+  { id: 5, x: '85.9%', y: '69.9%', size: 22 },
 ];
 
 const MANDIR_LAMPS = [
-  { x: '5.5%', y: '30.5%', w: 54 },
-  { x: '94.5%', y: '30.5%', w: 54 },
-  { x: '15.5%', y: '49.1%', w: 86 },
-  { x: '84.5%', y: '49.1%', w: 86 },
+  { x: '5.5%', y: '30.5%', w: 50 },
+  { x: '94.5%', y: '30.5%', w: 50 },
+  { x: '15.5%', y: '49.1%', w: 80 },
+  { x: '84.5%', y: '49.1%', w: 80 },
 ];
 
 const PALACE_LIGHTS = [
@@ -45,20 +45,20 @@ function LiveFlameGlow({ x, y, size = 24, lit = true, delay = 0 }) {
     <motion.div
       aria-hidden="true"
       className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2"
-      style={{ left: x, top: y, width: `${size * 2.2}px`, height: `${size * 2.2}px` }}
+      style={{ left: x, top: y, width: `${size * 2.1}px`, height: `${size * 2.1}px` }}
       initial={{ opacity: 0, scale: 0.35 }}
       animate={
         lit
-          ? { opacity: [0.6, 0.98, 0.68, 1, 0.6], scale: [0.92, 1.16, 0.98, 1.12, 0.92] }
+          ? { opacity: [0.55, 0.96, 0.65, 1, 0.55], scale: [0.92, 1.14, 0.98, 1.1, 0.92] }
           : { opacity: 0, scale: 0.35 }
       }
-      transition={{ duration: 1.8, repeat: lit ? Infinity : 0, delay, ease: 'easeInOut' }}
+      transition={{ duration: 1.9, repeat: lit ? Infinity : 0, delay, ease: 'easeInOut' }}
     >
       <div
         className="h-full w-full rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,248,200,0.92) 0%, rgba(255,190,64,0.48) 38%, rgba(235,120,20,0) 72%)',
+            'radial-gradient(circle, rgba(255,248,200,0.9) 0%, rgba(255,190,64,0.44) 38%, rgba(235,120,20,0) 72%)',
           mixBlendMode: 'screen',
         }}
       />
@@ -75,23 +75,19 @@ function IncenseWisp({ left, bottom, delay = 0 }) {
         left,
         bottom,
         background:
-          'linear-gradient(to top, rgba(255,246,225,0.22) 0%, rgba(255,235,195,0.08) 60%, transparent 100%)',
+          'linear-gradient(to top, rgba(255,246,225,0.2) 0%, rgba(255,235,195,0.07) 60%, transparent 100%)',
       }}
       animate={{
         y: [0, -54, -96],
         x: [0, 8, -6],
-        opacity: [0, 0.55, 0],
+        opacity: [0, 0.5, 0],
         scaleX: [0.8, 1.3, 1.7],
       }}
-      transition={{ duration: 5.4, repeat: Infinity, delay, ease: 'easeInOut' }}
+      transition={{ duration: 5.6, repeat: Infinity, delay, ease: 'easeInOut' }}
     />
   );
 }
 
-/**
- * Pixel-aligned slot inside Vaibhav's tilted ornate gold marigold-garlanded frame.
- * Automatically renders `/family/arvindbhai.jpg` if added to `public/family/arvindbhai.jpg`.
- */
 function FatherFrameEmblem({ fatherPhoto }) {
   return (
     <div
@@ -133,13 +129,12 @@ function FatherFrameEmblem({ fatherPhoto }) {
 }
 
 /**
- * Refined royal wedding film sequence:
- * - Royal calligraphy font pairing (Tiro Devanagari Hindi + Great Vibes + Cormorant Garamond)
- * - No bulky pill boxes around title or Tap to Open
- * - Unified 3D family group anchored flush at bottom (legs/feet start at very bottom with clean left/right space)
- * - Smooth rich maroon gradient grounding the feet & keeping bottom Gujarati text ultra crisp
- * - Inside Ganpati Mandir: ONLY the temple, Ganpati Bappa, interactive swinging Mandir Ghant,
- *   swaying golden rays, rising incense, and real clay rangoli diyas lighting up one by one!
+ * Seamless one-take royal wedding animation:
+ * 1. closed   -> Full palace gate, unified 3D family flush at bottom, clean calligraphy titles & Tap to Open
+ * 2. opening  -> Family gently fades down ONCE (never reappears twice!) as 3D carved wooden doors swing wide
+ * 3. entering -> Buttery-smooth camera dolly-zoom glides directly through the open scalloped archway into the mandir
+ * 4. mandir   -> Pure Ganpati Darshan: ZERO text overlapping murti, temple pillars, or rangoli!
+ *                Compact Mandir Ghant at top, Ganpati Bappa & rangoli 100% open, all sacred text cleanly on bottom floor.
  */
 export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay }) {
   const [litCount, setLitCount] = useState(0);
@@ -165,8 +160,8 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
   }, []);
 
   useEffect(() => {
-    if (!isDiya && !isPray && !isClap) {
-      if (!isMandir) setLitCount(0);
+    if (!isMandir) {
+      setLitCount(0);
       return;
     }
     if (isPray || isClap) {
@@ -175,18 +170,10 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
     }
     const timers = [];
     for (let i = 1; i <= RANGOLI_DIYAS.length; i++) {
-      timers.push(window.setTimeout(() => setLitCount(i), 520 + i * 340));
+      timers.push(window.setTimeout(() => setLitCount(i), 500 + i * 320));
     }
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [isMandir, isDiya, isPray, isClap]);
-
-  const mandirBanner = isDiya
-    ? WEDDING_TEXT.deepPragatyaLabel
-    : isPray
-      ? WEDDING_TEXT.prayLabel
-      : isClap
-        ? WEDDING_TEXT.clapLabel
-        : 'Sacred Darshan';
 
   return (
     <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#140307]">
@@ -206,36 +193,36 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
         style={{ aspectRatio: '9 / 16', maxHeight: '100dvh' }}
       >
         {/* ============================================================== */}
-        {/* LAYER A: RAJWADI PALACE + SWINGING DOOR + FLUSH BOTTOM FAMILY   */}
+        {/* LAYER A: RAJWADI PALACE + DOORS (SMOOTH SINGLE CAMERA DOLLY-IN) */}
         {/* ============================================================== */}
         <motion.div
           className="absolute inset-0 z-20 overflow-hidden"
-          style={{ transformOrigin: '50% 62%' }}
+          style={{ transformOrigin: '50% 65.5%' }}
           animate={
             isMandir
-              ? { scale: 3.55, opacity: 0, pointerEvents: 'none' }
+              ? { scale: 3.9, opacity: 0, pointerEvents: 'none' }
               : isEntering
-                ? { scale: 2.35, opacity: 0.72 }
+                ? { scale: 3.4, opacity: 0.15 }
                 : isOpening
-                  ? { scale: 1.07, opacity: 1 }
+                  ? { scale: 1.1, opacity: 1 }
                   : { scale: 1, opacity: 1 }
           }
           transition={
             isMandir
-              ? { duration: 1.25, ease: [0.45, 0.05, 0.55, 0.95] }
+              ? { duration: 0.8, ease: [0.45, 0.05, 0.55, 0.95] }
               : isEntering
-                ? { duration: 2.0, ease: [0.36, 0.04, 0.55, 0.95] }
-                : { duration: 1.75, ease: [0.22, 1, 0.36, 1] }
+                ? { duration: 2.15, ease: [0.4, 0.0, 0.2, 1] }
+                : { duration: 1.55, ease: [0.22, 1, 0.36, 1] }
           }
         >
-          {/* Inner glowing Ganpati Mandir glimpsed through open doorway */}
+          {/* Inner glowing Ganpati Mandir visible directly inside the open scalloped arch */}
           <motion.div
             className="absolute overflow-hidden bg-[#1C0409]"
             style={{ left: '36.4%', top: '51.8%', width: '27.2%', height: '26.6%' }}
             animate={{
-              filter: isOpening || isEntering ? 'brightness(1.24)' : 'brightness(0.4)',
+              filter: isOpening || isEntering ? 'brightness(1.22)' : 'brightness(0.4)',
             }}
-            transition={{ duration: 1.25 }}
+            transition={{ duration: 1.15 }}
           >
             <img
               src={mandir3d}
@@ -245,12 +232,12 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             />
             <motion.div
               aria-hidden="true"
-              animate={{ opacity: isOpening ? 0.65 : isEntering ? 0.94 : 0 }}
-              transition={{ duration: 1.0 }}
+              animate={{ opacity: isOpening ? 0.55 : isEntering ? 0.9 : 0 }}
+              transition={{ duration: 0.9 }}
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(ellipse at 50% 48%, rgba(255,244,196,0.78) 0%, rgba(242,188,78,0.34) 52%, transparent 82%)',
+                  'radial-gradient(ellipse at 50% 48%, rgba(255,244,196,0.72) 0%, rgba(242,188,78,0.28) 52%, transparent 82%)',
               }}
             />
           </motion.div>
@@ -269,7 +256,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             <motion.div
               initial={{ rotateY: 0 }}
               animate={{ rotateY: isOpening || isEntering || isMandir ? -112 : 0 }}
-              transition={{ duration: 1.85, ease: [0.32, 0.04, 0.24, 1] }}
+              transition={{ duration: 1.75, ease: [0.32, 0.04, 0.24, 1] }}
               className="absolute top-0 left-0 h-full w-1/2 overflow-hidden"
               style={{
                 transformOrigin: 'left center',
@@ -295,7 +282,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             <motion.div
               initial={{ rotateY: 0 }}
               animate={{ rotateY: isOpening || isEntering || isMandir ? 112 : 0 }}
-              transition={{ duration: 1.85, ease: [0.32, 0.04, 0.24, 1] }}
+              transition={{ duration: 1.75, ease: [0.32, 0.04, 0.24, 1] }}
               className="absolute top-0 right-0 h-full w-1/2 overflow-hidden"
               style={{
                 transformOrigin: 'right center',
@@ -327,10 +314,10 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                   'linear-gradient(to right, transparent, rgba(255,244,196,0.95), transparent)',
               }}
               animate={{
-                opacity: isOpening ? [0, 0.95, 0.4] : 0,
+                opacity: isOpening ? [0, 0.9, 0.35] : 0,
                 scaleX: isOpening ? [0.2, 2.2, 3.6] : 0.2,
               }}
-              transition={{ duration: 1.6, ease: 'easeOut' }}
+              transition={{ duration: 1.5, ease: 'easeOut' }}
             />
           </div>
 
@@ -359,22 +346,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             <LiveFlameGlow key={i} x={l.x} y={l.y} size={l.w / 2} lit delay={i * 0.3} />
           ))}
 
-          {/* Soft golden light spill onto steps when open */}
-          <motion.div
-            aria-hidden="true"
-            animate={{
-              opacity: isOpening || isEntering ? 0.85 : 0,
-              scaleY: isOpening || isEntering ? 1 : 0.4,
-            }}
-            transition={{ duration: 1.15 }}
-            className="pointer-events-none absolute inset-x-[18%] bottom-[8%] z-20 h-[24%] origin-top rounded-b-full blur-xl"
-            style={{
-              background:
-                'radial-gradient(ellipse at 50% 0%, rgba(255,224,132,0.88) 0%, rgba(224,148,42,0.3) 56%, transparent 82%)',
-            }}
-          />
-
-          {/* Deep sky gradient behind the royal calligraphic titles (NO boxy borders!) */}
+          {/* Top sky vignette behind calligraphy titles */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[25%]"
@@ -384,10 +356,10 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             }}
           />
 
-          {/* TOP ROYAL CALLIGRAPHY HEADER (borderless, crisp, premium!) */}
+          {/* TOP ROYAL CALLIGRAPHY HEADER (fades gently when zooming in) */}
           <motion.div
-            animate={{ opacity: isEntering ? 0 : 1, y: isEntering ? -16 : 0 }}
-            transition={{ duration: 0.7 }}
+            animate={{ opacity: isClosed ? 1 : 0, y: isClosed ? 0 : -14 }}
+            transition={{ duration: 0.55 }}
             className="pointer-events-none absolute inset-x-0 top-[2.8%] z-30 flex flex-col items-center px-5 text-center"
           >
             <div className="mb-1 flex items-center gap-2.5">
@@ -404,14 +376,18 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             </h1>
 
             <p
-              className="font-script text-royal-gold -mt-0.5 text-[2.1rem] leading-[1.32] px-4 sm:text-[2.5rem]"
+              className="font-script text-royal-gold -mt-0.5 px-4 text-[2.1rem] leading-[1.32] sm:text-[2.5rem]"
               style={{ filter: 'drop-shadow(0 3px 10px rgba(0,0,0,0.96))' }}
             >
-              Vaibhav <span className="font-serif-royal mx-0.5 text-[1.15rem] italic tracking-wider text-[#FFE8A8] sm:text-[1.35rem]">weds</span> Shreya
+              Vaibhav{' '}
+              <span className="font-serif-royal mx-0.5 text-[1.15rem] italic tracking-wider text-[#FFE8A8] sm:text-[1.35rem]">
+                weds
+              </span>{' '}
+              Shreya
             </p>
           </motion.div>
 
-          {/* Clean, borderless royal shimmer ◆ Tap to Open ◆ right inside the carved wooden arch */}
+          {/* Clean, borderless royal shimmer ◆ Tap to Open ◆ */}
           <AnimatePresence>
             {isClosed && (
               <motion.div
@@ -419,9 +395,8 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.4 }}
+                transition={{ duration: 0.35 }}
               >
-                {/* Invisible full-door tap area */}
                 <button
                   type="button"
                   onClick={onOpenDoor}
@@ -430,17 +405,13 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                   style={{ left: '34%', top: '48%', width: '32%', height: '24%' }}
                 />
 
-                {/* Sleek, delicate, borderless golden calligraphy tap prompt */}
                 <motion.button
                   type="button"
                   onClick={onOpenDoor}
-                  animate={{ opacity: [0.78, 1, 0.78], y: [0, -2, 0] }}
+                  animate={{ opacity: [0.8, 1, 0.8], y: [0, -2, 0] }}
                   transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute left-1/2 z-40 inline-flex -translate-x-1/2 cursor-pointer touch-manipulation select-none items-center gap-2 rounded-full bg-[#1C0409]/58 px-4 py-1 backdrop-blur-[3px] transition hover:bg-[#2C060F]/75 active:scale-95"
-                  style={{
-                    top: '56.2%',
-                    boxShadow: '0 4px 16px rgba(0,0,0,0.6)',
-                  }}
+                  className="absolute left-1/2 z-40 inline-flex -translate-x-1/2 cursor-pointer touch-manipulation select-none items-center gap-2 rounded-full bg-[#1C0409]/60 px-4 py-1 backdrop-blur-[3px] transition hover:bg-[#2C060F]/78 active:scale-95"
+                  style={{ top: '56.2%', boxShadow: '0 4px 16px rgba(0,0,0,0.6)' }}
                 >
                   <span className="h-1 w-1 rotate-45 bg-[#FFE396]" />
                   <span className="font-serif-royal whitespace-nowrap text-[0.95rem] font-semibold italic tracking-[0.14em] text-[#FFF3CE] sm:text-[1.06rem]">
@@ -452,24 +423,18 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             )}
           </AnimatePresence>
 
-          {/* === ONE UNIFIED 3D FAMILY GROUP — FLUSH AT VERY BOTTOM WITH EVEN L/R SPACE === */}
+          {/* Unified 3D family group — fades cleanly away ONCE on tap so it NEVER shows twice! */}
           <motion.div
-            className="pointer-events-none absolute left-1/2 z-30 w-[86%] origin-bottom -translate-x-1/2 px-1"
+            className="pointer-events-none absolute left-1/2 bottom-0 z-30 w-[86%] origin-bottom -translate-x-1/2 px-1"
             animate={
-              isEntering
-                ? { bottom: '18%', scale: 0.56, opacity: 0 }
-                : isOpening
-                  ? { bottom: '0%', scale: 1.04, opacity: 1, y: [0, -3, 0] }
-                  : { bottom: '0%', scale: 1, opacity: 1, y: [0, -2, 0] }
+              isClosed
+                ? { opacity: 1, y: [0, -2, 0] }
+                : { opacity: 0, y: 24 }
             }
             transition={
-              isEntering
-                ? { duration: 1.55, ease: [0.35, 0.05, 0.65, 0.95] }
-                : {
-                    duration: 1.0,
-                    ease: [0.22, 1, 0.36, 1],
-                    y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut' },
-                  }
+              isClosed
+                ? { opacity: { duration: 0.5 }, y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut' } }
+                : { duration: 0.55, ease: 'easeOut' }
             }
           >
             <div className="relative">
@@ -486,7 +451,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             </div>
           </motion.div>
 
-          {/* Smooth rich royal maroon bottom gradient framing legs/feet seamlessly & lifting bottom text! */}
+          {/* Smooth rich bottom gradient framing feet & bottom welcome line */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[21%]"
@@ -496,45 +461,28 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             }}
           />
 
-          {/* Crisp bottom Gujarati welcome line / Namaste welcome over the smooth gradient */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-[2.6%] z-40 flex flex-col items-center px-5 text-center">
-            <AnimatePresence mode="wait">
-              {isClosed ? (
-                <motion.p
-                  key="guj-welcome"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="font-gujarati max-w-[380px] text-[12px] leading-relaxed font-medium text-[#FFF3D4] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[13.5px]"
-                >
-                  {WEDDING_TEXT.gujaratiWelcome}
-                </motion.p>
-              ) : isOpening ? (
-                <motion.p
-                  key="eng-welcome"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="font-script text-[1.85rem] leading-[1.2] text-[#FFF1C8] drop-shadow-[0_2px_12px_rgba(0,0,0,0.98)] sm:text-[2.1rem]"
-                >
-                  Namaste &bull; Welcome to Our Home
-                </motion.p>
-              ) : null}
-            </AnimatePresence>
-          </div>
+          <motion.div
+            animate={{ opacity: isClosed ? 1 : 0 }}
+            transition={{ duration: 0.4 }}
+            className="pointer-events-none absolute inset-x-0 bottom-[2.6%] z-40 flex flex-col items-center px-5 text-center"
+          >
+            <p className="font-gujarati max-w-[380px] text-[12px] leading-relaxed font-medium text-[#FFF3D4] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[13.5px]">
+              {WEDDING_TEXT.gujaratiWelcome}
+            </p>
+          </motion.div>
         </motion.div>
 
         {/* ============================================================== */}
-        {/* LAYER B: PURE ANIMATED GANPATI MANDIR (TEMPLE ONLY — NO FAMILY) */}
+        {/* LAYER B: PURE GANPATI MANDIR — ZERO OVERLAP OVER MURTI/RANGOLI  */}
         {/* ============================================================== */}
         <motion.div
           className="absolute inset-0 z-10 overflow-hidden"
-          initial={{ opacity: 0, scale: 1.12 }}
+          initial={{ opacity: 0, scale: 1.18 }}
           animate={{
-            opacity: isMandir ? 1 : 0,
-            scale: isMandir ? 1 : 1.12,
+            opacity: isMandir || isEntering ? 1 : 0,
+            scale: isMandir ? 1 : isEntering ? 1.1 : 1.18,
           }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: isMandir ? 1.65 : 2.15, ease: [0.22, 1, 0.36, 1] }}
         >
           <img
             src={mandir3d}
@@ -543,38 +491,26 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             draggable={false}
           />
 
-          {/* Swaying diagonal golden sunbeams */}
+          {/* Subtle swaying golden sunbeam */}
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute -top-[10%] left-[8%] h-[78%] w-[52%] origin-top -rotate-12 blur-2xl"
             style={{
               background:
-                'linear-gradient(180deg, rgba(255,238,175,0.38) 0%, rgba(255,204,96,0.1) 58%, transparent 100%)',
+                'linear-gradient(180deg, rgba(255,238,175,0.34) 0%, rgba(255,204,96,0.08) 58%, transparent 100%)',
               mixBlendMode: 'screen',
             }}
-            animate={{ opacity: [0.35, 0.72, 0.35], rotate: [-14, -9, -14] }}
+            animate={{ opacity: [0.32, 0.65, 0.32], rotate: [-14, -9, -14] }}
             transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
           />
 
-          {/* Slowly rotating sacred mandala halo ring */}
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[20%] left-1/2 h-[34%] w-[60%] -translate-x-1/2 rounded-full border border-dashed border-[#FFE89C]/35"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-            style={{
-              boxShadow: 'inset 0 0 36px rgba(255,220,120,0.22), 0 0 42px rgba(255,205,92,0.18)',
-            }}
-          />
-
-          {/* Breathing divine halo */}
+          {/* Soft breathing divine halo behind Ganpati Bappa (NO dashed ring crossing temple!) */}
           <div
             aria-hidden="true"
-            className="divine-glow-breathe pointer-events-none absolute top-[20%] left-1/2 h-[44%] w-[86%] -translate-x-1/2 rounded-full"
+            className="divine-glow-breathe pointer-events-none absolute top-[20%] left-1/2 h-[42%] w-[80%] -translate-x-1/2 rounded-full"
             style={{
-              background: isClap
-                ? 'radial-gradient(circle, rgba(255,240,170,0.52) 0%, rgba(245,182,54,0.22) 45%, transparent 74%)'
-                : 'radial-gradient(circle, rgba(255,236,162,0.34) 0%, rgba(242,178,56,0.14) 44%, transparent 72%)',
+              background:
+                'radial-gradient(circle, rgba(255,238,168,0.34) 0%, rgba(242,178,56,0.12) 45%, transparent 74%)',
               mixBlendMode: 'screen',
             }}
           />
@@ -594,7 +530,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             </>
           )}
 
-          {/* LIVE DEEP PRAGATYA: glowing sparks gently ignite all 5 real clay rangoli diyas! */}
+          {/* Live Deep Pragatya lighting up the 5 real clay rangoli diyas */}
           {isDiya &&
             RANGOLI_DIYAS.map((d, idx) => (
               <motion.span
@@ -603,7 +539,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                 className="pointer-events-none absolute z-30 h-2 w-2 -translate-x-1/2 rounded-full bg-[#FFF2AC] shadow-[0_0_12px_#FFC83C]"
                 initial={{ left: '50%', top: '86%', opacity: 0, scale: 0.5 }}
                 animate={{ left: d.x, top: d.y, opacity: [0, 1, 0], scale: [0.5, 1.3, 0.4] }}
-                transition={{ duration: 0.9, delay: 0.1 + idx * 0.32, ease: 'easeOut' }}
+                transition={{ duration: 0.85, delay: 0.08 + idx * 0.3, ease: 'easeOut' }}
               />
             ))}
           {RANGOLI_DIYAS.map((d, idx) => (
@@ -617,77 +553,52 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             />
           ))}
 
-          {/* Top & bottom serene marble vignettes */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[25%]"
-            style={{
-              background:
-                'linear-gradient(to bottom, rgba(22, 4, 8, 0.85) 0%, rgba(30, 6, 10, 0.4) 56%, transparent 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%]"
-            style={{
-              background:
-                'linear-gradient(to top, rgba(16, 2, 6, 0.94) 0%, rgba(30, 6, 12, 0.45) 54%, transparent 100%)',
-            }}
-          />
-
-          {/* Interactive Hanging Brass Mandir Ghant */}
+          {/* Compact swinging brass Mandir Ghant hanging cleanly inside top archway (above crown!) */}
           {isMandir && <TempleBell />}
 
-          {/* Sacred Top Invocations */}
-          <motion.div
-            animate={{ opacity: isMandir ? 1 : 0, y: isMandir ? 0 : -14 }}
-            transition={{ duration: 0.9, delay: 0.35 }}
-            className="pointer-events-none absolute inset-x-0 top-[10.8%] z-20 flex flex-col items-center px-4 text-center"
-          >
-            <div className="mb-1 flex items-center gap-2 text-[#F5D688]">
-              <Sparkles className="h-3 w-3" />
-              <span className="h-px w-8 bg-gradient-to-r from-[#F5D688] to-transparent" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#FFF0BE]" />
-              <span className="h-px w-8 bg-gradient-to-l from-[#F5D688] to-transparent" />
-              <Sparkles className="h-3 w-3" />
-            </div>
-            <h2 className="font-hindi text-royal-gold-shimmer text-[2rem] leading-[1.28] sm:text-[2.45rem]">
-              {WEDDING_TEXT.ganpatiHindi}
-            </h2>
-            <p className="font-hindi text-royal-gold mt-0.5 text-[1.12rem] tracking-wide sm:text-[1.32rem]">
-              {WEDDING_TEXT.ganpatiMorya}
-            </p>
-            <AnimatePresence mode="wait">
-              {isMandir && (
-                <motion.p
-                  key={mandirStage}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.4 }}
-                  className="font-serif-royal mt-1.5 text-[1.02rem] italic tracking-wide text-[#FFF0C6] drop-shadow-[0_2px_8px_rgba(0,0,0,0.92)] sm:text-[1.12rem]"
-                >
-                  {mandirBanner}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </motion.div>
+          {/* Soft bottom gradient STRICTLY on the empty marble foreground below the rangoli (y = 78%..100%) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[24%]"
+            style={{
+              background:
+                'linear-gradient(to top, rgba(16, 2, 6, 0.96) 0%, rgba(28, 5, 11, 0.78) 54%, transparent 100%)',
+            }}
+          />
 
-          {/* Bottom Blessing & Replay (pure unobstructed temple & rangoli!) */}
+          {/* ALL SACRED TEXT PLACED CLEANLY ON THE EMPTY MARBLE FLOOR BELOW THE RANGOLI (ZERO OVERLAP!) */}
           <motion.div
             animate={{ opacity: isMandir ? 1 : 0, y: isMandir ? 0 : 14 }}
-            transition={{ duration: 0.85, delay: 0.6 }}
-            className="absolute inset-x-0 bottom-[3%] z-40 flex flex-col items-center gap-2.5 px-5 text-center"
+            transition={{ duration: 0.9, delay: 0.5 }}
+            className="absolute inset-x-0 bottom-[2.2%] z-30 flex flex-col items-center px-5 text-center"
           >
-            <p className="font-script text-[2rem] leading-[1.25] text-[#FFF1CC] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-[2.3rem]">
+            <div className="mb-1 flex items-center gap-2">
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#F0C86E]/90" />
+              <span className="h-1 w-1 rotate-45 bg-[#FFF0BE]" />
+              <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#F0C86E]/90" />
+            </div>
+
+            <h2
+              className="font-hindi text-royal-gold-shimmer text-[1.9rem] leading-[1.2] sm:text-[2.25rem]"
+              style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.92))' }}
+            >
+              {WEDDING_TEXT.ganpatiHindi}
+            </h2>
+
+            <p className="font-hindi text-royal-gold -mt-0.5 text-[1rem] tracking-wide sm:text-[1.15rem]">
+              {WEDDING_TEXT.ganpatiMorya}
+            </p>
+
+            <p className="font-serif-royal mt-0.5 text-[1rem] italic tracking-wide text-[#FFF1CC]/95 sm:text-[1.12rem]">
               {WEDDING_TEXT.ganpatiSubtitle}
             </p>
+
             <button
               type="button"
               onClick={onReplay}
-              className="inline-flex min-h-[38px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border border-[#E4BE6D]/55 bg-[#20050A]/80 px-5 py-1.5 font-serif-royal text-[0.95rem] font-semibold italic tracking-wider text-[#F7DC96] backdrop-blur-md transition hover:bg-[#3A0A16] active:scale-95"
+              className="mt-2.5 inline-flex min-h-[34px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border border-[#E4BE6D]/50 bg-[#20050A]/78 px-4 py-1 font-serif-royal text-[0.9rem] font-semibold italic tracking-wider text-[#F7DC96] backdrop-blur-md transition hover:bg-[#3A0A16] active:scale-95"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3 w-3" />
               <span>Replay</span>
             </button>
           </motion.div>

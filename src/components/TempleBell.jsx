@@ -61,8 +61,8 @@ export default function TempleBell({ className = '' }) {
         }
         className="flex flex-col items-center"
       >
-        {/* Brass Hanging Chain */}
-        <svg width="64" height="92" viewBox="0 0 64 92" className="overflow-visible drop-shadow-[0_8px_16px_rgba(0,0,0,0.75)]">
+        {/* Compact Brass Hanging Chain & Sculpted Mandir Ghant (stays cleanly above Ganpati Bappa's crown!) */}
+        <svg width="46" height="68" viewBox="0 0 64 92" className="overflow-visible drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)]">
           <defs>
             <linearGradient id="ghantBrass" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#7A4F10" />

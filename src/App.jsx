@@ -26,40 +26,39 @@ export default function App() {
     clearTimers();
     setPhase('opening');
 
-    // Smooth dolly-in straight through the open scalloped doorway
+    // 1. After doors swing wide open & family fades gently away, smooth camera dolly zooms straight inside
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('entering');
-      }, 2800)
+      }, 1500)
     );
 
-    // Reveal grand animated Ganpati Mandir
+    // 2. Arrive seamlessly inside the grand Ganpati Mandir
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('mandir');
         setMandirStage('arrive');
-      }, 4550)
+      }, 3400)
     );
 
-    // Deep Pragatya across real clay rangoli diyas
+    // 3. Deep Pragatya across real clay rangoli diyas
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('diya');
-      }, 6750)
+      }, 4200)
     );
 
-    // Peaceful Prayer
+    // 4. Peaceful glowing finale
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('pray');
-      }, 10200)
+      }, 7200)
     );
 
-    // Joyful glowing finale
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('clap');
-      }, 13400)
+      }, 10200)
     );
   };
 
