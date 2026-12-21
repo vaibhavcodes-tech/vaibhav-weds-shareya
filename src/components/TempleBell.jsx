@@ -3,9 +3,10 @@ import { motion } from 'framer-motion';
 
 /**
  * Interactive sculpted antique-brass Indian Mandir Ghant (hanging temple bell):
- * - Hangs from the top ceiling on a brass link chain
+ * - Longer ornate brass link chain hanging down gracefully right above Ganpati Bappa's crown
  * - Sways gently left & right continuously
- * - Tapping/clicking swings wide with damped physics & golden ripple rings (sound disabled for now)
+ * - Subtle wordless pulsing golden dot & ripple rings (matching the door touch indicator!)
+ * - Tapping swings wide with damped physics & expanding golden sound-wave rings
  */
 export default function TempleBell({ className = '' }) {
   const [ringCount, setRingCount] = useState(0);
@@ -29,19 +30,19 @@ export default function TempleBell({ className = '' }) {
           key={`wave-a-${ringCount}`}
           aria-hidden="true"
           initial={{ scale: 0.4, opacity: 0.9 }}
-          animate={{ scale: 2.8, opacity: 0 }}
+          animate={{ scale: 3.1, opacity: 0 }}
           transition={{ duration: 1.4, ease: 'easeOut' }}
-          className="pointer-events-none absolute top-[62%] left-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#FFE69A]/90 shadow-[0_0_16px_rgba(255,214,102,0.8)]"
+          className="pointer-events-none absolute top-[78%] left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#FFE69A]/90 shadow-[0_0_18px_rgba(255,214,102,0.85)]"
         />
       )}
       {ringCount > 0 && (
         <motion.span
           key={`wave-b-${ringCount}`}
           aria-hidden="true"
-          initial={{ scale: 0.3, opacity: 0.7 }}
-          animate={{ scale: 2.1, opacity: 0 }}
-          transition={{ duration: 1.1, delay: 0.14, ease: 'easeOut' }}
-          className="pointer-events-none absolute top-[62%] left-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFF4CE]/85"
+          initial={{ scale: 0.3, opacity: 0.72 }}
+          animate={{ scale: 2.3, opacity: 0 }}
+          transition={{ duration: 1.15, delay: 0.14, ease: 'easeOut' }}
+          className="pointer-events-none absolute top-[78%] left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFF4CE]/85"
         />
       )}
 
@@ -50,19 +51,22 @@ export default function TempleBell({ className = '' }) {
         style={{ transformOrigin: 'top center' }}
         animate={
           ringCount > 0
-            ? { rotate: [0, -28, 22, -15, 10, -6, 3, -1.5, 0] }
-            : { rotate: [-6, 6, -6] }
+            ? { rotate: [0, -24, 19, -13, 8, -4, 2, -1, 0] }
+            : { rotate: [-4.5, 4.5, -4.5] }
         }
         key={`swing-${ringCount}`}
         transition={
           ringCount > 0
             ? { duration: 2.6, ease: 'easeOut' }
-            : { duration: 3.8, repeat: Infinity, ease: 'easeInOut' }
+            : { duration: 4.1, repeat: Infinity, ease: 'easeInOut' }
         }
-        className="flex flex-col items-center"
+        className="relative flex flex-col items-center"
       >
-        {/* Compact Brass Hanging Chain & Sculpted Mandir Ghant (stays cleanly above Ganpati Bappa's crown!) */}
-        <svg width="46" height="68" viewBox="0 0 64 92" className="overflow-visible drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)]">
+        {/* Longer sculpted brass hanging chain + temple bell (scales smoothly to stay above crown on all phones) */}
+        <svg
+          viewBox="0 0 64 172"
+          className="h-[clamp(92px,15.5dvh,142px)] w-auto overflow-visible drop-shadow-[0_8px_16px_rgba(0,0,0,0.75)]"
+        >
           <defs>
             <linearGradient id="ghantBrass" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#7A4F10" />
@@ -77,32 +81,40 @@ export default function TempleBell({ className = '' }) {
             </linearGradient>
           </defs>
 
-          {/* Ceiling bracket & linked chain */}
+          {/* Ceiling bracket & extended linked brass chain */}
           <rect x="27" y="-2" width="10" height="5" rx="2" fill="url(#ghantBrass)" />
-          <ellipse cx="32" cy="7" rx="3" ry="5" fill="none" stroke="#E8BE63" strokeWidth="2.2" />
-          <ellipse cx="32" cy="15" rx="2.4" ry="5" fill="none" stroke="#F6D884" strokeWidth="2.2" />
-          <ellipse cx="32" cy="23" rx="3" ry="5" fill="none" stroke="#E8BE63" strokeWidth="2.2" />
-          <ellipse cx="32" cy="31" rx="2.4" ry="4.5" fill="none" stroke="#F6D884" strokeWidth="2.2" />
+          {[7, 17, 27, 37, 47, 57, 67, 77, 87, 97, 107].map((cy, idx) => (
+            <ellipse
+              key={cy}
+              cx="32"
+              cy={cy}
+              rx={idx % 2 === 0 ? 3.2 : 2.2}
+              ry="5.8"
+              fill="none"
+              stroke={idx % 2 === 0 ? '#E8BE63' : '#F8DC8E'}
+              strokeWidth="2.3"
+            />
+          ))}
 
-          {/* Bell top finial ring & sculpted neck */}
-          <circle cx="32" cy="37" r="4.5" fill="url(#ghantBrass)" stroke="#5E3908" strokeWidth="0.8" />
+          {/* Bell top finial ring & sculpted body */}
+          <circle cx="32" cy="117" r="4.6" fill="url(#ghantBrass)" stroke="#5E3908" strokeWidth="0.8" />
           <path
-            d="M25 42 C25 39, 39 39, 39 42 L41 47 C48 53, 52 65, 56 76 C57 78.5, 55 81, 52 81 L12 81 C9 81, 7 78.5, 8 76 C12 65, 16 53, 23 47 Z"
+            d="M25 122 C25 119, 39 119, 39 122 L41 127 C48 133, 52 145, 56 156 C57 158.5, 55 161, 52 161 L12 161 C9 161, 7 158.5, 8 156 C12 145, 16 133, 23 127 Z"
             fill="url(#ghantBrass)"
             stroke="#5D3809"
             strokeWidth="1"
           />
 
           {/* Decorative etched temple bands */}
-          <path d="M22 49 Q32 52 42 49" stroke="#6E440C" strokeWidth="1.3" fill="none" opacity="0.7" />
-          <path d="M16 64 Q32 68 48 64" stroke="#6E440C" strokeWidth="1.4" fill="none" opacity="0.65" />
-          <path d="M10 75 Q32 79 54 75" stroke="#FFF1BD" strokeWidth="1.2" fill="none" opacity="0.85" />
+          <path d="M22 129 Q32 132 42 129" stroke="#6E440C" strokeWidth="1.3" fill="none" opacity="0.7" />
+          <path d="M16 144 Q32 148 48 144" stroke="#6E440C" strokeWidth="1.4" fill="none" opacity="0.65" />
+          <path d="M10 155 Q32 159 54 155" stroke="#FFF1BD" strokeWidth="1.2" fill="none" opacity="0.85" />
 
           {/* Bell mouth dark rim & swinging clapper inside */}
-          <ellipse cx="32" cy="81" rx="22" ry="4.6" fill="url(#ghantInside)" stroke="#EBC369" strokeWidth="1" />
+          <ellipse cx="32" cy="161" rx="22" ry="4.6" fill="url(#ghantInside)" stroke="#EBC369" strokeWidth="1" />
           <motion.circle
             cx="32"
-            cy="83"
+            cy="163"
             r="4.2"
             fill="url(#ghantBrass)"
             stroke="#543106"
@@ -115,16 +127,32 @@ export default function TempleBell({ className = '' }) {
             transition={
               ringCount > 0
                 ? { duration: 2.3, ease: 'easeOut' }
-                : { duration: 3.8, repeat: Infinity, ease: 'easeInOut' }
+                : { duration: 4.1, repeat: Infinity, ease: 'easeInOut' }
             }
           />
         </svg>
 
-        {/* Subtle golden breathing halo encouraging tap */}
-        <span
+        {/* Wordless golden touch-ripple indicator (matches the door tap indicator!) */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none -mt-5 h-3 w-3 rounded-full bg-[#FFE698]/60 blur-[3px] transition group-hover:scale-125 group-hover:bg-[#FFF0B8]"
-        />
+          className="pointer-events-none absolute top-[82%] left-1/2 -translate-x-1/2 -translate-y-1/2"
+        >
+          <motion.span
+            className="absolute top-1/2 left-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFE59C]/80"
+            animate={{ scale: [0.55, 1.9], opacity: [0.85, 0] }}
+            transition={{ duration: 2.1, repeat: Infinity, ease: 'easeOut' }}
+          />
+          <motion.span
+            className="absolute top-1/2 left-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFF3CB]/70"
+            animate={{ scale: [0.55, 1.9], opacity: [0.7, 0] }}
+            transition={{ duration: 2.1, delay: 0.9, repeat: Infinity, ease: 'easeOut' }}
+          />
+          <motion.span
+            className="block h-2.5 w-2.5 rounded-full bg-[#FFF2C4] shadow-[0_0_14px_rgba(255,216,102,0.95),0_0_24px_rgba(244,180,58,0.65)]"
+            animate={{ scale: [0.85, 1.2, 0.85], opacity: [0.75, 1, 0.75] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </div>
       </motion.div>
     </button>
   );
