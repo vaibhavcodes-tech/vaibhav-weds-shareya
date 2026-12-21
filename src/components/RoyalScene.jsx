@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import palaceCutout from '../assets/palace-3d-cutout.webp';
-import door3d from '../assets/door-3d.jpg';
-import mandir3d from '../assets/mandir-3d.jpg';
+import door3d from '../assets/door-3d.webp';
+import mandir3d from '../assets/mandir-3d.webp';
 import familyGroup from '../assets/family-group.webp';
 import { WEDDING_TEXT } from '../data/weddingData';
 import TempleBell from './TempleBell';
@@ -87,46 +87,6 @@ function IncenseWisp({ left, bottom, delay = 0 }) {
   );
 }
 
-function FatherFrameEmblem({ fatherPhoto }) {
-  return (
-    <div
-      className="pointer-events-none absolute overflow-hidden"
-      style={{
-        left: '39.05%',
-        top: '34.4%',
-        width: '6.8%',
-        height: '13.0%',
-        transform: 'rotate(-3deg)',
-      }}
-    >
-      {fatherPhoto ? (
-        <img
-          src={fatherPhoto}
-          alt="Late Arvindbhai"
-          className="h-full w-full object-cover object-top"
-          draggable={false}
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="flex h-full w-full flex-col items-center justify-center"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 45%, rgba(255,218,120,0.22) 0%, rgba(84,14,28,0.12) 65%, transparent 100%)',
-          }}
-        >
-          <svg viewBox="0 0 40 54" className="h-[72%] w-[72%] drop-shadow-[0_0_5px_rgba(255,214,104,0.65)]">
-            <circle cx="20" cy="18" r="10" fill="rgba(255,224,132,0.18)" />
-            <path d="M20 8 C15 15, 15 22, 20 24 C25 22, 25 15, 20 8 Z" fill="#FFE496" />
-            <path d="M11 27 C12 34, 28 34, 29 27 Z" fill="#D9A33A" />
-            <line x1="12" y1="40" x2="28" y2="40" stroke="#E8C26A" strokeWidth="1" opacity="0.65" />
-          </svg>
-        </div>
-      )}
-    </div>
-  );
-}
-
 /**
  * Seamless one-take royal wedding animation:
  * 1. closed   -> Full palace gate, unified 3D family flush at bottom, clean calligraphy titles & Tap to Open
@@ -137,7 +97,6 @@ function FatherFrameEmblem({ fatherPhoto }) {
  */
 export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
   const [litCount, setLitCount] = useState(0);
-  const [fatherPhoto, setFatherPhoto] = useState(null);
 
   const isClosed = phase === 'closed';
   const isOpening = phase === 'opening';
@@ -147,16 +106,6 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
   const isDiya = isMandir && mandirStage === 'diya';
   const isPray = isMandir && mandirStage === 'pray';
   const isClap = isMandir && mandirStage === 'clap';
-
-  useEffect(() => {
-    fetch('/family/arvindbhai.jpg', { method: 'HEAD' })
-      .then((res) => {
-        if (res.ok && res.headers.get('content-type')?.startsWith('image/')) {
-          setFatherPhoto('/family/arvindbhai.jpg');
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     if (!isMandir) {
@@ -466,14 +415,13 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             >
               <img
                 src={familyGroup}
-                alt="Family welcoming guests together in front of the Rajwadi gate"
+                alt="Family welcoming guests together with Late Arvindbhai's framed photograph in front of the Rajwadi gate"
                 className="relative h-auto w-full select-none"
                 style={{
                   filter: 'brightness(0.92) contrast(1.05) sepia(0.08) drop-shadow(0 10px 20px rgba(0,0,0,0.85))',
                 }}
                 draggable={false}
               />
-              <FatherFrameEmblem fatherPhoto={fatherPhoto} />
             </div>
           </motion.div>
 
