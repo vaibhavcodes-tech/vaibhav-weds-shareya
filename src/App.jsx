@@ -48,11 +48,11 @@ export default function App() {
       }, 4550)
     );
 
-    // Deep Pragatya across the real clay rangoli diyas
+    // Deep Pragatya across the real clay rangoli diyas after family walks up to Ganpati Bappa
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('diya');
-      }, 5450)
+      }, 6750)
     );
 
     // Peaceful Prayer
@@ -60,7 +60,7 @@ export default function App() {
       window.setTimeout(() => {
         setMandirStage('pray');
         templeAudio.playTempleBell(659.25, 0.24);
-      }, 8650)
+      }, 10200)
     );
 
     // Joyful rhythmic clapping aarti
@@ -68,7 +68,7 @@ export default function App() {
       window.setTimeout(() => {
         setMandirStage('clap');
         templeAudio.startAartiClaps();
-      }, 11850)
+      }, 13400)
     );
   };
 

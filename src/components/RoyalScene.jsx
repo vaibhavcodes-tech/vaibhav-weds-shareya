@@ -6,6 +6,7 @@ import door3d from '../assets/door-3d.jpg';
 import mandir3d from '../assets/mandir-3d.jpg';
 import familyGroup from '../assets/family-group.webp';
 import { WEDDING_TEXT } from '../data/weddingData';
+import TempleBell from './TempleBell';
 
 /** Exact measured coordinates of the 5 visible real clay diyas encircling the rangoli */
 const RANGOLI_DIYAS = [
@@ -152,16 +153,20 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
 
   // Light up real clay rangoli diyas one by one during Deep Pragatya
   useEffect(() => {
-    if (!isMandir) {
-      setLitCount(0);
+    if (!isDiya && !isPray && !isClap) {
+      if (!isMandir) setLitCount(0);
+      return;
+    }
+    if (isPray || isClap) {
+      setLitCount(RANGOLI_DIYAS.length);
       return;
     }
     const timers = [];
     for (let i = 1; i <= RANGOLI_DIYAS.length; i++) {
-      timers.push(window.setTimeout(() => setLitCount(i), 850 + i * 320));
+      timers.push(window.setTimeout(() => setLitCount(i), 520 + i * 340));
     }
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [isMandir]);
+  }, [isMandir, isDiya, isPray, isClap]);
 
   const mandirBanner = isDiya
     ? WEDDING_TEXT.deepPragatyaLabel
@@ -169,7 +174,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
       ? WEDDING_TEXT.prayLabel
       : isClap
         ? WEDDING_TEXT.clapLabel
-        : 'Welcome to Ganpati Darshan...';
+        : 'Walking to Ganpati Bappa...';
 
   return (
     <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#140307]">
@@ -487,6 +492,18 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                     />
                   )}
                 </div>
+
+                {/* Warm smiling Namaste welcome caption right below the unified family group */}
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: isOpening ? 1 : 0, y: isOpening ? 0 : 10 }}
+                  transition={{ duration: 0.6, delay: 0.55 }}
+                  className="mt-2 flex justify-center text-center"
+                >
+                  <p className="font-serif-royal rounded-full border border-[#F0C86E]/55 bg-[#1B0409]/82 px-5 py-1 text-[1.05rem] italic tracking-wide text-[#FFF2CE] shadow-lg backdrop-blur-sm">
+                    Namaste • Welcome to Our Home
+                  </p>
+                </motion.div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -562,7 +579,18 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             </>
           )}
 
-          {/* LIVE DEEP PRAGATYA: 5 real clay rangoli diyas light up one by one */}
+          {/* Subtle Deep Pragatya golden sparks rising from the family toward the 5 rangoli diyas */}
+          {isDiya &&
+            RANGOLI_DIYAS.map((d, idx) => (
+              <motion.span
+                key={`spark-${d.id}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute z-30 h-2 w-2 -translate-x-1/2 rounded-full bg-[#FFF2AC] shadow-[0_0_12px_#FFC83C]"
+                initial={{ left: '50%', top: '80%', opacity: 0, scale: 0.5 }}
+                animate={{ left: d.x, top: d.y, opacity: [0, 1, 0], scale: [0.5, 1.3, 0.4] }}
+                transition={{ duration: 0.9, delay: 0.1 + idx * 0.32, ease: 'easeOut' }}
+              />
+            ))}
           {RANGOLI_DIYAS.map((d, idx) => (
             <LiveFlameGlow
               key={d.id}
@@ -592,11 +620,14 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             }}
           />
 
-          {/* Sacred Top Invocations */}
+          {/* Interactive Hanging Brass Mandir Ghant — sways left & right, tap for temple bell sound! */}
+          {isMandir && <TempleBell />}
+
+          {/* Sacred Top Invocations (placed neatly below the swinging Mandir Ghant!) */}
           <motion.div
             animate={{ opacity: isMandir ? 1 : 0, y: isMandir ? 0 : -14 }}
             transition={{ duration: 0.9, delay: 0.35 }}
-            className="pointer-events-none absolute inset-x-0 top-[4%] z-20 flex flex-col items-center px-4 text-center"
+            className="pointer-events-none absolute inset-x-0 top-[10.8%] z-20 flex flex-col items-center px-4 text-center"
           >
             <div className="mb-1 flex items-center gap-2 text-[#F5D688]">
               <Sparkles className="h-3 w-3" />
@@ -627,18 +658,20 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             </AnimatePresence>
           </motion.div>
 
-          {/* ONE UNIFIED FAMILY GROUP inside the Ganpati Mandir (zero names, zero overlap with rangoli!) */}
+          {/* ONE UNIFIED FAMILY GROUP walking up to Ganpati Bappa -> Deep Pragatya -> Pray -> Clap */}
           {isMandir && (
             <>
               <motion.div
                 className="pointer-events-none absolute left-1/2 z-30 w-[88%] origin-bottom -translate-x-1/2"
-                initial={{ bottom: '-12%', opacity: 0, scale: 0.9 }}
+                initial={{ bottom: '-20%', opacity: 0, scale: 1.08 }}
                 animate={
                   isClap
-                    ? { bottom: '6.8%', opacity: 1, scale: 1, y: [0, -5, 0, -5, 0], rotate: [-0.7, 0.7, -0.7] }
+                    ? { bottom: '6.8%', opacity: 1, scale: 0.96, y: [0, -5, 0, -5, 0], rotate: [-0.7, 0.7, -0.7] }
                     : isPray
-                      ? { bottom: '6.8%', opacity: 1, scale: 1, y: [0, -1.5, 0], rotate: [-0.8, 0.8, -0.8] }
-                      : { bottom: '6.8%', opacity: 1, scale: 1, y: [0, -2, 0] }
+                      ? { bottom: '6.8%', opacity: 1, scale: 0.96, y: [0, -1.5, 0], rotate: [-0.8, 0.8, -0.8] }
+                      : isDiya
+                        ? { bottom: '6.8%', opacity: 1, scale: 0.96, y: [0, -2, 0] }
+                        : { bottom: '6.8%', opacity: 1, scale: 0.96, y: [0, -7, 0, -7, 0], rotate: [-1.1, 1.1, -1.1] }
                 }
                 transition={
                   isClap
@@ -655,11 +688,19 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                           y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
                           rotate: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
                         }
-                      : {
-                          duration: 1.35,
-                          ease: [0.22, 1, 0.36, 1],
-                          y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut' },
-                        }
+                      : isDiya
+                        ? {
+                            duration: 1.2,
+                            ease: [0.22, 1, 0.36, 1],
+                            y: { duration: 3.4, repeat: Infinity, ease: 'easeInOut' },
+                          }
+                        : {
+                            bottom: { duration: 2.1, ease: [0.25, 0.05, 0.45, 0.98] },
+                            scale: { duration: 2.1, ease: [0.25, 0.05, 0.45, 0.98] },
+                            opacity: { duration: 0.8 },
+                            y: { duration: 0.52, repeat: Infinity, ease: 'easeInOut' },
+                            rotate: { duration: 1.04, repeat: Infinity, ease: 'easeInOut' },
+                          }
                 }
               >
                 <div className="relative">

@@ -1,6 +1,7 @@
 /**
  * Gentle procedural devotional audio engine using Web Audio API:
- * - Warm brass temple bell chimes with natural harmonic decay
+ * - Authentic deep resonant Indian brass Mandir Ghant sound (for interactive bell tap!)
+ * - Warm temple bell chimes with natural harmonic decay
  * - Soft serene tanpura-like drone (Sa - Pa) for Ganpati Darshan
  * - Rhythmic gentle palm clap + brass manjira beat synced to the 580ms aarti clap cycle
  */
@@ -23,13 +24,60 @@ class TempleAudioEngine {
     if (!this.ctx) {
       this.ctx = new AudioCtx();
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.muted ? 0 : 0.42;
+      this.masterGain.gain.value = this.muted ? 0 : 0.45;
       this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
+  }
+
+  /** Rich metallic resonant Indian brass Mandir Ghant for tapping the hanging bell */
+  playMandirBell() {
+    const ctx = this.ensureContext();
+    if (!ctx || this.muted) return;
+    const now = ctx.currentTime;
+
+    // 1. Subtle metallic striker ping
+    const ping = ctx.createOscillator();
+    const pingGain = ctx.createGain();
+    ping.type = 'triangle';
+    ping.frequency.setValueAtTime(1920, now);
+    ping.frequency.exponentialRampToValueAtTime(980, now + 0.045);
+    pingGain.gain.setValueAtTime(0.22, now);
+    pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+    ping.connect(pingGain);
+    pingGain.connect(this.masterGain);
+    ping.start(now);
+    ping.stop(now + 0.07);
+
+    // 2. Authentic thick bronze temple bell inharmonic harmonics (long warm shimmer)
+    const fundamental = 440; // A4 warm classic mandir ghant pitch
+    const partials = [
+      { ratio: 1.0, amp: 0.56, decay: 5.2 },
+      { ratio: 1.004, amp: 0.24, decay: 4.8 }, // beating metallic shimmer
+      { ratio: 2.0, amp: 0.3, decay: 3.9 },
+      { ratio: 2.756, amp: 0.2, decay: 2.8 },
+      { ratio: 4.07, amp: 0.12, decay: 1.9 },
+      { ratio: 5.42, amp: 0.06, decay: 1.2 },
+    ];
+
+    partials.forEach(({ ratio, amp, decay }) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(fundamental * ratio, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(amp * 0.55, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + decay + 0.08);
+    });
   }
 
   playTempleBell(pitch = 523.25, volume = 0.28) {
@@ -66,7 +114,6 @@ class TempleAudioEngine {
     if (!ctx || this.muted) return;
     const now = ctx.currentTime;
 
-    // Gentle filtered noise burst for warm group hand-clap
     const bufferSize = Math.floor(ctx.sampleRate * 0.085);
     const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = noiseBuffer.getChannelData(0);
@@ -90,7 +137,6 @@ class TempleAudioEngine {
     clapGain.connect(this.masterGain);
     noise.start(now);
 
-    // Subtle brass manjira chime on alternate beats
     if (accent) {
       const osc = ctx.createOscillator();
       const mGain = ctx.createGain();
@@ -136,8 +182,8 @@ class TempleAudioEngine {
       return osc;
     });
 
-    this.playTempleBell(523.25, 0.32);
-    setTimeout(() => this.playTempleBell(659.25, 0.22), 550);
+    this.playMandirBell();
+    setTimeout(() => this.playTempleBell(659.25, 0.22), 680);
 
     this.bellTimer = window.setInterval(() => {
       if (!this.muted && this.running) {
@@ -145,14 +191,13 @@ class TempleAudioEngine {
         const note = notes[Math.floor(Math.random() * notes.length)];
         this.playTempleBell(note, 0.14);
       }
-    }, 6800);
+    }, 7200);
   }
 
   startAartiClaps() {
     this.stopAartiClaps();
     this.beatIndex = 0;
     this.playSoftClapAndManjira(true);
-    // Synced directly to CartoonCharacter 0.58s clap animation
     this.clapTimer = window.setInterval(() => {
       if (!this.muted && this.running) {
         this.beatIndex += 1;
@@ -174,7 +219,7 @@ class TempleAudioEngine {
     if (ctx && this.masterGain) {
       const now = ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.42, now, 0.08);
+      this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.45, now, 0.08);
     }
     return this.muted;
   }
