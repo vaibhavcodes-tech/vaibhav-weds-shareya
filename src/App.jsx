@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { MotionConfig } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
 import RoyalAtmosphere from './components/RoyalAtmosphere';
-import RajwadiEntrance from './components/RajwadiEntrance';
-import GanpatiDarshan from './components/GanpatiDarshan';
+import RoyalScene from './components/RoyalScene';
 import { templeAudio } from './utils/templeAudio';
 
 export default function App() {
-  // Sequence: 'closed' -> 'opening' -> 'walking' -> 'entering' -> 'darshan'
+  // Single seamless continuous flow:
+  // 'closed' -> 'opening' -> 'walking' -> 'mandir' (mandirStage: 'arrive' -> 'diya' -> 'pray' -> 'clap')
   const [phase, setPhase] = useState('closed');
+  const [mandirStage, setMandirStage] = useState('arrive');
   const [muted, setMuted] = useState(false);
   const timersRef = useRef([]);
 
@@ -30,26 +31,43 @@ export default function App() {
     templeAudio.startDarshanAmbience();
     setPhase('opening');
 
-    // Once doors swing open wide, ALL cartoon characters walk inside!
+    // 1. After doors swing wide open, family walks smoothly into the glowing archway
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('walking');
-      }, 1550)
+      }, 1600)
     );
 
-    // Camera smoothly follows the family right through the scalloped archway
+    // 2. Seamless camera dolly enters Ganpati Mandir
     timersRef.current.push(
       window.setTimeout(() => {
-        setPhase('entering');
-      }, 3650)
-    );
-
-    // Reveal inner Ganpati Mandir (Deep Pragatya -> Pray -> Clapping Aarti)
-    timersRef.current.push(
-      window.setTimeout(() => {
-        setPhase('darshan');
+        setPhase('mandir');
+        setMandirStage('arrive');
         templeAudio.playTempleBell(587.33, 0.28);
-      }, 5000)
+      }, 3800)
+    );
+
+    // 3. Deep Pragatya (lighting all 8 brass diyas sequentially)
+    timersRef.current.push(
+      window.setTimeout(() => {
+        setMandirStage('diya');
+      }, 4900)
+    );
+
+    // 4. Peaceful Prayer
+    timersRef.current.push(
+      window.setTimeout(() => {
+        setMandirStage('pray');
+        templeAudio.playTempleBell(659.25, 0.24);
+      }, 8100)
+    );
+
+    // 5. Joyful Aarti Clapping with soft manjira & clap rhythm
+    timersRef.current.push(
+      window.setTimeout(() => {
+        setMandirStage('clap');
+        templeAudio.startAartiClaps();
+      }, 11400)
     );
   };
 
@@ -57,6 +75,7 @@ export default function App() {
     clearTimers();
     templeAudio.stopAartiClaps();
     setPhase('closed');
+    setMandirStage('arrive');
     templeAudio.playTempleBell(523.25, 0.2);
   };
 
@@ -68,12 +87,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-[100dvh] w-full overflow-hidden bg-[#140307] text-[#FAF3E5]">
-        {/* Three.js 3D atmosphere (golden dust motes + falling petals) */}
         <RoyalAtmosphere
-          mode={phase === 'darshan' ? 'darshan' : phase === 'entering' || phase === 'walking' ? 'entering' : 'gate'}
+          mode={phase === 'mandir' ? 'darshan' : phase === 'walking' ? 'entering' : 'gate'}
         />
 
-        {/* Subtle Floating Audio Toggle (zero upload buttons!) */}
+        {/* Floating Audio Mute/Unmute Toggle */}
         <button
           type="button"
           onClick={handleToggleMute}
@@ -87,18 +105,12 @@ export default function App() {
           {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
         </button>
 
-        {/* Full Interactive Wedding Welcome Sequence */}
-        <AnimatePresence mode="wait">
-          {phase !== 'darshan' ? (
-            <RajwadiEntrance
-              key="entrance-scene"
-              phase={phase}
-              onOpenDoor={handleOpenDoor}
-            />
-          ) : (
-            <GanpatiDarshan key="darshan-scene" onReplay={handleReplay} />
-          )}
-        </AnimatePresence>
+        <RoyalScene
+          phase={phase}
+          mandirStage={mandirStage}
+          onOpenDoor={handleOpenDoor}
+          onReplay={handleReplay}
+        />
       </div>
     </MotionConfig>
   );
