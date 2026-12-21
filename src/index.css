@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Optional: place downloaded HughIsLife.ttf in public/fonts/ to use the exact Billy Argel personal-use font */
+@font-face {
+  font-family: 'Hugh is Life';
+  src: local('Hugh is Life'), local('Hugh is Life Personal Use'), url('/fonts/HughIsLife.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --royal-maroon: #360812;
@@ -36,7 +45,9 @@
   .font-cinzel,
   .font-serif-royal,
   .font-en {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Hugh is Life', 'Dancing Script', cursive;
+    padding: 0.12em 0.18em 0.18em;
+    margin: -0.12em -0.18em -0.18em;
   }
 
   .font-hindi {
