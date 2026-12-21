@@ -368,7 +368,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             </div>
 
             <h1
-              className="font-hindi text-royal-gold-shimmer text-[2.25rem] leading-[1.2] tracking-wide sm:text-[2.7rem]"
+              className="font-hindi text-[2.25rem] leading-[1.2] tracking-wide text-[#FCE6AA] sm:text-[2.7rem]"
               style={{ filter: 'drop-shadow(0 3px 10px rgba(0,0,0,0.94))' }}
             >
               {WEDDING_TEXT.hindiTitle}
@@ -387,7 +387,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-4 w-4 text-[#F6C867] drop-shadow-[0_0_8px_rgba(246,200,103,0.85)] sm:h-[19px] sm:w-[19px]"
+                  className="h-4 w-4 text-[#FCE6AA] drop-shadow-[0_0_8px_rgba(252,230,170,0.85)] sm:h-[19px] sm:w-[19px]"
                   fill="currentColor"
                 >
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -492,7 +492,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             transition={{ duration: 0.4 }}
             className="pointer-events-none absolute inset-x-0 bottom-[2.8%] z-40 flex flex-col items-center px-5 text-center"
           >
-            <p className="font-gujarati max-w-[380px] text-[12px] leading-relaxed font-medium text-[#FFF4DA] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[13.5px]">
+            <p className="font-gujarati max-w-[380px] text-[12px] leading-relaxed font-medium text-[#FCE6AA] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[13.5px]">
               {WEDDING_TEXT.gujaratiWelcome}
             </p>
           </motion.div>
@@ -592,32 +592,32 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             }}
           />
 
-          {/* Redesigned 2-font sacred typography block — ZERO overlap with rangoli or clay diyas */}
+          {/* Redesigned 2-font sacred typography block — unified #FCE6AA champagne-gold color */}
           <motion.div
             animate={{ opacity: isMandir ? 1 : 0, y: isMandir ? 0 : 12 }}
             transition={{ duration: 0.9, delay: 0.5 }}
             className="pointer-events-none absolute inset-x-0 bottom-[2.6%] z-30 flex flex-col items-center px-5 text-center"
           >
             <h2
-              className="font-hindi text-royal-gold-shimmer text-[1.48rem] leading-[1.2] tracking-wide sm:text-[1.72rem]"
+              className="font-hindi text-[1.48rem] leading-[1.2] tracking-wide text-[#FCE6AA] sm:text-[1.72rem]"
               style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.94))' }}
             >
               {WEDDING_TEXT.ganpatiHindi}
             </h2>
 
             <div className="my-1.5 flex items-center gap-2.5">
-              <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#E8C26A]/85" />
-              <span className="h-1 w-1 rotate-45 bg-[#FFF0BE]" />
-              <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8C26A]/85" />
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#FCE6AA]/85" />
+              <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]" />
+              <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#FCE6AA]/85" />
             </div>
 
-            <p className="font-hindi text-[11.5px] leading-[1.68] tracking-wide text-[#FFF3D8] drop-shadow-[0_2px_6px_rgba(0,0,0,0.96)] sm:text-[13px]">
+            <p className="font-hindi text-[11.5px] leading-[1.68] tracking-wide text-[#FCE6AA] drop-shadow-[0_2px_6px_rgba(0,0,0,0.96)] sm:text-[13px]">
               {WEDDING_TEXT.ganpatiShlokaLine1}
               <br />
               {WEDDING_TEXT.ganpatiShlokaLine2}
             </p>
 
-            <p className="font-en mt-1 text-[1.35rem] font-semibold leading-[1.3] tracking-[0.02em] text-[#F6DA8F] drop-shadow-[0_2px_8px_rgba(0,0,0,0.96)] sm:text-[1.55rem]">
+            <p className="font-en mt-1 text-[1.35rem] font-semibold leading-[1.3] tracking-[0.02em] text-[#FCE6AA] drop-shadow-[0_2px_8px_rgba(0,0,0,0.96)] sm:text-[1.55rem]">
               {WEDDING_TEXT.ganpatiSubtitle}
             </p>
           </motion.div>
