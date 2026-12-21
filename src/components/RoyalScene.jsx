@@ -126,13 +126,13 @@ function ClapSparkles({ active }) {
 function FatherFrameEmblem({ fatherPhoto }) {
   return (
     <div
-      className="pointer-events-none absolute overflow-hidden rounded-[2px]"
+      className="pointer-events-none absolute overflow-hidden"
       style={{
-        left: '36.2%',
-        top: '30.5%',
-        width: '15.2%',
-        height: '24.6%',
-        transform: 'rotate(-5deg)',
+        left: '39.05%',
+        top: '34.4%',
+        width: '6.8%',
+        height: '13.0%',
+        transform: 'rotate(-3deg)',
       }}
     >
       {fatherPhoto ? (
@@ -148,19 +148,21 @@ function FatherFrameEmblem({ fatherPhoto }) {
           className="flex h-full w-full flex-col items-center justify-center"
           style={{
             background:
-              'radial-gradient(circle at 50% 42%, rgba(255,222,130,0.28) 0%, rgba(92,16,32,0.75) 68%, rgba(42,6,14,0.9) 100%)',
+              'radial-gradient(circle at 50% 45%, rgba(255,218,120,0.22) 0%, rgba(84,14,28,0.12) 65%, transparent 100%)',
           }}
         >
-          {/* Warm respectful silhouette/halo emblem inside father's frame */}
-          <svg viewBox="0 0 60 76" className="h-[78%] w-[78%] opacity-90 drop-shadow-[0_0_8px_rgba(255,220,120,0.45)]">
-            <circle cx="30" cy="24" r="14" fill="rgba(255,228,150,0.24)" />
-            <circle cx="30" cy="24" r="9.5" fill="#F2CF80" opacity="0.88" />
+          {/* Delicate dignified golden diya & soft halo tribute — zero boxy sticker overlap */}
+          <svg viewBox="0 0 40 54" className="h-[72%] w-[72%] drop-shadow-[0_0_5px_rgba(255,214,104,0.65)]">
+            <circle cx="20" cy="18" r="10" fill="rgba(255,224,132,0.18)" />
             <path
-              d="M11 66 C12 46, 20 39, 30 39 C40 39, 48 46, 49 66 Z"
-              fill="#F2CF80"
-              opacity="0.82"
+              d="M20 8 C15 15, 15 22, 20 24 C25 22, 25 15, 20 8 Z"
+              fill="#FFE496"
             />
-            <path d="M23 40 L30 49 L37 40" stroke="#4A0E1C" strokeWidth="2.2" fill="none" />
+            <path
+              d="M11 27 C12 34, 28 34, 29 27 Z"
+              fill="#D9A33A"
+            />
+            <line x1="12" y1="40" x2="28" y2="40" stroke="#E8C26A" strokeWidth="1" opacity="0.65" />
           </svg>
         </div>
       )}
@@ -432,18 +434,20 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
           <motion.div
             animate={{ opacity: isEntering ? 0 : 1, y: isEntering ? -16 : 0 }}
             transition={{ duration: 0.7 }}
-            className="pointer-events-none absolute inset-x-0 top-[3.8%] z-30 flex flex-col items-center px-4 text-center"
+            className="pointer-events-none absolute inset-x-0 top-[2.4%] z-30 flex flex-col items-center px-4 text-center"
           >
-            <div className="mb-1 flex items-center gap-2">
+            <div className="mb-0.5 flex items-center gap-2">
               <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#F0C86E]" />
               <span className="h-1.5 w-1.5 rotate-45 bg-[#F5D688] shadow-[0_0_8px_#F5D688]" />
               <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#F0C86E]" />
             </div>
-            <h1 className="font-hindi text-royal-gold-shimmer text-[2.2rem] leading-[1.3] font-bold tracking-wide sm:text-[2.65rem]">
+            <h1 className="font-hindi text-royal-gold-shimmer text-[2.1rem] leading-[1.24] font-bold tracking-wide sm:text-[2.55rem]">
               {WEDDING_TEXT.hindiTitle}
             </h1>
-            <p className="font-cinzel text-royal-gold mt-0.5 rounded-full bg-[#1C0409]/45 px-3 py-0.5 text-[0.86rem] font-semibold tracking-[0.26em] backdrop-blur-[2px] sm:text-[1.02rem]">
-              {WEDDING_TEXT.coupleTitle}
+            <p className="font-cinzel mt-1 inline-flex items-center gap-2 rounded-full border border-[#F0CA70]/75 bg-[#2A060E]/92 px-4 py-1 text-[0.76rem] font-semibold tracking-[0.22em] text-[#FFF0BE] shadow-[0_8px_22px_rgba(0,0,0,0.72)] backdrop-blur-sm sm:px-5 sm:text-[0.88rem]">
+              <span className="h-1 w-1 rotate-45 bg-[#F0CA70]" />
+              <span>{WEDDING_TEXT.coupleTitle}</span>
+              <span className="h-1 w-1 rotate-45 bg-[#F0CA70]" />
             </p>
           </motion.div>
 
@@ -485,15 +489,15 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             )}
           </AnimatePresence>
 
-          {/* === ONE UNIFIED 3D FAMILY GROUP VISIBLE RIGHT AT THE BOTTOM STEPS === */}
+          {/* === ONE UNIFIED 3D FAMILY GROUP GROUNDED ON THE REAL MARBLE STEPS === */}
           <motion.div
-            className="pointer-events-none absolute left-1/2 z-30 w-[86%] origin-bottom -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 z-30 w-[88%] origin-bottom -translate-x-1/2"
             animate={
               isEntering
                 ? { bottom: '20%', scale: 0.56, opacity: 0 }
                 : isOpening
                   ? { bottom: '9.5%', scale: 1.03, opacity: 1, y: [0, -3, 0] }
-                  : { bottom: '6.2%', scale: 0.94, opacity: 1, y: [0, -2, 0] }
+                  : { bottom: '5.5%', scale: 0.94, opacity: 1, y: [0, -2, 0] }
             }
             transition={
               isEntering
@@ -508,13 +512,25 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             <div className="relative">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-1 left-1/2 h-3.5 w-[90%] -translate-x-1/2 rounded-full bg-black/65 blur-md"
+                className="pointer-events-none absolute -bottom-1 left-1/2 h-4 w-[92%] -translate-x-1/2 rounded-full bg-black/75 blur-md"
               />
               <img
                 src={familyGroup}
                 alt="Family welcoming guests together in front of the Rajwadi gate"
-                className="relative h-auto w-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.78)] select-none"
+                className="relative h-auto w-full select-none"
+                style={{
+                  filter: 'brightness(0.92) contrast(1.04) sepia(0.08) drop-shadow(0 14px 24px rgba(0,0,0,0.82))',
+                }}
                 draggable={false}
+              />
+              {/* Soft twilight shadow grounding ankles smoothly onto the dim marble steps */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%]"
+                style={{
+                  background:
+                    'linear-gradient(to top, rgba(22, 4, 8, 0.42) 0%, rgba(22, 4, 8, 0.14) 55%, transparent 100%)',
+                }}
               />
               <FatherFrameEmblem fatherPhoto={fatherPhoto} />
             </div>
@@ -739,11 +755,26 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                 }
               >
                 <div className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1 left-1/2 h-4 w-[92%] -translate-x-1/2 rounded-full bg-black/70 blur-md"
+                  />
                   <img
                     src={familyGroup}
                     alt="Family together praying to Ganpati Bappa"
-                    className="h-auto w-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.85)] select-none"
+                    className="relative h-auto w-full select-none"
+                    style={{
+                      filter: 'brightness(0.95) contrast(1.03) sepia(0.06) drop-shadow(0 14px 24px rgba(0,0,0,0.84))',
+                    }}
                     draggable={false}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[15%]"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(22, 4, 8, 0.36) 0%, rgba(22, 4, 8, 0.1) 55%, transparent 100%)',
+                    }}
                   />
                   <FatherFrameEmblem fatherPhoto={fatherPhoto} />
                 </div>
