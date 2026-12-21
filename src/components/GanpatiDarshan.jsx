@@ -1,41 +1,98 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Sparkles } from 'lucide-react';
 import ganpatiMandir from '../assets/ganpati-mandir.jpg';
-import { WEDDING_TEXT } from '../data/weddingData';
+import { FAMILY_MEMBERS, WEDDING_TEXT } from '../data/weddingData';
+import { templeAudio } from '../utils/templeAudio';
 import BrassDiya from './BrassDiya';
+import CartoonCharacter from './CartoonCharacter';
 
 /**
- * Divine inner Hindu Mandir scene revealed after passing through the Rajwadi gate:
- * - Gradual slow camera settle toward Ganpati Bappa
- * - 8 traditional brass diyas lighting up sequentially one by one
- * - Soft heavenly golden aura & subtle bell-sway highlight
- * - Sacred Hindi & English blessings
+ * Inside Ganpati Mandir full story sequence:
+ * 1. 'walk-in' -> All cartoon family members walk inside from the lower edge
+ *                 and take their respectful semicircle places facing Ganpati Bappa!
+ * 2. 'diya'    -> Deep Pragatya: Vaibhav & Geetaben hold glowing diyas as all 8 brass
+ *                 diyas light up sequentially one by one.
+ * 3. 'pray'    -> Peaceful Prayer: All characters fold hands high with closed happy eyes.
+ * 4. 'clap'    -> Joyful Aarti Clapping: All characters clap rhythmically in exact sync
+ *                 with soft manjira & clap audio + golden spark bursts!
  */
+const MANDIR_SPOTS = {
+  avnish: { left: 9, bottom: 13.5, z: 22 },
+  neela: { left: 21.5, bottom: 12.2, z: 24 },
+  vaibhav: { left: 36, bottom: 11.2, z: 28 },
+  geetaben: { left: 64, bottom: 11.2, z: 28 },
+  jiyaan: { left: 50, bottom: 9.8, z: 30 },
+  urvashi: { left: 78.5, bottom: 12.2, z: 24 },
+  niket: { left: 91, bottom: 13.5, z: 22 },
+};
+
+const DIYA_POSITIONS = [
+  { id: 1, left: '12%', bottom: '29.5%', size: 'sm' },
+  { id: 2, left: '24%', bottom: '27.8%', size: 'md' },
+  { id: 3, left: '35%', bottom: '26.5%', size: 'md' },
+  { id: 4, left: '44.5%', bottom: '25.8%', size: 'lg' },
+  { id: 5, left: '55.5%', bottom: '25.8%', size: 'lg' },
+  { id: 6, left: '65%', bottom: '26.5%', size: 'md' },
+  { id: 7, left: '76%', bottom: '27.8%', size: 'md' },
+  { id: 8, left: '88%', bottom: '29.5%', size: 'sm' },
+];
+
 export default function GanpatiDarshan({ onReplay }) {
+  // 'walk-in' -> 'diya' -> 'pray' -> 'clap'
+  const [stage, setStage] = useState('walk-in');
   const [litCount, setLitCount] = useState(0);
 
-  // Gradually light up all 8 brass diyas one by one
   useEffect(() => {
     const timers = [];
+
+    // 1. After walking onto the marble floor, begin Deep Pragatya
+    timers.push(window.setTimeout(() => setStage('diya'), 1450));
+
+    // Light all 8 brass diyas sequentially during Deep Pragatya
     for (let i = 1; i <= 8; i++) {
-      timers.push(window.setTimeout(() => setLitCount(i), 500 + i * 380));
+      timers.push(window.setTimeout(() => setLitCount(i), 1600 + i * 330));
     }
-    return () => timers.forEach((t) => window.clearTimeout(t));
+
+    // 2. Serene group prayer moment
+    timers.push(
+      window.setTimeout(() => {
+        setStage('pray');
+        templeAudio.playTempleBell(587.33, 0.25);
+      }, 4850)
+    );
+
+    // 3. Joyful rhythmic Aarti clapping!
+    timers.push(
+      window.setTimeout(() => {
+        setStage('clap');
+        templeAudio.startAartiClaps();
+      }, 8100)
+    );
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      templeAudio.stopAartiClaps();
+    };
   }, []);
 
-  const diyaPositions = [
-    // Left arc
-    { id: 1, left: '10%', bottom: '18.5%', size: 'sm' },
-    { id: 2, left: '22%', bottom: '16.5%', size: 'md' },
-    { id: 3, left: '34%', bottom: '15%', size: 'md' },
-    { id: 4, left: '44.5%', bottom: '14.2%', size: 'lg' },
-    // Right arc (mirror)
-    { id: 5, left: '55.5%', bottom: '14.2%', size: 'lg' },
-    { id: 6, left: '66%', bottom: '15%', size: 'md' },
-    { id: 7, left: '78%', bottom: '16.5%', size: 'md' },
-    { id: 8, left: '90%', bottom: '18.5%', size: 'sm' },
-  ];
+  const getPose = (member) => {
+    if (stage === 'walk-in') return 'walk';
+    if (stage === 'diya') {
+      return member.id === 'vaibhav' || member.id === 'geetaben' ? 'diya' : 'namaste';
+    }
+    if (stage === 'pray') return 'pray';
+    return 'clap';
+  };
+
+  const stageBanner =
+    stage === 'diya'
+      ? WEDDING_TEXT.deepPragatyaLabel
+      : stage === 'pray'
+        ? WEDDING_TEXT.prayLabel
+        : stage === 'clap'
+          ? WEDDING_TEXT.clapLabel
+          : 'Entering the Sacred Mandir...';
 
   return (
     <motion.section
@@ -43,7 +100,7 @@ export default function GanpatiDarshan({ onReplay }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
       className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#140307]"
     >
       {/* Warm surrounding sanctuary glow on desktop */}
@@ -58,9 +115,9 @@ export default function GanpatiDarshan({ onReplay }) {
 
       {/* Mandir Frame */}
       <motion.div
-        initial={{ scale: 1.12 }}
+        initial={{ scale: 1.09 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 3.2, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 2.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-full max-w-[540px] flex-1 overflow-hidden sm:my-4 sm:flex-none sm:rounded-[28px] sm:border sm:border-[#E4BE6D]/45 sm:shadow-[0_30px_90px_rgba(0,0,0,0.88)]"
         style={{
           aspectRatio: '9 / 16',
@@ -70,57 +127,47 @@ export default function GanpatiDarshan({ onReplay }) {
         <img
           src={ganpatiMandir}
           alt="Divine Ganpati Bappa inside traditional Hindu Mandir"
-          className="h-full w-full object-cover object-center select-none"
+          className="h-full w-full object-cover object-top select-none"
           draggable={false}
         />
 
-        {/* Heavenly breathing divine halo behind Ganpati Bappa's crown */}
+        {/* Breathing divine golden halo behind Ganpati Bappa */}
         <div
           aria-hidden="true"
-          className="divine-glow-breathe pointer-events-none absolute top-[26%] left-1/2 h-[48%] w-[86%] -translate-x-1/2 rounded-full"
+          className="divine-glow-breathe pointer-events-none absolute top-[23%] left-1/2 h-[44%] w-[86%] -translate-x-1/2 rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(255, 236, 162, 0.38) 0%, rgba(242, 178, 56, 0.14) 44%, transparent 72%)',
+              stage === 'clap'
+                ? 'radial-gradient(circle, rgba(255, 240, 170, 0.52) 0%, rgba(245, 182, 54, 0.22) 45%, transparent 74%)'
+                : 'radial-gradient(circle, rgba(255, 236, 162, 0.36) 0%, rgba(242, 178, 56, 0.14) 44%, transparent 72%)',
             mixBlendMode: 'screen',
           }}
         />
 
-        {/* Subtle golden light beams from top */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[55%]"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(255,228,150,0.22) 0%, rgba(255,198,90,0.06) 55%, transparent 100%)',
-          }}
-        />
-
-        {/* Top dark soft vignette for sacred title contrast */}
+        {/* Soft top & bottom vignettes */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[25%]"
           style={{
             background:
-              'linear-gradient(to bottom, rgba(22, 4, 8, 0.84) 0%, rgba(30, 6, 10, 0.42) 55%, transparent 100%)',
+              'linear-gradient(to bottom, rgba(22, 4, 8, 0.86) 0%, rgba(30, 6, 10, 0.44) 55%, transparent 100%)',
           }}
         />
-
-        {/* Bottom warm maroon floor glow anchoring the lit diyas & subtitle */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%]"
           style={{
             background:
-              'linear-gradient(to top, rgba(18, 3, 7, 0.94) 0%, rgba(38, 8, 13, 0.62) 52%, transparent 100%)',
+              'linear-gradient(to top, rgba(18, 3, 7, 0.94) 0%, rgba(38, 8, 13, 0.65) 56%, transparent 100%)',
           }}
         />
 
-        {/* Sacred Opening Invocations */}
+        {/* Sacred Top Invocations */}
         <motion.div
           initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-x-0 top-[4.5%] z-20 flex flex-col items-center px-5 text-center"
+          transition={{ duration: 1.0, delay: 0.25 }}
+          className="pointer-events-none absolute inset-x-0 top-[4%] z-20 flex flex-col items-center px-5 text-center"
         >
           <div className="mb-1 flex items-center gap-2 text-[#F5D688]">
             <Sparkles className="h-3 w-3" />
@@ -130,17 +177,31 @@ export default function GanpatiDarshan({ onReplay }) {
             <Sparkles className="h-3 w-3" />
           </div>
 
-          <h2 className="font-hindi text-royal-gold-shimmer text-[2rem] leading-[1.32] font-bold sm:text-[2.45rem]">
+          <h2 className="font-hindi text-royal-gold-shimmer text-[1.95rem] leading-[1.3] font-bold sm:text-[2.4rem]">
             {WEDDING_TEXT.ganpatiHindi}
           </h2>
-          <p className="font-hindi text-royal-gold mt-0.5 text-[1.15rem] font-semibold tracking-wide sm:text-[1.35rem]">
+          <p className="font-hindi text-royal-gold mt-0.5 text-[1.1rem] font-semibold tracking-wide sm:text-[1.3rem]">
             {WEDDING_TEXT.ganpatiMorya}
           </p>
+
+          {/* Active Ritual Badge (Deep Pragatya / Prayer / Clapping Aarti) */}
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={stage}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.4 }}
+              className="mt-2 rounded-full border border-[#E4BE6D]/45 bg-[#1D0409]/78 px-3.5 py-1 text-[10.5px] font-medium tracking-wider text-[#FFF0C6] backdrop-blur-sm sm:text-[11.5px]"
+            >
+              {stageBanner}
+            </motion.p>
+          </AnimatePresence>
         </motion.div>
 
-        {/* 8 Traditional Brass Diyas lighting up gradually in front of Ganpati Bappa */}
+        {/* 8 Traditional Brass Diyas lighting up one by one in front of Ganpati Bappa */}
         <div className="pointer-events-none absolute inset-0 z-20">
-          {diyaPositions.map((d, idx) => (
+          {DIYA_POSITIONS.map((d, idx) => (
             <div
               key={d.id}
               className="absolute -translate-x-1/2"
@@ -151,28 +212,62 @@ export default function GanpatiDarshan({ onReplay }) {
           ))}
         </div>
 
-        {/* Bottom Blessing Message & Replay Control */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.0, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-x-0 bottom-[3%] z-30 flex flex-col items-center gap-3 px-5 text-center"
-        >
-          <p className="font-serif-royal text-[1.22rem] italic tracking-wide text-[#FFF1CC] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-[1.38rem]">
-            {WEDDING_TEXT.ganpatiSubtitle}
-          </p>
+        {/* All Cartoon Family Characters walking in -> Deep Pragatya -> Pray -> Clapping! */}
+        <div className="pointer-events-none absolute inset-0 z-30">
+          {FAMILY_MEMBERS.map((member) => {
+            const spot = MANDIR_SPOTS[member.id];
+            return (
+              <motion.div
+                key={member.id}
+                className="absolute -translate-x-1/2"
+                style={{ zIndex: spot.z }}
+                initial={{
+                  left: '50%',
+                  bottom: '-18%',
+                  scale: 0.72,
+                  opacity: 0,
+                }}
+                animate={{
+                  left: `${spot.left}%`,
+                  bottom: `${spot.bottom}%`,
+                  scale: 1,
+                  opacity: 1,
+                }}
+                transition={{
+                  duration: 1.2,
+                  delay: member.walkDelay * 0.65,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <CartoonCharacter
+                  member={member}
+                  pose={getPose(member)}
+                  showNameplate={stage !== 'walk-in'}
+                  size="mandir"
+                />
+              </motion.div>
+            );
+          })}
+        </div>
 
-          <p className="font-cinzel text-[10px] font-semibold tracking-[0.28em] uppercase text-[#E4BE6D]/95 sm:text-[11px]">
-            {WEDDING_TEXT.coupleTitle}
+        {/* Bottom Subtitle & Controls */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 1.1 }}
+          className="absolute inset-x-0 bottom-[2.2%] z-40 flex flex-col items-center gap-2 px-4 text-center"
+        >
+          <p className="font-serif-royal text-[1.1rem] italic tracking-wide text-[#FFF1CC] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-[1.28rem]">
+            {WEDDING_TEXT.ganpatiSubtitle}
           </p>
 
           <button
             type="button"
             onClick={onReplay}
-            className="mt-1 inline-flex min-h-[42px] cursor-pointer touch-manipulation items-center gap-2 rounded-full border border-[#E4BE6D]/55 bg-[#20050A]/80 px-5 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F7DC96] backdrop-blur-md transition hover:bg-[#3A0A16] active:scale-95"
+            className="inline-flex min-h-[38px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border border-[#E4BE6D]/55 bg-[#20050A]/85 px-4 py-1.5 text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#F7DC96] backdrop-blur-md transition hover:bg-[#3A0A16] active:scale-95"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span>Replay Entrance</span>
+            <span>Replay</span>
           </button>
         </motion.div>
       </motion.div>

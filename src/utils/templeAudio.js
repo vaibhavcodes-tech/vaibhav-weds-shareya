@@ -2,7 +2,7 @@
  * Gentle procedural devotional audio engine using Web Audio API:
  * - Warm brass temple bell chimes with natural harmonic decay
  * - Soft serene tanpura-like drone (Sa - Pa) for Ganpati Darshan
- * Requires zero external MP3 downloads and respects mute/unmute cleanly.
+ * - Rhythmic gentle palm clap + brass manjira beat synced to the 580ms aarti clap cycle
  */
 class TempleAudioEngine {
   constructor() {
@@ -12,6 +12,8 @@ class TempleAudioEngine {
     this.muted = false;
     this.running = false;
     this.bellTimer = null;
+    this.clapTimer = null;
+    this.beatIndex = 0;
   }
 
   ensureContext() {
@@ -35,7 +37,6 @@ class TempleAudioEngine {
     if (!ctx || this.muted) return;
 
     const now = ctx.currentTime;
-    // Authentic brass bell inharmonic partials
     const partials = [
       { ratio: 1.0, amp: 0.48, decay: 3.8 },
       { ratio: 2.0, amp: 0.26, decay: 2.7 },
@@ -60,6 +61,51 @@ class TempleAudioEngine {
     });
   }
 
+  playSoftClapAndManjira(accent = false) {
+    const ctx = this.ensureContext();
+    if (!ctx || this.muted) return;
+    const now = ctx.currentTime;
+
+    // Gentle filtered noise burst for warm group hand-clap
+    const bufferSize = Math.floor(ctx.sampleRate * 0.085);
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1150, now);
+    filter.Q.setValueAtTime(1.1, now);
+
+    const clapGain = ctx.createGain();
+    clapGain.gain.setValueAtTime(accent ? 0.18 : 0.11, now);
+    clapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+    noise.connect(filter);
+    filter.connect(clapGain);
+    clapGain.connect(this.masterGain);
+    noise.start(now);
+
+    // Subtle brass manjira chime on alternate beats
+    if (accent) {
+      const osc = ctx.createOscillator();
+      const mGain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(2480, now);
+      mGain.gain.setValueAtTime(0.0001, now);
+      mGain.gain.exponentialRampToValueAtTime(0.06, now + 0.006);
+      mGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      osc.connect(mGain);
+      mGain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    }
+  }
+
   startDarshanAmbience() {
     const ctx = this.ensureContext();
     if (!ctx || this.running) return;
@@ -77,7 +123,6 @@ class TempleAudioEngine {
     this.droneGain.connect(lowpass);
     lowpass.connect(this.masterGain);
 
-    // Warm devotional tanpura chord (C3, G3, C4 with subtle detune)
     const freqs = [130.81, 196.0, 261.63, 262.1];
     this.droneOscs = freqs.map((freq, idx) => {
       const osc = ctx.createOscillator();
@@ -91,11 +136,9 @@ class TempleAudioEngine {
       return osc;
     });
 
-    // Opening double chime
     this.playTempleBell(523.25, 0.32);
     setTimeout(() => this.playTempleBell(659.25, 0.22), 550);
 
-    // Occasional distant peaceful bell chime
     this.bellTimer = window.setInterval(() => {
       if (!this.muted && this.running) {
         const notes = [523.25, 587.33, 659.25, 783.99];
@@ -103,6 +146,26 @@ class TempleAudioEngine {
         this.playTempleBell(note, 0.14);
       }
     }, 6800);
+  }
+
+  startAartiClaps() {
+    this.stopAartiClaps();
+    this.beatIndex = 0;
+    this.playSoftClapAndManjira(true);
+    // Synced directly to CartoonCharacter 0.58s clap animation
+    this.clapTimer = window.setInterval(() => {
+      if (!this.muted && this.running) {
+        this.beatIndex += 1;
+        this.playSoftClapAndManjira(this.beatIndex % 2 === 0);
+      }
+    }, 580);
+  }
+
+  stopAartiClaps() {
+    if (this.clapTimer) {
+      window.clearInterval(this.clapTimer);
+      this.clapTimer = null;
+    }
   }
 
   toggleMute() {
@@ -118,6 +181,7 @@ class TempleAudioEngine {
 
   stop() {
     this.running = false;
+    this.stopAartiClaps();
     if (this.bellTimer) {
       window.clearInterval(this.bellTimer);
       this.bellTimer = null;
