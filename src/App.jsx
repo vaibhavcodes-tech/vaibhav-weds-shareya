@@ -6,8 +6,9 @@ import RoyalScene from './components/RoyalScene';
 import { templeAudio } from './utils/templeAudio';
 
 export default function App() {
-  // Single seamless continuous flow:
-  // 'closed' -> 'opening' -> 'walking' -> 'mandir' (mandirStage: 'arrive' -> 'diya' -> 'pray' -> 'clap')
+  // Smooth movie-like sequence:
+  // 'closed' (full door + TAP TO OPEN) -> 'opening' (doors swing + unified family group appears)
+  // -> 'entering' (cinema dolly-in through doorway) -> 'mandir' ('arrive' -> 'diya' -> 'pray' -> 'clap')
   const [phase, setPhase] = useState('closed');
   const [mandirStage, setMandirStage] = useState('arrive');
   const [muted, setMuted] = useState(false);
@@ -31,43 +32,43 @@ export default function App() {
     templeAudio.startDarshanAmbience();
     setPhase('opening');
 
-    // 1. After doors swing wide open, family walks smoothly into the glowing archway
+    // Smooth dolly-in straight through the open scalloped doorway
     timersRef.current.push(
       window.setTimeout(() => {
-        setPhase('walking');
-      }, 1600)
+        setPhase('entering');
+      }, 2800)
     );
 
-    // 2. Seamless camera dolly enters Ganpati Mandir
+    // Reveal grand animated Ganpati Mandir
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('mandir');
         setMandirStage('arrive');
         templeAudio.playTempleBell(587.33, 0.28);
-      }, 3800)
+      }, 4550)
     );
 
-    // 3. Deep Pragatya (lighting all 8 brass diyas sequentially)
+    // Deep Pragatya across the real clay rangoli diyas
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('diya');
-      }, 4900)
+      }, 5450)
     );
 
-    // 4. Peaceful Prayer
+    // Peaceful Prayer
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('pray');
         templeAudio.playTempleBell(659.25, 0.24);
-      }, 8100)
+      }, 8650)
     );
 
-    // 5. Joyful Aarti Clapping with soft manjira & clap rhythm
+    // Joyful rhythmic clapping aarti
     timersRef.current.push(
       window.setTimeout(() => {
         setMandirStage('clap');
         templeAudio.startAartiClaps();
-      }, 11400)
+      }, 11850)
     );
   };
 
@@ -88,10 +89,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-[100dvh] w-full overflow-hidden bg-[#140307] text-[#FAF3E5]">
         <RoyalAtmosphere
-          mode={phase === 'mandir' ? 'darshan' : phase === 'walking' ? 'entering' : 'gate'}
+          mode={phase === 'mandir' ? 'darshan' : phase === 'entering' ? 'entering' : 'gate'}
         />
 
-        {/* Floating Audio Mute/Unmute Toggle */}
         <button
           type="button"
           onClick={handleToggleMute}
