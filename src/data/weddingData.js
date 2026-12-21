@@ -6,6 +6,8 @@ export const WEDDING_TEXT = {
   gujaratiWelcome: 'પધારો... અમારા લગ્ન પ્રસંગે આપનું હાર્દિક સ્વાગત છે!',
   openButton: 'OPEN THE DOOR',
   ganpatiHindi: 'श्री गणेशाय नमः',
+  ganpatiShlokaLine1: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।',
+  ganpatiShlokaLine2: 'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
   ganpatiMorya: 'गणपति बाप्पा मोरया!',
   ganpatiSubtitle: 'With the blessings of Lord Ganesha',
   deepPragatyaLabel: 'दीया प्रगट्य • Lighting the Sacred Diyas',
