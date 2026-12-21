@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw } from 'lucide-react';
 import palaceCutout from '../assets/palace-3d-cutout.webp';
 import door3d from '../assets/door-3d.jpg';
 import mandir3d from '../assets/mandir-3d.jpg';
@@ -136,7 +135,7 @@ function FatherFrameEmblem({ fatherPhoto }) {
  * 4. mandir   -> Pure Ganpati Darshan: ZERO text overlapping murti, temple pillars, or rangoli!
  *                Compact Mandir Ghant at top, Ganpati Bappa & rangoli 100% open, all sacred text cleanly on bottom floor.
  */
-export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay }) {
+export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
   const [litCount, setLitCount] = useState(0);
   const [fatherPhoto, setFatherPhoto] = useState(null);
 
@@ -409,7 +408,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 z-30 -translate-x-1/2 -translate-y-1/2"
-                  style={{ top: '59.2%' }}
+                  style={{ top: '55.5%' }}
                 >
                   <motion.span
                     className="absolute top-1/2 left-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFE59C]/80"
@@ -431,9 +430,9 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
             )}
           </AnimatePresence>
 
-          {/* Unified 3D family group — fades cleanly away ONCE on tap so it NEVER shows twice! */}
+          {/* Unified 3D family group — larger & prominently grounded along bottom with clean side breathing room */}
           <motion.div
-            className="pointer-events-none absolute left-1/2 bottom-0 z-30 w-[86%] origin-bottom -translate-x-1/2 px-1"
+            className="pointer-events-none absolute left-1/2 bottom-0 z-30 w-[96%] origin-bottom -translate-x-1/2"
             animate={
               isClosed
                 ? { opacity: 1, y: [0, -2, 0] }
@@ -564,53 +563,47 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor, onReplay })
           {/* Compact swinging brass Mandir Ghant hanging cleanly inside top archway (above crown!) */}
           {isMandir && <TempleBell />}
 
-          {/* Soft bottom gradient STRICTLY on the empty marble foreground below the rangoli (y = 77%..100%) */}
+          {/* Soft bottom gradient STRICTLY on the empty marble foreground below the rangoli (y = 79%..100%) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[25%]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[22%]"
             style={{
               background:
-                'linear-gradient(to top, rgba(16, 2, 6, 0.96) 0%, rgba(28, 5, 11, 0.82) 58%, transparent 100%)',
+                'linear-gradient(to top, rgba(16, 2, 6, 0.96) 0%, rgba(28, 5, 11, 0.78) 62%, transparent 100%)',
             }}
           />
 
-          {/* ALL SACRED TEXT & SHLOKA PLACED CLEANLY ON THE EMPTY MARBLE FLOOR BELOW THE RANGOLI */}
+          {/* Refined Royal Sacred Typography — zero Replay button, balanced spacing & crisp hierarchy */}
           <motion.div
             animate={{ opacity: isMandir ? 1 : 0, y: isMandir ? 0 : 14 }}
             transition={{ duration: 0.9, delay: 0.5 }}
-            className="absolute inset-x-0 bottom-[1.8%] z-30 flex flex-col items-center px-4 text-center"
+            className="pointer-events-none absolute inset-x-0 bottom-[3.2%] z-30 flex flex-col items-center px-5 text-center"
           >
-            <div className="mb-1 flex items-center gap-2">
-              <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#F0C86E]/90" />
-              <span className="h-1 w-1 rotate-45 bg-[#FFF0BE]" />
-              <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#F0C86E]/90" />
-            </div>
-
             <h2
-              className="font-hindi text-royal-gold-shimmer text-[1.6rem] leading-[1.2] sm:text-[1.95rem]"
-              style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.92))' }}
+              className="font-hindi text-royal-gold-shimmer text-[1.88rem] leading-[1.2] tracking-wide sm:text-[2.2rem]"
+              style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.92))' }}
             >
               {WEDDING_TEXT.ganpatiHindi}
             </h2>
 
-            <p className="font-hindi mt-1 text-[11.5px] leading-[1.65] text-[#FFF1CC] drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] sm:text-[13px]">
+            <div className="my-1.5 flex items-center gap-2.5">
+              <span className="h-px w-9 bg-gradient-to-r from-transparent to-[#F0C86E]/90" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#FFF0BE] shadow-[0_0_6px_#F5D688]" />
+              <span className="h-px w-9 bg-gradient-to-l from-transparent to-[#F0C86E]/90" />
+            </div>
+
+            <p className="font-hindi text-[13px] leading-[1.78] tracking-wide text-[#FFF3D6] drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] sm:text-[14.5px]">
               {WEDDING_TEXT.ganpatiShlokaLine1}
               <br />
               {WEDDING_TEXT.ganpatiShlokaLine2}
             </p>
 
-            <p className="font-serif-royal mt-1 text-[0.95rem] italic tracking-wide text-[#F3D792]/95 sm:text-[1.06rem]">
+            <p
+              className="font-script mt-1.5 text-[1.75rem] leading-[1.22] text-[#F7DF9E] sm:text-[2.05rem]"
+              style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.95))' }}
+            >
               {WEDDING_TEXT.ganpatiSubtitle}
             </p>
-
-            <button
-              type="button"
-              onClick={onReplay}
-              className="mt-2 inline-flex min-h-[32px] cursor-pointer touch-manipulation items-center gap-1.5 rounded-full border border-[#E4BE6D]/50 bg-[#20050A]/78 px-4 py-1 font-serif-royal text-[0.86rem] font-semibold italic tracking-wider text-[#F7DC96] backdrop-blur-md transition hover:bg-[#3A0A16] active:scale-95"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span>Replay</span>
-            </button>
           </motion.div>
         </motion.div>
       </div>

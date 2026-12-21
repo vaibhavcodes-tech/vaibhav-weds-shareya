@@ -62,12 +62,6 @@ export default function App() {
     );
   };
 
-  const handleReplay = () => {
-    clearTimers();
-    setPhase('closed');
-    setMandirStage('arrive');
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-[100dvh] w-full overflow-hidden bg-[#140307] text-[#FAF3E5]">
@@ -79,7 +73,6 @@ export default function App() {
           phase={phase}
           mandirStage={mandirStage}
           onOpenDoor={handleOpenDoor}
-          onReplay={handleReplay}
         />
       </div>
     </MotionConfig>
