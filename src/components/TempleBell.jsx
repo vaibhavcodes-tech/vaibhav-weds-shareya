@@ -1,21 +1,76 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { weddingAudio } from '../utils/weddingAudio';
+
+function playTempleBellSound(ctxRef) {
+  if (typeof window === 'undefined') return;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  if (!ctxRef.current) {
+    ctxRef.current = new AudioCtx();
+  }
+  const ctx = ctxRef.current;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+
+  const now = ctx.currentTime;
+  const master = ctx.createGain();
+  master.gain.value = 0.72;
+  master.connect(ctx.destination);
+
+  const ping = ctx.createOscillator();
+  const pingGain = ctx.createGain();
+  ping.type = 'triangle';
+  ping.frequency.setValueAtTime(1920, now);
+  ping.frequency.exponentialRampToValueAtTime(980, now + 0.045);
+  pingGain.gain.setValueAtTime(0.26, now);
+  pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+  ping.connect(pingGain);
+  pingGain.connect(master);
+  ping.start(now);
+  ping.stop(now + 0.07);
+
+  const fundamental = 440;
+  const partials = [
+    { ratio: 1.0, amp: 0.62, decay: 5.2 },
+    { ratio: 1.004, amp: 0.26, decay: 4.8 },
+    { ratio: 2.0, amp: 0.34, decay: 3.9 },
+    { ratio: 2.756, amp: 0.22, decay: 2.8 },
+    { ratio: 4.07, amp: 0.13, decay: 1.9 },
+    { ratio: 5.42, amp: 0.06, decay: 1.2 },
+  ];
+
+  partials.forEach(({ ratio, amp, decay }) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(fundamental * ratio, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(amp * 0.64, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+    osc.connect(gain);
+    gain.connect(master);
+    osc.start(now);
+    osc.stop(now + decay + 0.08);
+  });
+}
 
 /**
  * Interactive sculpted antique-brass Indian Mandir Ghant (hanging temple bell):
  * - Longer ornate brass link chain hanging down gracefully right above Ganpati Bappa's crown
  * - Sways gently left & right continuously
  * - Subtle wordless pulsing golden dot & ripple rings (matching the door touch indicator!)
- * - Tapping ducks background shloka music smoothly, swings the bell, and plays resonant brass bell sound
+ * - Plays resonant brass temple bell sound ONLY when tapped
  */
 export default function TempleBell({ className = '' }) {
   const [ringCount, setRingCount] = useState(0);
+  const audioCtxRef = useRef(null);
 
   const handleRing = (e) => {
     e.stopPropagation();
     setRingCount((n) => n + 1);
-    weddingAudio.ringBellWithDucking();
+    playTempleBellSound(audioCtxRef);
   };
 
   return (
