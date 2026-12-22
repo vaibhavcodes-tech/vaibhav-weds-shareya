@@ -64,7 +64,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-[100dvh] w-full overflow-hidden bg-[#140307] text-[#FAF3E5]">
+      <div
+        className={`relative min-h-[100dvh] w-full bg-[#140307] text-[#FAF3E5] ${
+          phase === 'mandir' ? 'overflow-y-auto overflow-x-clip' : 'overflow-hidden'
+        }`}
+      >
         <RoyalAtmosphere
           mode={phase === 'mandir' ? 'darshan' : phase === 'entering' ? 'entering' : 'gate'}
         />

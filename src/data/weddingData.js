@@ -11,6 +11,8 @@ export const WEDDING_TEXT = {
   ganpatiShlokaLine2: 'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
   ganpatiMorya: 'गणपति बाप्पा मोरया!',
   ganpatiSubtitle: 'With the blessings of Lord Ganesha',
+  saveTheDateLabel: 'Save the Date',
+  weddingDate: 'XX-XX-XXX',
   deepPragatyaLabel: 'दीया प्रगट्य • Lighting the Sacred Diyas',
   prayLabel: 'प्रार्थना • Praying to Lord Ganesha',
   clapLabel: 'गणपति बाप्पा मोरया • Joyful Aarti',

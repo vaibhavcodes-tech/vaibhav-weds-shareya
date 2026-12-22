@@ -6,6 +6,7 @@ import mandir3d from '../assets/mandir-3d.webp';
 import familyGroup from '../assets/family-group.webp';
 import { WEDDING_TEXT } from '../data/weddingData';
 import TempleBell from './TempleBell';
+import VarmalaScene from './VarmalaScene';
 
 /** Exact measured coordinates of all 8 real clay diyas encircling the rangoli */
 const RANGOLI_DIYAS = [
@@ -126,22 +127,33 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
   }, [isMandir, isDiya, isPray, isClap]);
 
   return (
-    <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#140307]">
+    <section
+      className={`relative flex min-h-[100dvh] w-full flex-col items-center bg-[#140307] ${
+        isMandir ? 'justify-start overflow-x-clip' : 'justify-center overflow-hidden'
+      }`}
+    >
       {/* Ambient royal twilight surround */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none fixed inset-0"
         style={{
           background:
             'radial-gradient(circle at 50% 42%, rgba(224, 174, 76, 0.22) 0%, rgba(74, 14, 24, 0.48) 46%, #120206 90%)',
         }}
       />
 
-      {/* Shared 9:16 Cinema Frame */}
+      {/* Shared 9:16 Cinema Column — unlocks smooth vertical scrolling into Slide 3 (Varmala) once inside mandir */}
       <div
-        className="relative w-full max-w-[540px] flex-1 overflow-hidden sm:my-4 sm:flex-none sm:rounded-[28px] sm:border sm:border-[#E4BE6D]/40 sm:shadow-[0_32px_96px_rgba(0,0,0,0.88)]"
-        style={{ aspectRatio: '9 / 16', maxHeight: '100dvh' }}
+        className={`relative w-full max-w-[540px] bg-[#280811] sm:my-4 sm:rounded-[28px] sm:border sm:border-[#E4BE6D]/40 sm:shadow-[0_32px_96px_rgba(0,0,0,0.88)] ${
+          isMandir ? 'overflow-hidden' : 'flex-1 overflow-hidden sm:flex-none'
+        }`}
+        style={isMandir ? undefined : { aspectRatio: '9 / 16', maxHeight: '100dvh' }}
       >
+        {/* SLIDE 1 + SLIDE 2 STAGE WRAPPER (9:16) */}
+        <div
+          className="relative z-20 w-full overflow-hidden"
+          style={isMandir ? { aspectRatio: '9 / 16' } : { height: '100%', width: '100%' }}
+        >
         {/* ============================================================== */}
         {/* LAYER A: RAJWADI PALACE + DOORS (SMOOTH SINGLE CAMERA DOLLY-IN) */}
         {/* ============================================================== */}
@@ -589,7 +601,32 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#FCE6AA]/65" />
             </div>
           </motion.div>
+
+          {/* Subtle wordless downward scroll indicator once inside Ganpati Mandir */}
+          {isMandir && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0.35, 0.85, 0.35], y: [0, 4, 0] }}
+              transition={{ duration: 2.2, delay: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute bottom-[0.6%] left-1/2 z-30 -translate-x-1/2"
+            >
+              <svg viewBox="0 0 24 12" className="h-2.5 w-5 text-[#FCE6AA]/90" fill="none">
+                <path
+                  d="M2 2l10 8 10-8"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </motion.div>
+          )}
         </motion.div>
+        </div>
+
+        {/* SLIDE 3: SEAMLESSLY MERGED DESTINATION WEDDING VARMALA SCENE (scrollable from Ganpati!) */}
+        {isMandir && <VarmalaScene />}
       </div>
     </section>
   );
