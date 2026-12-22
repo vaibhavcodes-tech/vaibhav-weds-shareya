@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import calendarRoomBg from '../assets/calendar-room-bg.webp';
 import kidsPlaying from '../assets/kids-playing.webp';
+import toysLeft from '../assets/toys-left.webp';
+import toysRight from '../assets/toys-right.webp';
 import { DECEMBER_2027_FUNCTIONS, WEDDING_TEXT } from '../data/weddingData';
 
 const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -198,17 +200,27 @@ export default function CalendarScrollScene() {
             <ScrollStick position="top" />
           </div>
 
-          {/* UNFURLING AGED PARCHMENT BODY */}
+          {/* UNFURLING AGED PARCHMENT BODY — glows & blinks gently while closed so guests tap to open */}
           <motion.div
             initial={false}
             animate={{
-              height: isOpen ? 'auto' : 24,
+              height: isOpen ? 'auto' : 30,
               opacity: 1,
+              boxShadow: isOpen
+                ? '0 14px 30px rgba(0,0,0,0.55)'
+                : [
+                    '0 10px 24px rgba(0,0,0,0.55), 0 0 0px rgba(252,230,170,0.0)',
+                    '0 10px 28px rgba(0,0,0,0.62), 0 0 22px rgba(252,230,170,0.65)',
+                    '0 10px 24px rgba(0,0,0,0.55), 0 0 0px rgba(252,230,170,0.0)',
+                  ],
             }}
             transition={{
               height: { duration: 0.95, ease: [0.22, 1, 0.36, 1] },
+              boxShadow: isOpen
+                ? { duration: 0.4 }
+                : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' },
             }}
-            className="relative z-10 w-[94%] overflow-hidden border-x border-[#9F713A]/70 shadow-[0_14px_30px_rgba(0,0,0,0.55)]"
+            className="relative z-10 w-[94%] overflow-hidden border-x border-[#9F713A]/70"
             style={{
               background:
                 'linear-gradient(180deg, #CFA469 0%, #F3E2BA 7%, #F7EAD0 50%, #EFE0BC 92%, #CBA167 100%)',
@@ -228,7 +240,7 @@ export default function CalendarScrollScene() {
               className="pointer-events-none absolute inset-[6px] rounded-[2px] border border-[#8D5A2A]/45"
             />
 
-            {/* Rolled-closed wax seal pulse hint */}
+            {/* Rolled-closed bright blinking wax-seal & golden ripple cue */}
             <AnimatePresence>
               {!isOpen && (
                 <motion.div
@@ -237,52 +249,61 @@ export default function CalendarScrollScene() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="flex h-6 w-full items-center justify-center"
+                  className="flex h-[30px] w-full items-center justify-center"
                 >
                   <div className="relative flex items-center justify-center">
                     <motion.span
-                      className="absolute h-6 w-6 rounded-full border border-[#8E1E36]/75"
-                      animate={{ scale: [0.5, 1.55], opacity: [0.85, 0] }}
-                      transition={{ duration: 1.9, repeat: Infinity, ease: 'easeOut' }}
+                      className="absolute h-7 w-7 rounded-full border-2 border-[#A6223E]/85"
+                      animate={{ scale: [0.45, 1.9], opacity: [0.95, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: 'easeOut' }}
                     />
-                    <span className="h-3 w-3 rounded-full bg-gradient-to-br from-[#B82D49] to-[#5E0E21] shadow-[0_0_8px_rgba(110,15,36,0.65)]" />
+                    <motion.span
+                      className="absolute h-7 w-7 rounded-full border border-[#F5D276]/95"
+                      animate={{ scale: [0.45, 1.9], opacity: [0.9, 0] }}
+                      transition={{ duration: 1.5, delay: 0.55, repeat: Infinity, ease: 'easeOut' }}
+                    />
+                    <motion.span
+                      className="h-3.5 w-3.5 rounded-full border border-[#FFE9A6]/90 bg-gradient-to-br from-[#C42B49] to-[#5E0E21] shadow-[0_0_12px_rgba(196,43,73,0.85)]"
+                      animate={{ scale: [0.85, 1.22, 0.85], opacity: [0.75, 1, 0.75] }}
+                      transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+                    />
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Full December 2027 Calendar content revealed smoothly as scroll unrolls */}
+            {/* Clean December 2027 Calendar — highlighted function dates ONLY (zero legend clutter!) */}
             <motion.div
               animate={{ opacity: isOpen ? 1 : 0 }}
               transition={{ duration: 0.45, delay: isOpen ? 0.28 : 0 }}
-              className={`relative px-2 py-2.5 text-[#4A0E1C] sm:px-3 sm:py-3 ${
+              className={`relative px-2.5 py-3 text-[#4A0E1C] sm:px-3.5 sm:py-3.5 ${
                 isOpen ? 'pointer-events-auto' : 'pointer-events-none select-none'
               }`}
             >
               {/* Month Title */}
-              <div className="mb-1 flex flex-col items-center">
+              <div className="mb-1.5 flex flex-col items-center">
                 <p
-                  className="text-[10.5px] font-bold tracking-[0.14em] text-[#5B1223] uppercase sm:text-[12px]"
+                  className="text-[11px] font-bold tracking-[0.16em] text-[#5B1223] uppercase sm:text-[12.5px]"
                   style={{ fontFamily: "'Tiro Devanagari Hindi', Georgia, serif" }}
                 >
                   December 2027
                 </p>
                 <div className="mt-0.5 flex items-center gap-1.5">
-                  <span className="h-px w-6 bg-[#8D5A2A]/55" />
+                  <span className="h-px w-7 bg-[#8D5A2A]/55" />
                   <span className="h-1 w-1 rotate-45 bg-[#8E1E36]" />
-                  <span className="h-px w-6 bg-[#8D5A2A]/55" />
+                  <span className="h-px w-7 bg-[#8D5A2A]/55" />
                 </div>
               </div>
 
               {/* Weekday Headers */}
-              <div className="grid grid-cols-7 text-center text-[8.5px] font-bold tracking-wider text-[#7A3F20] sm:text-[9.5px]">
+              <div className="grid grid-cols-7 text-center text-[9px] font-bold tracking-wider text-[#7A3F20] sm:text-[10px]">
                 {WEEKDAYS.map((wd, idx) => (
                   <span key={`${wd}-${idx}`}>{wd}</span>
                 ))}
               </div>
 
               {/* December 2027 Date Cells */}
-              <div className="mt-0.5 grid grid-cols-7 gap-y-[1px] text-center">
+              <div className="mt-1 grid grid-cols-7 gap-y-1 text-center">
                 {cells.map((day, idx) => {
                   if (!day) return <span key={`empty-${idx}`} />;
                   const fn = FUNCTION_MAP[day];
@@ -292,9 +313,8 @@ export default function CalendarScrollScene() {
                         <motion.span
                           initial={{ scale: 0.75 }}
                           animate={{ scale: isOpen ? 1 : 0.75 }}
-                          transition={{ duration: 0.35, delay: 0.45 }}
-                          title={`${day} Dec 2027 — ${fn.title}`}
-                          className="relative flex h-[18px] w-[18px] items-center justify-center rounded-full text-[9px] font-bold shadow-[0_1px_4px_rgba(74,14,28,0.28)] sm:h-[21px] sm:w-[21px] sm:text-[10px]"
+                          transition={{ duration: 0.35, delay: 0.4 }}
+                          className="relative flex h-[20px] w-[20px] items-center justify-center rounded-full text-[9.5px] font-bold shadow-[0_1px_4px_rgba(74,14,28,0.3)] sm:h-[23px] sm:w-[23px] sm:text-[10.5px]"
                           style={{
                             backgroundColor: fn.isMain ? fn.color : fn.badgeBg,
                             color: fn.isMain ? '#FCE6AA' : '#4A0E1C',
@@ -310,30 +330,13 @@ export default function CalendarScrollScene() {
                           )}
                         </motion.span>
                       ) : (
-                        <span className="text-[8.8px] font-medium text-[#4A2218]/90 sm:text-[9.8px]">
+                        <span className="text-[9.2px] font-medium text-[#4A2218]/90 sm:text-[10.2px]">
                           {day}
                         </span>
                       )}
                     </div>
                   );
                 })}
-              </div>
-
-              {/* Highlighted Wedding Function Legend */}
-              <div className="mt-1.5 border-t border-[#9B6B38]/35 pt-1">
-                <div className="grid grid-cols-2 gap-x-1.5 gap-y-0.5 text-left">
-                  {DECEMBER_2027_FUNCTIONS.map((fn) => (
-                    <div key={fn.day} className="flex items-center gap-1">
-                      <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full border border-[#4A0E1C]/20"
-                        style={{ backgroundColor: fn.color }}
-                      />
-                      <span className="truncate text-[7.2px] leading-tight font-semibold text-[#4A0E1C] sm:text-[8.4px]">
-                        {fn.day} Dec • {fn.title}
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -345,16 +348,40 @@ export default function CalendarScrollScene() {
         </button>
       </div>
 
-      {/* Soft grounded carpet shadow right underneath Jiyaan, Bhatriji & their toys */}
+      {/* Soft grounded carpet shadows beneath toys & kids */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[6.8%] left-1/2 z-20 h-6 w-[58%] -translate-x-1/2 rounded-full blur-[9px]"
-        style={{ background: 'radial-gradient(ellipse, rgba(28,8,10,0.62) 0%, transparent 74%)' }}
+        className="pointer-events-none absolute bottom-[6.8%] left-1/2 z-20 h-6 w-[90%] -translate-x-1/2 rounded-full blur-[10px]"
+        style={{ background: 'radial-gradient(ellipse, rgba(28,8,10,0.62) 0%, transparent 76%)' }}
+      />
+
+      {/* EXTRA TRADITIONAL WOODEN & PLUSH TOYS — flanking Bhatriji & Jiyaan on the royal carpet */}
+      <motion.img
+        src={toysLeft}
+        alt="Wooden rocking horse, rainbow stacking rings, and soft teddy bear"
+        className="pointer-events-none absolute bottom-[9%] left-[1.5%] z-20 w-[27%] max-w-[146px] select-none"
+        style={{ filter: 'brightness(0.95) contrast(1.03) sepia(0.06) drop-shadow(0 6px 12px rgba(0,0,0,0.48))' }}
+        initial={{ opacity: 0, x: -12 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, delay: 0.12 }}
+        draggable={false}
+      />
+      <motion.img
+        src={toysRight}
+        alt="Painted wooden toy train, toy dholak drum, wooden blocks, and spinning top"
+        className="pointer-events-none absolute right-[1%] bottom-[9%] z-20 w-[28%] max-w-[152px] select-none"
+        style={{ filter: 'brightness(0.95) contrast(1.03) sepia(0.06) drop-shadow(0 6px 12px rgba(0,0,0,0.48))' }}
+        initial={{ opacity: 0, x: 12 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, delay: 0.16 }}
+        draggable={false}
       />
 
       {/* JIYAAN & BHATRIJI PLAYING WITH TRADITIONAL WOODEN TOYS — seated squarely on the royal carpet */}
       <motion.div
-        className="pointer-events-none absolute bottom-[6.4%] left-1/2 z-30 w-[64%] max-w-[340px] origin-bottom -translate-x-1/2"
+        className="pointer-events-none absolute bottom-[6.4%] left-1/2 z-30 w-[62%] max-w-[334px] origin-bottom -translate-x-1/2"
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -374,13 +401,13 @@ export default function CalendarScrollScene() {
         />
       </motion.div>
 
-      {/* Subtle warm royal maroon velvet bottom finish matching Slides 1–3 */}
+      {/* Soft warm royal maroon velvet bottom gradient melting carpet edge cleanly into #280811 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[10%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[14%]"
         style={{
           background:
-            'linear-gradient(to top, #280811 0%, rgba(40, 8, 17, 0.72) 45%, transparent 100%)',
+            'linear-gradient(to top, #280811 0%, rgba(40, 8, 17, 0.78) 25%, rgba(48, 10, 22, 0.28) 65%, transparent 100%)',
         }}
       />
     </div>
