@@ -9,9 +9,7 @@ export default function App() {
   // 'closed' (soft welcome music) -> 'opening' -> 'entering' -> 'mandir' (Ganpati shloka ambience + bell ducking)
   const [phase, setPhase] = useState('closed');
   const [mandirStage, setMandirStage] = useState('arrive');
-  const phaseRef = useRef('closed');
   const timersRef = useRef([]);
-  phaseRef.current = phase;
 
   const clearTimers = () => {
     timersRef.current.forEach((t) => window.clearTimeout(t));
@@ -19,26 +17,29 @@ export default function App() {
   };
 
   useEffect(() => {
-    // Attempt gentle welcome music right away; on mobile browsers that block autoplay,
-    // unlock seamlessly on the guest's very first touch anywhere on the page.
+    // Preload both real MP3 tracks & start soft Indian wedding bansuri music right on reload.
+    // Mobile browsers that block autoplay until first interaction unlock cleanly on first touch/click/key.
     weddingAudio.playWelcomeMusic();
 
-    const unlockOnFirstTouch = () => {
-      weddingAudio.ensureContext();
-      if (phaseRef.current === 'closed') {
-        weddingAudio.playWelcomeMusic();
-      }
-      window.removeEventListener('pointerdown', unlockOnFirstTouch);
-      window.removeEventListener('touchstart', unlockOnFirstTouch);
+    const unlockOnFirstGesture = () => {
+      weddingAudio.unlockOnGesture();
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('touchstart', unlockOnFirstGesture);
+      window.removeEventListener('click', unlockOnFirstGesture);
+      window.removeEventListener('keydown', unlockOnFirstGesture);
     };
 
-    window.addEventListener('pointerdown', unlockOnFirstTouch, { passive: true });
-    window.addEventListener('touchstart', unlockOnFirstTouch, { passive: true });
+    window.addEventListener('pointerdown', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('touchstart', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('click', unlockOnFirstGesture, { passive: true });
+    window.addEventListener('keydown', unlockOnFirstGesture, { passive: true });
 
     return () => {
       clearTimers();
-      window.removeEventListener('pointerdown', unlockOnFirstTouch);
-      window.removeEventListener('touchstart', unlockOnFirstTouch);
+      window.removeEventListener('pointerdown', unlockOnFirstGesture);
+      window.removeEventListener('touchstart', unlockOnFirstGesture);
+      window.removeEventListener('click', unlockOnFirstGesture);
+      window.removeEventListener('keydown', unlockOnFirstGesture);
       weddingAudio.stopAll();
     };
   }, []);
@@ -46,7 +47,8 @@ export default function App() {
   const handleOpenDoor = () => {
     if (phase !== 'closed') return;
     clearTimers();
-    weddingAudio.ensureContext();
+    // Start the real chanted Ganpati Shloka song IMMEDIATELY inside the door-tap gesture!
+    weddingAudio.playGanpatiShlokaMusic();
     setPhase('opening');
 
     // 1. After doors swing wide open & family fades gently away, smooth camera dolly zooms straight inside
@@ -56,12 +58,11 @@ export default function App() {
       }, 1500)
     );
 
-    // 2. Arrive seamlessly inside Ganpati Mandir -> crossfade smoothly into Ganpati Shloka music!
+    // 2. Arrive seamlessly inside Ganpati Mandir while the sacred shloka continues playing
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('mandir');
         setMandirStage('arrive');
-        weddingAudio.playGanpatiShlokaMusic();
       }, 3400)
     );
 

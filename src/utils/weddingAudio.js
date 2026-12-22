@@ -1,57 +1,54 @@
 /**
- * Wedding Audio Engine:
- * - Slide 1: Soft royal welcome music (uses /music/welcome.mp3 if present, else warm synthesized Raag Bhupali flute/santoor bed)
- * - Slide 2: Devotional Ganpati Shloka ambience (uses /music/ganpati-shloka.mp3 if present, else serene OM drone + sacred shloka melody)
- * - Mandir Ghant tap: Automatically DUCKS background music smoothly down to ~14%, rings a rich resonant brass bell
- *   (or /music/bell.mp3 if present), then swells music softly back up after 3.8s.
+ * Wedding Audio Engine (Real License-Free MP3 Tracks + Resonant Brass Mandir Ghant):
+ * - Slide 1 (on load/reload): Soft Indian bansuri wedding welcome music (/music/welcome.mp3, CC BY-SA 3.0)
+ * - Door tap -> Slide 2: Real chanted Ganpati Gayatri Shloka (/music/ganpati-shloka.mp3, Public Domain)
+ *   starts SYNCHRONOUSLY inside the user's tap gesture so iPhone Safari & Android Chrome play immediately!
+ * - Mandir Ghant tap: Smoothly ducks the shloka volume down to ~14%, rings a resonant antique brass
+ *   temple bell (Web Audio harmonic synthesis), then gently swells the shloka back up after 3.8s.
  *
- * Keeps zero audio icons on screen and unlocks cleanly on first touch for iPhone Safari & Android Chrome.
+ * Keeps zero audio icons on screen.
  */
 
-const BHUPALI_NOTES = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+const WELCOME_URL = '/music/welcome.mp3';
+const SHLOKA_URL = '/music/ganpati-shloka.mp3';
 
-// Sacred slow devotional melodic cadence evoking "Vakratunda Mahakaya Suryakoti Samaprabha"
-const SHLOKA_PHRASE = [
-  // Vakratunda Mahakaya
-  { f: 261.63, d: 0.72 }, { f: 293.66, d: 0.56 }, { f: 329.63, d: 0.72 }, { f: 329.63, d: 0.65 },
-  { f: 293.66, d: 0.55 }, { f: 329.63, d: 0.65 }, { f: 392.0, d: 1.25 },
-  // Suryakoti Samaprabha
-  { f: 392.0, d: 0.65 }, { f: 440.0, d: 0.72 }, { f: 392.0, d: 0.6 }, { f: 329.63, d: 0.72 },
-  { f: 293.66, d: 0.62 }, { f: 261.63, d: 1.5 },
-  // Nirvighnam Kuru Me Deva
-  { f: 293.66, d: 0.65 }, { f: 329.63, d: 0.7 }, { f: 392.0, d: 0.7 }, { f: 392.0, d: 0.65 },
-  { f: 329.63, d: 0.6 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 1.15 },
-  // Sarvakaryeshu Sarvada
-  { f: 261.63, d: 0.6 }, { f: 293.66, d: 0.6 }, { f: 329.63, d: 0.68 }, { f: 293.66, d: 0.65 },
-  { f: 261.63, d: 2.0 },
-];
-
-async function checkMp3(url) {
-  try {
-    const res = await fetch(url, { method: 'HEAD' });
-    return res.ok && (res.headers.get('content-type') || '').includes('audio');
-  } catch {
-    return false;
-  }
-}
+const WELCOME_TARGET_VOL = 0.42;
+const SHLOKA_TARGET_VOL = 0.68;
 
 class WeddingAudioEngine {
   constructor() {
     this.ctx = null;
-    this.musicBus = null;
-    this.duckGain = null;
-    this.reverbSend = null;
     this.bellBus = null;
 
-    this.scene = 'idle'; // 'idle' | 'welcome' | 'ganpati'
+    this.welcomeEl = null;
+    this.shlokaEl = null;
+    this.fadeTimers = { welcome: null, shloka: null };
+
+    this.scene = 'idle'; // 'idle' | 'welcome' | 'shloka'
     this.isDucked = false;
     this.duckTimer = null;
+  }
 
-    this.synthTimers = [];
-    this.droneNodes = [];
-    this.activeEl = null;
-    this.activeFadeTimer = null;
-    this.fileCache = {};
+  ensureElements() {
+    if (typeof window === 'undefined') return;
+
+    if (!this.welcomeEl) {
+      const el = new Audio(WELCOME_URL);
+      el.loop = true;
+      el.preload = 'auto';
+      el.playsInline = true;
+      el.volume = 0;
+      this.welcomeEl = el;
+    }
+
+    if (!this.shlokaEl) {
+      const el = new Audio(SHLOKA_URL);
+      el.loop = true;
+      el.preload = 'auto';
+      el.playsInline = true;
+      el.volume = 0;
+      this.shlokaEl = el;
+    }
   }
 
   ensureContext() {
@@ -63,7 +60,6 @@ class WeddingAudioEngine {
       const ctx = new AudioCtx();
       this.ctx = ctx;
 
-      // Gentle master limiter so boosted mobile-friendly volumes stay warm with zero clipping
       const limiter = ctx.createDynamicsCompressor();
       limiter.threshold.value = -8;
       limiter.knee.value = 18;
@@ -72,301 +68,161 @@ class WeddingAudioEngine {
       limiter.release.value = 0.16;
       limiter.connect(ctx.destination);
 
-      // Ducking bus wraps ALL background music
-      this.duckGain = ctx.createGain();
-      this.duckGain.gain.value = 1.0;
-      this.duckGain.connect(limiter);
-
-      this.musicBus = ctx.createGain();
-      this.musicBus.gain.value = 0.78;
-      this.musicBus.connect(this.duckGain);
-
-      // Dedicated bell bus bypasses ducking so Mandir Ghant ALWAYS rings loud & crystal clear!
       this.bellBus = ctx.createGain();
-      this.bellBus.gain.value = 0.85;
+      this.bellBus.gain.value = 0.88;
       this.bellBus.connect(limiter);
-
-      // Warm courtyard echo/reverb network for serene bansuri/temple bloom
-      const delay = ctx.createDelay(1.0);
-      delay.delayTime.value = 0.36;
-      const fb = ctx.createGain();
-      fb.gain.value = 0.32;
-      const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 1100;
-      const wet = ctx.createGain();
-      wet.gain.value = 0.32;
-
-      delay.connect(lp);
-      lp.connect(fb);
-      fb.connect(delay);
-      lp.connect(wet);
-      wet.connect(this.musicBus);
-      this.reverbSend = delay;
     }
 
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
-    if (this.activeEl && this.activeEl.paused) {
-      this.activeEl.play().catch(() => {});
-    }
     return this.ctx;
   }
 
-  async hasFile(url) {
-    if (url in this.fileCache) return this.fileCache[url];
-    const ok = await checkMp3(url);
-    this.fileCache[url] = ok;
-    return ok;
-  }
-
-  clearSynth() {
-    this.synthTimers.forEach((t) => window.clearTimeout(t));
-    this.synthTimers = [];
-    if (this.droneNodes.length > 0 && this.ctx) {
-      const now = this.ctx.currentTime;
-      const old = this.droneNodes;
-      this.droneNodes = [];
-      old.forEach(({ osc, gain }) => {
-        try {
-          gain.gain.cancelScheduledValues(now);
-          gain.gain.setTargetAtTime(0.0001, now, 0.35);
-          osc.stop(now + 1.4);
-        } catch {}
-      });
-    }
-  }
-
-  stopActiveMp3(fadeMs = 900) {
-    const el = this.activeEl;
-    this.activeEl = null;
+  fadeAudio(key, el, toVol, durationMs = 900, pauseAtZero = false) {
     if (!el) return;
-    if (this.activeFadeTimer) {
-      window.clearInterval(this.activeFadeTimer);
-      this.activeFadeTimer = null;
+    if (this.fadeTimers[key]) {
+      window.clearInterval(this.fadeTimers[key]);
+      this.fadeTimers[key] = null;
     }
+
     const startVol = el.volume;
-    const steps = 15;
+    const steps = Math.max(1, Math.round(durationMs / 45));
     let i = 0;
-    const iv = window.setInterval(() => {
+
+    this.fadeTimers[key] = window.setInterval(() => {
       i += 1;
-      el.volume = Math.max(0, startVol * (1 - i / steps));
-      if (i >= steps) {
-        window.clearInterval(iv);
-        el.pause();
+      const t = Math.min(1, i / steps);
+      el.volume = Math.max(0, Math.min(1, startVol + (toVol - startVol) * t));
+      if (t >= 1) {
+        window.clearInterval(this.fadeTimers[key]);
+        this.fadeTimers[key] = null;
+        if (pauseAtZero && toVol <= 0.001) {
+          el.pause();
+        }
       }
-    }, Math.max(20, Math.round(fadeMs / steps)));
-  }
-
-  startMp3(url, targetVol = 0.55) {
-    this.stopActiveMp3(700);
-    const el = new Audio(url);
-    el.loop = true;
-    el.preload = 'auto';
-    el.volume = 0;
-    this.activeEl = el;
-    el.play()
-      .then(() => {
-        if (this.activeEl !== el) return;
-        const steps = 18;
-        let i = 0;
-        this.activeFadeTimer = window.setInterval(() => {
-          if (this.activeEl !== el) {
-            window.clearInterval(this.activeFadeTimer);
-            return;
-          }
-          i += 1;
-          const duckMul = this.isDucked ? 0.16 : 1.0;
-          el.volume = Math.min(1, targetVol * duckMul * (i / steps));
-          if (i >= steps) {
-            window.clearInterval(this.activeFadeTimer);
-            this.activeFadeTimer = null;
-          }
-        }, 70);
-      })
-      .catch(() => {});
-  }
-
-  startDrone(freqs, gainLevel = 0.11) {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    freqs.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const lp = ctx.createBiquadFilter();
-      const g = ctx.createGain();
-      osc.type = idx === 0 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      lp.type = 'lowpass';
-      lp.frequency.value = 540;
-      g.gain.setValueAtTime(0.0001, now);
-      const target = idx === 0 ? gainLevel : gainLevel * 0.65;
-      g.gain.setTargetAtTime(target, now, 0.9);
-
-      osc.connect(lp);
-      lp.connect(g);
-      g.connect(this.musicBus);
-      osc.start(now);
-      this.droneNodes.push({ osc, gain: g });
-    });
-  }
-
-  playSoftNote(freq, duration = 1.6, volume = 0.14, warm = false) {
-    const ctx = this.ctx;
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const lp = ctx.createBiquadFilter();
-    const g = ctx.createGain();
-
-    // Gentle flute/vocal warmth (sine + quiet triangle octave/detune)
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(warm ? freq * 0.5 : freq * 1.003, now);
-
-    const g2 = ctx.createGain();
-    g2.gain.value = warm ? 0.28 : 0.14;
-
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(warm ? 760 : 1280, now);
-
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(volume, now + (warm ? 0.16 : 0.09));
-    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-    osc.connect(lp);
-    osc2.connect(g2);
-    g2.connect(lp);
-    lp.connect(g);
-    g.connect(this.musicBus);
-    g.connect(this.reverbSend);
-
-    osc.start(now);
-    osc2.start(now);
-    osc.stop(now + duration + 0.08);
-    osc2.stop(now + duration + 0.08);
-  }
-
-  async playWelcomeMusic() {
-    if (this.scene === 'welcome' && (this.synthTimers.length > 0 || this.activeEl)) {
-      this.ensureContext();
-      return;
-    }
-    this.scene = 'welcome';
-    this.ensureContext();
-    this.clearSynth();
-
-    if (await this.hasFile('/music/welcome.mp3')) {
-      if (this.scene !== 'welcome') return;
-      this.startMp3('/music/welcome.mp3', 0.45);
-      return;
-    }
-    if (this.scene !== 'welcome') return;
-
-    this.stopActiveMp3(400);
-    // Warm soft royal welcome tanpura drone + dreamy Raag Bhupali flute notes
-    this.startDrone([130.81, 196.0, 261.63], 0.14);
-
-    const motif = [0, 2, 3, 5, 3, 2, 1, 2, 3, 4, 3, 2, 0];
-    let idx = 0;
-    const step = () => {
-      if (this.scene !== 'welcome') return;
-      const note = BHUPALI_NOTES[motif[idx % motif.length]];
-      this.playSoftNote(note, 2.3, 0.24, false);
-      // Occasional soft lower harmonic bloom
-      if (idx % 3 === 0) {
-        this.playSoftNote(note * 0.5, 2.9, 0.12, true);
-      }
-      idx += 1;
-      const waitMs = idx % 4 === 0 ? 1900 : 1240;
-      this.synthTimers.push(window.setTimeout(step, waitMs));
-    };
-    this.synthTimers.push(window.setTimeout(step, 350));
-  }
-
-  async playGanpatiShlokaMusic() {
-    if (this.scene === 'ganpati' && (this.synthTimers.length > 0 || this.activeEl)) {
-      this.ensureContext();
-      return;
-    }
-    this.scene = 'ganpati';
-    this.ensureContext();
-    this.clearSynth();
-
-    if (await this.hasFile('/music/ganpati-shloka.mp3')) {
-      if (this.scene !== 'ganpati') return;
-      this.startMp3('/music/ganpati-shloka.mp3', 0.58);
-      return;
-    }
-    if (this.scene !== 'ganpati') return;
-
-    this.stopActiveMp3(650);
-    // Deeper sacred OM / tanpura drone + slow meditative Vakratunda Mahakaya melodic chanting cadence
-    this.startDrone([130.81, 196.0, 261.63, 262.15], 0.17);
-
-    let idx = 0;
-    const step = () => {
-      if (this.scene !== 'ganpati') return;
-      const p = SHLOKA_PHRASE[idx % SHLOKA_PHRASE.length];
-      this.playSoftNote(p.f, p.d * 1.48, 0.3, true);
-      idx += 1;
-      const pauseMs = idx % SHLOKA_PHRASE.length === 0 ? 2100 : p.d * 980;
-      this.synthTimers.push(window.setTimeout(step, pauseMs));
-    };
-    this.synthTimers.push(window.setTimeout(step, 520));
+    }, 45);
   }
 
   /**
-   * Smoothly lowers background music volume (ducking) while the brass Mandir Ghant rings,
-   * then softly restores music volume once the resonant bell shimmer settles.
+   * Starts soft Indian bansuri wedding music on load/reload.
+   * Called synchronously so browsers that allow autoplay start immediately,
+   * and retried automatically on the user's very first interaction if blocked.
    */
-  async ringBellWithDucking() {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
+  playWelcomeMusic() {
+    this.ensureElements();
+    this.scene = 'welcome';
+    this.isDucked = false;
 
-    const now = ctx.currentTime;
+    const welcome = this.welcomeEl;
+    const shloka = this.shlokaEl;
+
+    if (shloka && !shloka.paused) {
+      this.fadeAudio('shloka', shloka, 0, 700, true);
+    }
+
+    if (!welcome) return;
+    if (!welcome.paused) {
+      this.fadeAudio('welcome', welcome, WELCOME_TARGET_VOL, 650, false);
+      return;
+    }
+
+    welcome.volume = 0;
+    const p = welcome.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        if (this.scene !== 'welcome') return;
+        this.fadeAudio('welcome', welcome, WELCOME_TARGET_VOL, 1200, false);
+      }).catch(() => {});
+    }
+  }
+
+  /**
+   * Starts the real chanted Ganpati Shloka song IMMEDIATELY when tapping to open the door.
+   * Synchronous play() inside the click/tap handler guarantees instant playback on iOS & Android.
+   */
+  playGanpatiShlokaMusic() {
+    this.ensureElements();
+    this.ensureContext();
+    this.scene = 'shloka';
+    this.isDucked = false;
+
+    const welcome = this.welcomeEl;
+    const shloka = this.shlokaEl;
+
+    // Crossfade welcome bansuri out smoothly as the palace doors swing wide open
+    if (welcome && !welcome.paused) {
+      this.fadeAudio('welcome', welcome, 0, 900, true);
+    }
+
+    if (!shloka) return;
+    if (shloka.paused) {
+      try {
+        shloka.currentTime = 0;
+      } catch {}
+      shloka.volume = 0.05;
+      const p = shloka.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (this.scene !== 'shloka') return;
+          const target = this.isDucked ? 0.1 : SHLOKA_TARGET_VOL;
+          this.fadeAudio('shloka', shloka, target, 850, false);
+        }).catch(() => {});
+      }
+    } else {
+      const target = this.isDucked ? 0.1 : SHLOKA_TARGET_VOL;
+      this.fadeAudio('shloka', shloka, target, 650, false);
+    }
+  }
+
+  /**
+   * Unlocks/resumes current scene's music on first browser gesture if autoplay was blocked.
+   */
+  unlockOnGesture() {
+    this.ensureContext();
+    if (this.scene === 'welcome' && this.welcomeEl && this.welcomeEl.paused) {
+      this.playWelcomeMusic();
+    } else if (this.scene === 'shloka' && this.shlokaEl && this.shlokaEl.paused) {
+      this.playGanpatiShlokaMusic();
+    }
+  }
+
+  /**
+   * Smoothly lowers shloka song volume (ducking) while the brass Mandir Ghant rings,
+   * then swells the shloka gently back up after the bell shimmer settles.
+   */
+  ringBellWithDucking() {
+    const ctx = this.ensureContext();
     this.isDucked = true;
 
-    // 1. Duck synthesized background music smoothly to 12%
-    if (this.duckGain) {
-      this.duckGain.gain.cancelScheduledValues(now);
-      this.duckGain.gain.setTargetAtTime(0.12, now, 0.08);
-    }
-    // Duck active MP3 music smoothly too
-    if (this.activeEl) {
-      const targetDuck = this.scene === 'ganpati' ? 0.1 : 0.08;
-      this.activeEl.volume = Math.min(this.activeEl.volume, targetDuck);
+    // 1. Smoothly duck background shloka (or welcome) track
+    if (this.scene === 'shloka' && this.shlokaEl && !this.shlokaEl.paused) {
+      this.fadeAudio('shloka', this.shlokaEl, 0.1, 180, false);
+    } else if (this.welcomeEl && !this.welcomeEl.paused) {
+      this.fadeAudio('welcome', this.welcomeEl, 0.08, 180, false);
     }
 
-    // 2. Ring real /music/bell.mp3 if available, else rich synthesized brass Mandir Ghant
-    if (await this.hasFile('/music/bell.mp3')) {
-      const bell = new Audio('/music/bell.mp3');
-      bell.volume = 0.92;
-      bell.play().catch(() => {});
-    } else {
-      // Metallic striker ping
+    // 2. Authentic thick bronze Mandir Ghant chime (loud, resonant, crisp harmonics)
+    if (ctx && this.bellBus) {
+      const now = ctx.currentTime;
+
       const ping = ctx.createOscillator();
       const pingGain = ctx.createGain();
       ping.type = 'triangle';
       ping.frequency.setValueAtTime(1920, now);
       ping.frequency.exponentialRampToValueAtTime(980, now + 0.045);
-      pingGain.gain.setValueAtTime(0.24, now);
+      pingGain.gain.setValueAtTime(0.26, now);
       pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
       ping.connect(pingGain);
       pingGain.connect(this.bellBus);
       ping.start(now);
       ping.stop(now + 0.07);
 
-      // Authentic thick bronze temple bell harmonic series with long warm shimmer decay
       const fundamental = 440;
       const partials = [
-        { ratio: 1.0, amp: 0.6, decay: 5.2 },
-        { ratio: 1.004, amp: 0.25, decay: 4.8 },
-        { ratio: 2.0, amp: 0.32, decay: 3.9 },
+        { ratio: 1.0, amp: 0.62, decay: 5.2 },
+        { ratio: 1.004, amp: 0.26, decay: 4.8 },
+        { ratio: 2.0, amp: 0.34, decay: 3.9 },
         { ratio: 2.756, amp: 0.22, decay: 2.8 },
         { ratio: 4.07, amp: 0.13, decay: 1.9 },
         { ratio: 5.42, amp: 0.06, decay: 1.2 },
@@ -378,7 +234,7 @@ class WeddingAudioEngine {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(fundamental * ratio, now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(amp * 0.62, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(amp * 0.64, now + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
         osc.connect(gain);
         gain.connect(this.bellBus);
@@ -387,40 +243,27 @@ class WeddingAudioEngine {
       });
     }
 
-    // 3. Smoothly restore background music volume after the bell rings out (3.8s)
+    // 3. Smoothly restore shloka volume after the bell rings out (3.8s)
     if (this.duckTimer) window.clearTimeout(this.duckTimer);
     this.duckTimer = window.setTimeout(() => {
       this.isDucked = false;
-      if (this.ctx && this.duckGain) {
-        this.duckGain.gain.cancelScheduledValues(this.ctx.currentTime);
-        this.duckGain.gain.setTargetAtTime(1.0, this.ctx.currentTime, 0.65);
-      }
-      if (this.activeEl) {
-        const target = this.scene === 'ganpati' ? 0.58 : 0.45;
-        const el = this.activeEl;
-        const start = el.volume;
-        let i = 0;
-        const iv = window.setInterval(() => {
-          if (this.isDucked || this.activeEl !== el) {
-            window.clearInterval(iv);
-            return;
-          }
-          i += 1;
-          el.volume = Math.min(target, start + (target - start) * (i / 14));
-          if (i >= 14) window.clearInterval(iv);
-        }, 65);
+      if (this.scene === 'shloka' && this.shlokaEl && !this.shlokaEl.paused) {
+        this.fadeAudio('shloka', this.shlokaEl, SHLOKA_TARGET_VOL, 1200, false);
+      } else if (this.scene === 'welcome' && this.welcomeEl && !this.welcomeEl.paused) {
+        this.fadeAudio('welcome', this.welcomeEl, WELCOME_TARGET_VOL, 1200, false);
       }
     }, 3800);
   }
 
   stopAll() {
     this.scene = 'idle';
+    this.isDucked = false;
     if (this.duckTimer) {
       window.clearTimeout(this.duckTimer);
       this.duckTimer = null;
     }
-    this.clearSynth();
-    this.stopActiveMp3(400);
+    this.fadeAudio('welcome', this.welcomeEl, 0, 350, true);
+    this.fadeAudio('shloka', this.shlokaEl, 0, 350, true);
   }
 }
 
