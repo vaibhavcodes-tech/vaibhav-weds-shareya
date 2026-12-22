@@ -63,19 +63,28 @@ class WeddingAudioEngine {
       const ctx = new AudioCtx();
       this.ctx = ctx;
 
-      // Ducking bus wraps ALL background music (both synthesized & MP3 fallback)
+      // Gentle master limiter so boosted mobile-friendly volumes stay warm with zero clipping
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -8;
+      limiter.knee.value = 18;
+      limiter.ratio.value = 4;
+      limiter.attack.value = 0.005;
+      limiter.release.value = 0.16;
+      limiter.connect(ctx.destination);
+
+      // Ducking bus wraps ALL background music
       this.duckGain = ctx.createGain();
       this.duckGain.gain.value = 1.0;
-      this.duckGain.connect(ctx.destination);
+      this.duckGain.connect(limiter);
 
       this.musicBus = ctx.createGain();
-      this.musicBus.gain.value = 0.38;
+      this.musicBus.gain.value = 0.78;
       this.musicBus.connect(this.duckGain);
 
       // Dedicated bell bus bypasses ducking so Mandir Ghant ALWAYS rings loud & crystal clear!
       this.bellBus = ctx.createGain();
-      this.bellBus.gain.value = 0.62;
-      this.bellBus.connect(ctx.destination);
+      this.bellBus.gain.value = 0.85;
+      this.bellBus.connect(limiter);
 
       // Warm courtyard echo/reverb network for serene bansuri/temple bloom
       const delay = ctx.createDelay(1.0);
@@ -98,6 +107,9 @@ class WeddingAudioEngine {
 
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
+    }
+    if (this.activeEl && this.activeEl.paused) {
+      this.activeEl.play().catch(() => {});
     }
     return this.ctx;
   }
@@ -257,20 +269,20 @@ class WeddingAudioEngine {
 
     this.stopActiveMp3(400);
     // Warm soft royal welcome tanpura drone + dreamy Raag Bhupali flute notes
-    this.startDrone([130.81, 196.0, 261.63], 0.085);
+    this.startDrone([130.81, 196.0, 261.63], 0.14);
 
     const motif = [0, 2, 3, 5, 3, 2, 1, 2, 3, 4, 3, 2, 0];
     let idx = 0;
     const step = () => {
       if (this.scene !== 'welcome') return;
       const note = BHUPALI_NOTES[motif[idx % motif.length]];
-      this.playSoftNote(note, 2.2, 0.11, false);
+      this.playSoftNote(note, 2.3, 0.24, false);
       // Occasional soft lower harmonic bloom
       if (idx % 3 === 0) {
-        this.playSoftNote(note * 0.5, 2.8, 0.06, true);
+        this.playSoftNote(note * 0.5, 2.9, 0.12, true);
       }
       idx += 1;
-      const waitMs = idx % 4 === 0 ? 1950 : 1280;
+      const waitMs = idx % 4 === 0 ? 1900 : 1240;
       this.synthTimers.push(window.setTimeout(step, waitMs));
     };
     this.synthTimers.push(window.setTimeout(step, 350));
@@ -294,15 +306,15 @@ class WeddingAudioEngine {
 
     this.stopActiveMp3(650);
     // Deeper sacred OM / tanpura drone + slow meditative Vakratunda Mahakaya melodic chanting cadence
-    this.startDrone([130.81, 196.0, 261.63, 262.15], 0.11);
+    this.startDrone([130.81, 196.0, 261.63, 262.15], 0.17);
 
     let idx = 0;
     const step = () => {
       if (this.scene !== 'ganpati') return;
       const p = SHLOKA_PHRASE[idx % SHLOKA_PHRASE.length];
-      this.playSoftNote(p.f, p.d * 1.45, 0.16, true);
+      this.playSoftNote(p.f, p.d * 1.48, 0.3, true);
       idx += 1;
-      const pauseMs = idx % SHLOKA_PHRASE.length === 0 ? 2200 : p.d * 980;
+      const pauseMs = idx % SHLOKA_PHRASE.length === 0 ? 2100 : p.d * 980;
       this.synthTimers.push(window.setTimeout(step, pauseMs));
     };
     this.synthTimers.push(window.setTimeout(step, 520));
@@ -319,10 +331,10 @@ class WeddingAudioEngine {
     const now = ctx.currentTime;
     this.isDucked = true;
 
-    // 1. Duck synthesized background music smoothly to 14%
+    // 1. Duck synthesized background music smoothly to 12%
     if (this.duckGain) {
       this.duckGain.gain.cancelScheduledValues(now);
-      this.duckGain.gain.setTargetAtTime(0.14, now, 0.08);
+      this.duckGain.gain.setTargetAtTime(0.12, now, 0.08);
     }
     // Duck active MP3 music smoothly too
     if (this.activeEl) {

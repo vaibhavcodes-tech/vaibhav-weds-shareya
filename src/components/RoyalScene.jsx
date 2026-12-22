@@ -366,11 +366,11 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
                   className="absolute inset-0 z-40 cursor-pointer touch-manipulation bg-transparent focus:outline-none"
                 />
 
-                {/* Subtle wordless pulsing golden ripple rings centered between the carved door panels */}
+                {/* Subtle wordless pulsing golden ripple rings centered cleanly above Vaibhav's head inside the arch */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 z-30 -translate-x-1/2 -translate-y-1/2"
-                  style={{ top: '59.2%' }}
+                  style={{ top: '55.5%' }}
                 >
                   <motion.span
                     className="absolute top-1/2 left-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFE59C]/80"
@@ -392,9 +392,9 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             )}
           </AnimatePresence>
 
-          {/* Unified 3D family group — smooth knee-up dissolve completely ABOVE the bottom text footer (zero ghost feet!) */}
+          {/* Unified 3D family group — enlarged & lowered slightly, smooth dissolve completely ABOVE the bottom text footer */}
           <motion.div
-            className="pointer-events-none absolute left-1/2 bottom-[5.8%] z-30 w-[96%] origin-bottom -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 bottom-[3.4%] z-30 w-[103%] max-w-none origin-bottom -translate-x-1/2"
             animate={
               isClosed
                 ? { opacity: 1, y: [0, -2, 0] }
@@ -410,9 +410,9 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               className="relative"
               style={{
                 WebkitMaskImage:
-                  'linear-gradient(to top, transparent 0%, transparent 15%, rgba(0,0,0,0.42) 25%, rgba(0,0,0,0.88) 36%, #000 44%)',
+                  'linear-gradient(to top, transparent 0%, transparent 17%, rgba(0,0,0,0.45) 27%, rgba(0,0,0,0.90) 37%, #000 44%)',
                 maskImage:
-                  'linear-gradient(to top, transparent 0%, transparent 15%, rgba(0,0,0,0.42) 25%, rgba(0,0,0,0.88) 36%, #000 44%)',
+                  'linear-gradient(to top, transparent 0%, transparent 17%, rgba(0,0,0,0.45) 27%, rgba(0,0,0,0.90) 37%, #000 44%)',
               }}
             >
               <img
