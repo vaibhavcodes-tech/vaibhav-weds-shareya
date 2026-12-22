@@ -4,6 +4,8 @@ import calendarRoomBg from '../assets/calendar-room-bg.webp';
 import kidsPlaying from '../assets/kids-playing.webp';
 import toysLeft from '../assets/toys-left.webp';
 import toysRight from '../assets/toys-right.webp';
+import scrollClosed from '../assets/scroll-closed.webp';
+import scrollOpen from '../assets/scroll-open.webp';
 import { DECEMBER_2027_FUNCTIONS, WEDDING_TEXT } from '../data/weddingData';
 
 const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -41,201 +43,18 @@ function LampGlow({ x, y, size, delay }) {
   );
 }
 
-/** Ornate turned teakwood & antique-gold scroll roller stick */
-function ScrollStick({ position = 'top' }) {
-  return (
-    <div className="relative flex w-[112%] -translate-x-[5.35%] items-center select-none">
-      {/* Left antique gold turned finial */}
-      <div
-        className="h-3.5 w-3.5 shrink-0 rounded-full border border-[#5D3908]/80 shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
-        style={{
-          background:
-            'radial-gradient(circle at 35% 30%, #FFF0BA 0%, #E5B85A 48%, #7A4B0E 100%)',
-        }}
-      />
-      <div
-        className="h-5 w-1.5 shrink-0 rounded-[2px] border border-[#543208]/70"
-        style={{
-          background:
-            'linear-gradient(to bottom, #FCE6A2 0%, #BA8528 52%, #593608 100%)',
-        }}
-      />
-      {/* Cylindrical turned wooden dowel */}
-      <div
-        className={`relative h-[18px] flex-1 border-y border-[#3B1E08]/70 ${
-          position === 'top'
-            ? 'shadow-[0_6px_14px_rgba(0,0,0,0.62)]'
-            : 'shadow-[0_8px_18px_rgba(0,0,0,0.72)]'
-        }`}
-        style={{
-          background:
-            'linear-gradient(to bottom, #8A5325 0%, #B8793E 26%, #6B3C17 62%, #3D1F09 100%)',
-        }}
-      >
-        {/* Subtle brass ring collars near ends */}
-        <span
-          aria-hidden="true"
-          className="absolute inset-y-0 left-3 w-1.5"
-          style={{
-            background: 'linear-gradient(to bottom, #FCE6A2, #B98324, #593508)',
-          }}
-        />
-        <span
-          aria-hidden="true"
-          className="absolute inset-y-0 right-3 w-1.5"
-          style={{
-            background: 'linear-gradient(to bottom, #FCE6A2, #B98324, #593508)',
-          }}
-        />
-      </div>
-      {/* Right antique gold turned finial */}
-      <div
-        className="h-5 w-1.5 shrink-0 rounded-[2px] border border-[#543208]/70"
-        style={{
-          background:
-            'linear-gradient(to bottom, #FCE6A2 0%, #BA8528 52%, #593608 100%)',
-        }}
-      />
-      <div
-        className="h-3.5 w-3.5 shrink-0 rounded-full border border-[#5D3908]/80 shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
-        style={{
-          background:
-            'radial-gradient(circle at 35% 30%, #FFF0BA 0%, #E5B85A 48%, #7A4B0E 100%)',
-        }}
-      />
-    </div>
-  );
-}
-
-/** Royal crimson & antique-gold silk ribbon holding the scroll closed until untied */
-function ScrollRibbon({ state }) {
-  // state: 'tied' | 'untying' | 'open'
-  const isTied = state === 'tied';
-  const isUntying = state === 'untying';
-
-  return (
-    <AnimatePresence>
-      {(isTied || isUntying) && (
-        <motion.div
-          key="scroll-ribbon"
-          aria-hidden="true"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: isUntying ? 0 : 1, y: isUntying ? 12 : 0 }}
-          exit={{ opacity: 0, scale: 0.92 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
-        >
-          {/* Vertical wrapped satin ribbon band */}
-          <motion.div
-            animate={isUntying ? { scaleX: 1.35, opacity: 0 } : { scaleX: 1, opacity: 1 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="absolute inset-y-[-14px] left-1/2 w-[18px] -translate-x-1/2 border-x border-[#F5D276]/70 shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-            style={{
-              background:
-                'linear-gradient(90deg, #560C1D 0%, #9E1F3B 28%, #C93252 50%, #8E1A33 75%, #4B0918 100%)',
-            }}
-          />
-
-          {/* Left & Right Satin Bow Loops (pull gracefully outward when untying!) */}
-          <motion.div
-            animate={
-              isUntying
-                ? { x: -34, rotate: -22, opacity: 0, scale: 0.85 }
-                : { x: 0, rotate: [-1.5, 1.5, -1.5], opacity: 1, scale: 1 }
-            }
-            transition={
-              isUntying
-                ? { duration: 0.55, ease: 'easeOut' }
-                : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
-            }
-            className="absolute right-1/2 mr-[3px] h-[24px] w-[30px] origin-right rounded-l-full rounded-r-[4px] border border-[#F5D276]/75 shadow-[0_4px_10px_rgba(0,0,0,0.55)]"
-            style={{
-              background:
-                'radial-gradient(ellipse at 35% 35%, #D93E5E 0%, #8E1A33 65%, #4D0A19 100%)',
-            }}
-          />
-          <motion.div
-            animate={
-              isUntying
-                ? { x: 34, rotate: 22, opacity: 0, scale: 0.85 }
-                : { x: 0, rotate: [1.5, -1.5, 1.5], opacity: 1, scale: 1 }
-            }
-            transition={
-              isUntying
-                ? { duration: 0.55, ease: 'easeOut' }
-                : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
-            }
-            className="absolute left-1/2 ml-[3px] h-[24px] w-[30px] origin-left rounded-l-[4px] rounded-r-full border border-[#F5D276]/75 shadow-[0_4px_10px_rgba(0,0,0,0.55)]"
-            style={{
-              background:
-                'radial-gradient(ellipse at 65% 35%, #D93E5E 0%, #8E1A33 65%, #4D0A19 100%)',
-            }}
-          />
-
-          {/* Flowing Left & Right Ribbon Tails */}
-          <motion.svg
-            viewBox="0 0 80 42"
-            className="absolute top-[52%] left-1/2 h-[38px] w-[72px] -translate-x-1/2 overflow-visible drop-shadow-[0_5px_10px_rgba(0,0,0,0.6)]"
-            animate={isUntying ? { y: 18, opacity: 0, scale: 1.08 } : { y: 0, opacity: 1 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
-          >
-            <path
-              d="M37 2 C30 14, 21 24, 10 38 L19 36 L22 41 C30 28, 36 16, 40 4 Z"
-              fill="#8C1832"
-              stroke="#F5D276"
-              strokeWidth="0.9"
-            />
-            <path
-              d="M43 2 C50 14, 59 24, 70 38 L61 36 L58 41 C50 28, 44 16, 40 4 Z"
-              fill="#A11F3C"
-              stroke="#F5D276"
-              strokeWidth="0.9"
-            />
-          </motion.svg>
-
-          {/* Pulsing Antique-Gold Center Knot / Wax Seal Clasp */}
-          <motion.div
-            animate={
-              isUntying
-                ? { scale: 1.25, opacity: 0 }
-                : {
-                    scale: [1, 1.12, 1],
-                    boxShadow: [
-                      '0 0 0 0 rgba(252,230,170,0.65), 0 3px 10px rgba(0,0,0,0.65)',
-                      '0 0 0 9px rgba(252,230,170,0), 0 3px 12px rgba(252,230,170,0.55)',
-                      '0 0 0 0 rgba(252,230,170,0.65), 0 3px 10px rgba(0,0,0,0.65)',
-                    ],
-                  }
-            }
-            transition={
-              isUntying
-                ? { duration: 0.4 }
-                : { duration: 1.5, repeat: Infinity, ease: 'easeInOut' }
-            }
-            className="relative z-10 h-5 w-5 rounded-full border border-[#FFF2BE] shadow-[0_3px_10px_rgba(0,0,0,0.65)]"
-            style={{
-              background:
-                'radial-gradient(circle at 35% 30%, #FFF3C4 0%, #DFB04F 48%, #7B4B0D 100%)',
-            }}
-          />
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
 /**
- * Slide 4 — Old-Style Interactive Rolled Parchment Scroll Calendar (December 2027)
- * Held closed by a royal silk ribbon; automatically unties & unrolls 1s after scrolling into view.
- * Also supports manual tap toggle anytime. Merged seamlessly from Slide 3.
+ * Slide 4 — Realistic Luxury 3D Royal Parchment Scroll Calendar (December 2027)
+ * - Displays the real 3D rolled scroll tied with a crimson-maroon satin & gold-zari ribbon bow + lotus wax seal.
+ * - Holds gracefully closed for 1.0 second after entering view, then smoothly unrolls into the matching
+ *   open heirloom parchment scroll revealing the highlighted December 2027 calendar.
+ * - Tap anytime to roll/unroll manually. Merged seamlessly from Slide 3 via #280811 velvet top fade.
  */
 export default function CalendarScrollScene() {
   const sectionRef = useRef(null);
   const autoTimersRef = useRef([]);
   const hasAutoOpenedRef = useRef(false);
-  // 'tied' -> 'untying' -> 'open'
-  const [scrollState, setScrollState] = useState('tied');
-  const isOpen = scrollState === 'open';
+  const [isOpen, setIsOpen] = useState(false);
 
   const clearAutoTimers = () => {
     autoTimersRef.current.forEach((t) => window.clearTimeout(t));
@@ -249,17 +68,11 @@ export default function CalendarScrollScene() {
     const triggerOpenSequence = () => {
       if (hasAutoOpenedRef.current) return;
       hasAutoOpenedRef.current = true;
-
-      // Hold ribbon tied cleanly for 1.0 second, then gracefully untie & unroll!
+      // Hold the real ribbon-tied royal scroll closed for 1.0s, then gracefully unroll!
       autoTimersRef.current.push(
         window.setTimeout(() => {
-          setScrollState('untying');
+          setIsOpen(true);
         }, 1000)
-      );
-      autoTimersRef.current.push(
-        window.setTimeout(() => {
-          setScrollState('open');
-        }, 1480)
       );
     };
 
@@ -283,14 +96,7 @@ export default function CalendarScrollScene() {
   const handleManualToggle = () => {
     clearAutoTimers();
     hasAutoOpenedRef.current = true;
-    if (scrollState === 'open') {
-      setScrollState('tied');
-    } else {
-      setScrollState('untying');
-      autoTimersRef.current.push(
-        window.setTimeout(() => setScrollState('open'), 420)
-      );
-    }
+    setIsOpen((prev) => !prev);
   };
 
   const cells = [];
@@ -356,104 +162,72 @@ export default function CalendarScrollScene() {
         </p>
       </motion.div>
 
-      {/* INTERACTIVE OLD-STYLE ROLLED PARCHMENT SCROLL CALENDAR — scales proportionally across mobile, iPad & desktop */}
-      <div className="absolute top-[23.5%] left-1/2 z-30 flex w-[56%] -translate-x-1/2 flex-col items-center">
-        {/* Hanging silk cord & antique gold pin */}
-        <div className="relative mb-0.5 flex flex-col items-center">
-          <span className="h-2.5 w-2.5 rounded-full border border-[#5D3908] bg-gradient-to-br from-[#FFF0BA] via-[#DFAF4E] to-[#7A4B0E] shadow-[0_2px_6px_rgba(0,0,0,0.65)]" />
-          <svg viewBox="0 0 120 20" className="-mt-0.5 h-4 w-28 overflow-visible" fill="none">
-            <path d="M60 0 L8 19 M60 0 L112 19" stroke="#D9A84C" strokeWidth="1.5" opacity="0.9" />
-          </svg>
-        </div>
-
-        {/* Clickable scroll wrapper — auto-unties ribbon & unrolls 1s after entering view; tap anytime to toggle */}
-        <button
-          type="button"
-          onClick={handleManualToggle}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? 'Roll up the wedding calendar scroll' : 'Tap to untie ribbon and open the December 2027 wedding calendar scroll'}
-          className="group relative flex w-full cursor-pointer touch-manipulation flex-col items-center bg-transparent p-0 focus:outline-none"
-        >
-          {/* Royal silk ribbon bow wrapping the closed rolled scroll */}
-          <ScrollRibbon state={scrollState} />
-
-          {/* TOP STICK */}
-          <div className="relative z-20 w-full">
-            <ScrollStick position="top" />
-          </div>
-
-          {/* UNFURLING AGED PARCHMENT BODY — gently blinks while ribbon is tied */}
+      {/* REALISTIC 3D ROYAL HEIRLOOM PARCHMENT SCROLL — centered cleanly inside the carved sandstone arch */}
+      <button
+        type="button"
+        onClick={handleManualToggle}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? 'Roll up the royal wedding calendar scroll' : 'Open the December 2027 royal wedding calendar scroll'}
+        className="absolute top-[20.5%] left-1/2 z-30 w-[61%] -translate-x-1/2 cursor-pointer touch-manipulation bg-transparent p-0 focus:outline-none"
+      >
+        <div className="relative w-full" style={{ aspectRatio: '640 / 793' }}>
+          {/* 1. REALISTIC 3D OPEN HEIRLOOM PARCHMENT SCROLL (unrolls smoothly downward!) */}
           <motion.div
             initial={false}
-            animate={{
-              height: isOpen ? 'auto' : 30,
-              opacity: 1,
-              boxShadow: isOpen
-                ? '0 14px 30px rgba(0,0,0,0.55)'
-                : [
-                    '0 10px 24px rgba(0,0,0,0.55), 0 0 0px rgba(252,230,170,0.0)',
-                    '0 10px 28px rgba(0,0,0,0.62), 0 0 22px rgba(252,230,170,0.68)',
-                    '0 10px 24px rgba(0,0,0,0.55), 0 0 0px rgba(252,230,170,0.0)',
-                  ],
-            }}
+            animate={
+              isOpen
+                ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }
+                : { clipPath: 'inset(0% 0% 72% 0%)', opacity: 0 }
+            }
             transition={{
-              height: { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
-              boxShadow: isOpen
-                ? { duration: 0.4 }
-                : { duration: 1.6, repeat: Infinity, ease: 'easeInOut' },
+              clipPath: { duration: 1.15, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 0.4, delay: isOpen ? 0.1 : 0 },
             }}
-            className="relative z-10 w-[94%] overflow-hidden border-x border-[#9F713A]/70"
-            style={{
-              background:
-                'linear-gradient(180deg, #CFA469 0%, #F3E2BA 7%, #F7EAD0 50%, #EFE0BC 92%, #CBA167 100%)',
-            }}
+            className="absolute inset-0"
           >
-            {/* Subtle aged paper fiber & warm border frame */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-25"
-              style={{
-                backgroundImage:
-                  'repeating-linear-gradient(0deg, rgba(130,86,38,0.14) 0px, rgba(130,86,38,0.14) 1px, transparent 1px, transparent 14px)',
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-[6px] rounded-[2px] border border-[#8D5A2A]/45"
+            <img
+              src={scrollOpen}
+              alt="Open antique royal parchment wedding scroll"
+              className="h-full w-full object-contain select-none"
+              style={{ filter: 'drop-shadow(0 16px 26px rgba(0,0,0,0.58))' }}
+              draggable={false}
             />
 
-            {/* Clean December 2027 Calendar — highlighted function dates ONLY (zero legend clutter!) */}
+            {/* Crisp December 2027 calendar printed directly onto the real ivory parchment paper */}
             <motion.div
               animate={{ opacity: isOpen ? 1 : 0 }}
-              transition={{ duration: 0.45, delay: isOpen ? 0.28 : 0 }}
-              className={`relative px-2.5 py-3 text-[#4A0E1C] sm:px-3.5 sm:py-3.5 ${
-                isOpen ? 'pointer-events-auto' : 'pointer-events-none select-none'
-              }`}
+              transition={{ duration: 0.55, delay: isOpen ? 0.42 : 0 }}
+              className="absolute flex flex-col justify-center text-[#4A0E1C]"
+              style={{
+                left: '18.5%',
+                right: '18.5%',
+                top: '30.5%',
+                bottom: '16.5%',
+              }}
             >
-              {/* Month Title */}
-              <div className="mb-1.5 flex flex-col items-center">
+              <div className="mb-1.5 flex flex-col items-center sm:mb-2">
                 <p
-                  className="text-[11px] font-bold tracking-[0.16em] text-[#5B1223] uppercase sm:text-[12.5px]"
+                  className="text-[10.5px] font-bold tracking-[0.16em] text-[#5B1223] uppercase sm:text-[13px] md:text-[14px]"
                   style={{ fontFamily: "'Tiro Devanagari Hindi', Georgia, serif" }}
                 >
                   December 2027
                 </p>
-                <div className="mt-0.5 flex items-center gap-1.5">
-                  <span className="h-px w-7 bg-[#8D5A2A]/55" />
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span className="h-px w-6 bg-[#8D5A2A]/60 sm:w-8" />
                   <span className="h-1 w-1 rotate-45 bg-[#8E1E36]" />
-                  <span className="h-px w-7 bg-[#8D5A2A]/55" />
+                  <span className="h-px w-6 bg-[#8D5A2A]/60 sm:w-8" />
                 </div>
               </div>
 
               {/* Weekday Headers */}
-              <div className="grid grid-cols-7 text-center text-[9px] font-bold tracking-wider text-[#7A3F20] sm:text-[10px]">
+              <div className="grid grid-cols-7 text-center text-[8.5px] font-bold tracking-wider text-[#7A3F20] sm:text-[10px] md:text-[11px]">
                 {WEEKDAYS.map((wd, idx) => (
                   <span key={`${wd}-${idx}`}>{wd}</span>
                 ))}
               </div>
 
-              {/* December 2027 Date Cells */}
-              <div className="mt-1 grid grid-cols-7 gap-y-1 text-center">
+              {/* December 2027 Dates — highlighted function dates ONLY */}
+              <div className="mt-1 grid grid-cols-7 gap-y-[2px] text-center sm:mt-1.5 sm:gap-y-1">
                 {cells.map((day, idx) => {
                   if (!day) return <span key={`empty-${idx}`} />;
                   const fn = FUNCTION_MAP[day];
@@ -461,10 +235,10 @@ export default function CalendarScrollScene() {
                     <div key={day} className="relative flex items-center justify-center py-[1px]">
                       {fn ? (
                         <motion.span
-                          initial={{ scale: 0.75 }}
-                          animate={{ scale: isOpen ? 1 : 0.75 }}
-                          transition={{ duration: 0.35, delay: 0.4 }}
-                          className="relative flex h-[20px] w-[20px] items-center justify-center rounded-full text-[9.5px] font-bold shadow-[0_1px_4px_rgba(74,14,28,0.3)] sm:h-[23px] sm:w-[23px] sm:text-[10.5px]"
+                          initial={{ scale: 0.8 }}
+                          animate={{ scale: isOpen ? 1 : 0.8 }}
+                          transition={{ duration: 0.4, delay: 0.55 }}
+                          className="relative flex h-[19px] w-[19px] items-center justify-center rounded-full text-[9px] font-bold shadow-[0_1px_4px_rgba(74,14,28,0.28)] sm:h-[23px] sm:w-[23px] sm:text-[10.5px] md:h-[25px] md:w-[25px] md:text-[11.5px]"
                           style={{
                             backgroundColor: fn.isMain ? fn.color : fn.badgeBg,
                             color: fn.isMain ? '#FCE6AA' : '#4A0E1C',
@@ -480,7 +254,7 @@ export default function CalendarScrollScene() {
                           )}
                         </motion.span>
                       ) : (
-                        <span className="text-[9.2px] font-medium text-[#4A2218]/90 sm:text-[10.2px]">
+                        <span className="text-[8.8px] font-medium text-[#4A2218]/92 sm:text-[10.2px] md:text-[11px]">
                           {day}
                         </span>
                       )}
@@ -491,12 +265,35 @@ export default function CalendarScrollScene() {
             </motion.div>
           </motion.div>
 
-          {/* BOTTOM STICK */}
-          <div className="relative z-20 w-full">
-            <ScrollStick position="bottom" />
-          </div>
-        </button>
-      </div>
+          {/* 2. REALISTIC 3D CLOSED SCROLL TIED WITH VELVET-SATIN RIBBON BOW & LOTUS WAX SEAL */}
+          <AnimatePresence>
+            {!isOpen && (
+              <motion.div
+                key="royal-closed-scroll"
+                initial={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.03, y: 10 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-x-0 top-[0.5%] z-20"
+              >
+                <motion.img
+                  src={scrollClosed}
+                  alt="Rolled royal wedding scroll tied with maroon velvet-satin silk ribbon and gold lotus wax seal"
+                  className="h-auto w-full select-none"
+                  animate={{
+                    filter: [
+                      'drop-shadow(0 14px 24px rgba(0,0,0,0.58))',
+                      'drop-shadow(0 16px 30px rgba(252,230,170,0.28)) drop-shadow(0 14px 24px rgba(0,0,0,0.55))',
+                      'drop-shadow(0 14px 24px rgba(0,0,0,0.58))',
+                    ],
+                  }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                  draggable={false}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </button>
 
       {/* Soft grounded carpet shadows beneath toys & kids */}
       <div
