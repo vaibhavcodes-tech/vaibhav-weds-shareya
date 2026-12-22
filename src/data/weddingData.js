@@ -13,10 +13,23 @@ export const WEDDING_TEXT = {
   ganpatiSubtitle: 'With the blessings of Lord Ganesha',
   saveTheDateLabel: 'Save the Date',
   weddingDate: 'XX-XX-XXX',
+  calendarHeading: 'Wedding Celebrations',
+  calendarMonthLabel: 'December 2027',
   deepPragatyaLabel: 'दीया प्रगट्य • Lighting the Sacred Diyas',
   prayLabel: 'प्रार्थना • Praying to Lord Ganesha',
   clapLabel: 'गणपति बाप्पा मोरया • Joyful Aarti',
 };
+
+/**
+ * Placeholder highlighted wedding function dates for the December 2027 scroll calendar.
+ * Update the `day` / `title` values anytime to match your final muhurat dates!
+ */
+export const DECEMBER_2027_FUNCTIONS = [
+  { day: 10, title: 'Ganesh Sthapana', color: '#D97A1E', badgeBg: '#FDE6C4' },
+  { day: 11, title: 'Haldi & Mehendi', color: '#C28A0C', badgeBg: '#FBF0BF' },
+  { day: 12, title: 'Sangeet Night', color: '#7B1E3A', badgeBg: '#F5D6DF' },
+  { day: 13, title: 'Shubh Vivah', color: '#6E0F24', badgeBg: '#E6B8C4', isMain: true },
+];
 
 /**
  * Distinct, age-appropriate animated cartoon family characters.
