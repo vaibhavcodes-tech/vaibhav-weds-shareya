@@ -556,13 +556,13 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
           {/* Compact swinging brass Mandir Ghant hanging cleanly inside top archway (above crown!) */}
           {isMandir && <TempleBell />}
 
-          {/* Seamless multi-stop bottom gradient melting cream marble gently into warm royal maroon velvet */}
+          {/* Seamless multi-stop bottom gradient melting cream marble gently into solid #280811 royal maroon velvet */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[25%]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[27%]"
             style={{
               background:
-                'linear-gradient(to top, #280811 0%, rgba(43, 9, 19, 0.94) 30%, rgba(52, 11, 22, 0.7) 56%, rgba(60, 14, 26, 0.28) 78%, rgba(68, 16, 28, 0.06) 92%, transparent 100%)',
+                'linear-gradient(to top, #280811 0%, #280811 10%, rgba(43, 9, 19, 0.92) 34%, rgba(52, 11, 22, 0.68) 58%, rgba(60, 14, 26, 0.28) 79%, rgba(68, 16, 28, 0.06) 92%, transparent 100%)',
             }}
           />
 
@@ -570,7 +570,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
           <motion.div
             animate={{ opacity: isMandir ? 1 : 0, y: isMandir ? 0 : 12 }}
             transition={{ duration: 0.9, delay: 0.5 }}
-            className="pointer-events-none absolute inset-x-0 bottom-[2.2%] z-30 flex flex-col items-center px-5 text-center"
+            className="pointer-events-none absolute inset-x-0 bottom-[4.4%] z-30 flex flex-col items-center px-5 text-center"
           >
             <h2
               className="font-hindi text-[1.46rem] leading-[1.2] tracking-[0.04em] text-[#FCE6AA] sm:text-[1.7rem]"
@@ -602,14 +602,14 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             </div>
           </motion.div>
 
-          {/* Subtle wordless downward scroll indicator once inside Ganpati Mandir */}
+          {/* Subtle wordless downward scroll indicator tucked cleanly above the velvet merge */}
           {isMandir && (
             <motion.div
               aria-hidden="true"
               initial={{ opacity: 0 }}
-              animate={{ opacity: [0.35, 0.85, 0.35], y: [0, 4, 0] }}
+              animate={{ opacity: [0.35, 0.85, 0.35], y: [0, 3, 0] }}
               transition={{ duration: 2.2, delay: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-              className="pointer-events-none absolute bottom-[0.6%] left-1/2 z-30 -translate-x-1/2"
+              className="pointer-events-none absolute bottom-[2.1%] left-1/2 z-30 -translate-x-1/2"
             >
               <svg viewBox="0 0 24 12" className="h-2.5 w-5 text-[#FCE6AA]/90" fill="none">
                 <path
@@ -624,6 +624,18 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
           )}
         </motion.div>
         </div>
+
+        {/* Solid feathered velvet mist bridge directly over the Slide 2 → Slide 3 join (ZERO seam/line!) */}
+        {isMandir && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none relative z-30 -my-7 h-14 w-full"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(40,8,17,0) 0%, #280811 32%, #280811 68%, rgba(40,8,17,0) 100%)',
+            }}
+          />
+        )}
 
         {/* SLIDE 3: SEAMLESSLY MERGED DESTINATION WEDDING VARMALA SCENE (scrollable from Ganpati!) */}
         {isMandir && <VarmalaScene />}

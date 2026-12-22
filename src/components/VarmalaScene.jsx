@@ -85,7 +85,7 @@ function LiveFireworkBurst({ x, y, size, delay, repeatDelay }) {
 export default function VarmalaScene() {
   return (
     <div
-      className="relative z-10 -mt-6 w-full overflow-hidden bg-[#280811]"
+      className="relative z-10 w-full overflow-hidden bg-[#280811]"
       style={{ aspectRatio: '9 / 16' }}
     >
       {/* 3D Mountain Sunset Destination Wedding Backdrop */}
@@ -99,10 +99,10 @@ export default function VarmalaScene() {
       {/* Seamless top royal maroon velvet fade bridging directly from Slide 2 (ZERO visible line!) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[24%]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[28%]"
         style={{
           background:
-            'linear-gradient(to bottom, #280811 0%, #280811 26%, rgba(43, 9, 19, 0.88) 48%, rgba(48, 10, 22, 0.45) 74%, transparent 100%)',
+            'linear-gradient(to bottom, #280811 0%, #280811 26%, rgba(43, 9, 19, 0.90) 48%, rgba(48, 10, 22, 0.48) 74%, transparent 100%)',
         }}
       />
 
@@ -159,7 +159,7 @@ export default function VarmalaScene() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-x-0 top-[5.8%] z-30 flex flex-col items-center px-4 text-center"
+        className="pointer-events-none absolute inset-x-0 top-[7.2%] z-30 flex flex-col items-center px-4 text-center"
       >
         <div className="mb-1 flex items-center gap-2.5">
           <span className="h-px w-9 bg-gradient-to-r from-transparent to-[#FCE6AA]/85" />
@@ -213,22 +213,22 @@ export default function VarmalaScene() {
         </p>
       </motion.div>
 
-      {/* Soft grounded stage shadows under Vaibhav & Shreya */}
+      {/* Soft grounded contact shadows right beneath shoes on the sunlit cream-marble stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[6.2%] left-[5%] z-20 h-6 w-[36%] rounded-full blur-[9px]"
-        style={{ background: 'radial-gradient(ellipse, rgba(36,12,14,0.62) 0%, transparent 74%)' }}
+        className="pointer-events-none absolute bottom-[13.8%] left-[5.5%] z-20 h-6 w-[32%] rounded-full blur-[9px]"
+        style={{ background: 'radial-gradient(ellipse, rgba(52,24,16,0.58) 0%, transparent 74%)' }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] bottom-[6.2%] z-20 h-6 w-[38%] rounded-full blur-[9px]"
-        style={{ background: 'radial-gradient(ellipse, rgba(36,12,14,0.62) 0%, transparent 74%)' }}
+        className="pointer-events-none absolute right-[5.5%] bottom-[13.8%] z-20 h-6 w-[34%] rounded-full blur-[9px]"
+        style={{ background: 'radial-gradient(ellipse, rgba(52,24,16,0.58) 0%, transparent 74%)' }}
       />
 
-      {/* VAIBHAV — Bottom Left, facing RIGHT, holding varmala outward toward Shreya */}
+      {/* VAIBHAV — Bottom Left, standing squarely on sunlit marble tiles facing RIGHT */}
       <motion.div
-        className="pointer-events-none absolute bottom-[6.8%] left-[1.5%] z-30 h-[46.5%] origin-bottom"
-        initial={{ opacity: 0, x: -24 }}
+        className="pointer-events-none absolute bottom-[15.2%] left-[3%] z-30 h-[42%] origin-bottom"
+        initial={{ opacity: 0, x: -22 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
@@ -239,18 +239,18 @@ export default function VarmalaScene() {
           className="h-full w-auto max-w-none select-none"
           style={{
             filter:
-              'brightness(0.98) contrast(1.03) sepia(0.05) drop-shadow(0 10px 18px rgba(0,0,0,0.52))',
+              'brightness(0.99) contrast(1.03) sepia(0.04) drop-shadow(0 6px 12px rgba(42,16,12,0.32))',
           }}
-          animate={{ y: [0, -3, 0], rotate: [0, 0.6, 0] }}
+          animate={{ y: [0, -2.5, 0], rotate: [0, 0.5, 0] }}
           transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
           draggable={false}
         />
       </motion.div>
 
-      {/* SHREYA — Bottom Right, facing LEFT, holding varmala outward toward Vaibhav */}
+      {/* SHREYA — Bottom Right, standing squarely on sunlit marble tiles facing LEFT */}
       <motion.div
-        className="pointer-events-none absolute right-[1.2%] bottom-[6.8%] z-30 h-[43%] origin-bottom"
-        initial={{ opacity: 0, x: 24 }}
+        className="pointer-events-none absolute right-[3%] bottom-[15.2%] z-30 h-[38.8%] origin-bottom"
+        initial={{ opacity: 0, x: 22 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -261,21 +261,21 @@ export default function VarmalaScene() {
           className="h-full w-auto max-w-none select-none"
           style={{
             filter:
-              'brightness(0.98) contrast(1.03) sepia(0.05) drop-shadow(0 10px 18px rgba(0,0,0,0.52))',
+              'brightness(0.99) contrast(1.03) sepia(0.04) drop-shadow(0 6px 12px rgba(42,16,12,0.32))',
           }}
-          animate={{ y: [0, -3, 0], rotate: [0, -0.6, 0] }}
+          animate={{ y: [0, -2.5, 0], rotate: [0, -0.5, 0] }}
           transition={{ duration: 4.1, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
           draggable={false}
         />
       </motion.div>
 
-      {/* Subtle warm royal maroon velvet bottom finish matching Slide 1 & Slide 2 */}
+      {/* Subtle warm royal maroon velvet bottom finish strictly BELOW the couple's feet */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[12%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[13.5%]"
         style={{
           background:
-            'linear-gradient(to top, #280811 0%, rgba(43, 9, 19, 0.72) 45%, transparent 100%)',
+            'linear-gradient(to top, #280811 0%, rgba(40, 8, 17, 0.88) 40%, rgba(48, 10, 22, 0.38) 76%, transparent 100%)',
         }}
       />
     </div>
