@@ -213,9 +213,9 @@ export default function VarmalaScene() {
         </p>
       </motion.div>
 
-      {/* VAIBHAV — Bottom Left, facing RIGHT, smooth Slide 1-style dissolve into royal maroon velvet (zero legs/feet!) */}
+      {/* VAIBHAV — Bottom Left, facing RIGHT, full sherwani & varmala crisp, ONLY lower legs fade softly */}
       <motion.div
-        className="pointer-events-none absolute -bottom-[2%] left-0 z-30 h-[54%] origin-bottom"
+        className="pointer-events-none absolute -bottom-[5.5%] left-0 z-30 h-[54%] origin-bottom"
         initial={{ opacity: 0, x: -22 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -225,9 +225,9 @@ export default function VarmalaScene() {
           className="h-full"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
+              'linear-gradient(to top, transparent 0%, transparent 4%, rgba(0,0,0,0.55) 13%, #000 22%)',
             maskImage:
-              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
+              'linear-gradient(to top, transparent 0%, transparent 4%, rgba(0,0,0,0.55) 13%, #000 22%)',
           }}
         >
           <motion.img
@@ -236,7 +236,7 @@ export default function VarmalaScene() {
             className="h-full w-auto max-w-none select-none"
             style={{
               filter:
-                'brightness(0.98) contrast(1.03) sepia(0.05) drop-shadow(0 10px 20px rgba(0,0,0,0.48))',
+                'brightness(0.99) contrast(1.03) sepia(0.04) drop-shadow(0 10px 20px rgba(0,0,0,0.42))',
             }}
             animate={{ y: [0, -2.5, 0], rotate: [0, 0.45, 0] }}
             transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
@@ -245,9 +245,9 @@ export default function VarmalaScene() {
         </div>
       </motion.div>
 
-      {/* SHREYA — Bottom Right, facing LEFT, smooth Slide 1-style dissolve into royal maroon velvet (zero legs/feet!) */}
+      {/* SHREYA — Bottom Right, facing LEFT, full chaniyacholi & varmala crisp, ONLY lower legs fade softly */}
       <motion.div
-        className="pointer-events-none absolute right-0 -bottom-[2%] z-30 h-[50.5%] origin-bottom"
+        className="pointer-events-none absolute right-0 -bottom-[5.5%] z-30 h-[50.5%] origin-bottom"
         initial={{ opacity: 0, x: 22 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -257,9 +257,9 @@ export default function VarmalaScene() {
           className="h-full"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
+              'linear-gradient(to top, transparent 0%, transparent 4%, rgba(0,0,0,0.55) 13%, #000 22%)',
             maskImage:
-              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
+              'linear-gradient(to top, transparent 0%, transparent 4%, rgba(0,0,0,0.55) 13%, #000 22%)',
           }}
         >
           <motion.img
@@ -268,7 +268,7 @@ export default function VarmalaScene() {
             className="h-full w-auto max-w-none select-none"
             style={{
               filter:
-                'brightness(0.98) contrast(1.03) sepia(0.05) drop-shadow(0 10px 20px rgba(0,0,0,0.48))',
+                'brightness(0.99) contrast(1.03) sepia(0.04) drop-shadow(0 10px 20px rgba(0,0,0,0.42))',
             }}
             animate={{ y: [0, -2.5, 0], rotate: [0, -0.45, 0] }}
             transition={{ duration: 4.1, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
@@ -277,13 +277,13 @@ export default function VarmalaScene() {
         </div>
       </motion.div>
 
-      {/* Warm royal maroon velvet bottom gradient matching Slide 1 & Slide 2 */}
+      {/* Short, light royal maroon velvet bottom fade hiding only the bottom legs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[26%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[14%]"
         style={{
           background:
-            'linear-gradient(to top, #280811 0%, #2B0913 24%, rgba(46, 10, 20, 0.74) 54%, rgba(56, 13, 25, 0.30) 78%, transparent 100%)',
+            'linear-gradient(to top, #280811 0%, rgba(40, 8, 17, 0.82) 28%, rgba(48, 10, 22, 0.34) 62%, transparent 100%)',
         }}
       />
     </div>
