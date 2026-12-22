@@ -12,7 +12,7 @@ export const WEDDING_TEXT = {
   ganpatiMorya: 'गणपति बाप्पा मोरया!',
   ganpatiSubtitle: 'With the blessings of Lord Ganesha',
   saveTheDateLabel: 'Save the Date',
-  weddingDate: 'XX-XX-XXX',
+  weddingDate: '13-12-2027',
   calendarHeading: 'Wedding Celebrations',
   calendarMonthLabel: 'December 2027',
   deepPragatyaLabel: 'दीया प्रगट्य • Lighting the Sacred Diyas',
