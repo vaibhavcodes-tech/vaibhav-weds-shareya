@@ -392,9 +392,9 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             )}
           </AnimatePresence>
 
-          {/* Unified 3D family group — lighter bottom alpha dissolve keeps lower outfits rich & vibrant */}
+          {/* Unified 3D family group — smooth knee-up dissolve completely ABOVE the bottom text footer (zero ghost feet!) */}
           <motion.div
-            className="pointer-events-none absolute left-1/2 bottom-[3.6%] z-30 w-[96%] origin-bottom -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 bottom-[5.8%] z-30 w-[96%] origin-bottom -translate-x-1/2"
             animate={
               isClosed
                 ? { opacity: 1, y: [0, -2, 0] }
@@ -410,9 +410,9 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               className="relative"
               style={{
                 WebkitMaskImage:
-                  'linear-gradient(to top, transparent 0%, transparent 2%, rgba(0,0,0,0.62) 11%, #000 22%)',
+                  'linear-gradient(to top, transparent 0%, transparent 15%, rgba(0,0,0,0.42) 25%, rgba(0,0,0,0.88) 36%, #000 44%)',
                 maskImage:
-                  'linear-gradient(to top, transparent 0%, transparent 2%, rgba(0,0,0,0.62) 11%, #000 22%)',
+                  'linear-gradient(to top, transparent 0%, transparent 15%, rgba(0,0,0,0.42) 25%, rgba(0,0,0,0.88) 36%, #000 44%)',
               }}
             >
               <img
@@ -420,30 +420,31 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
                 alt="Family welcoming guests together with Late Arvindbhai's framed photograph in front of the Rajwadi gate"
                 className="relative h-auto w-full select-none"
                 style={{
-                  filter: 'brightness(0.94) contrast(1.04) sepia(0.06) drop-shadow(0 10px 20px rgba(0,0,0,0.82))',
+                  filter: 'brightness(0.95) contrast(1.04) sepia(0.06) drop-shadow(0 10px 20px rgba(0,0,0,0.82))',
                 }}
                 draggable={false}
               />
             </div>
           </motion.div>
 
-          {/* Seamless multi-stop ease-out royal maroon velvet fade (zero hard horizontal band line!) */}
+          {/* Immaculate solid-velvet bottom footer fading smoothly upward — zero legs/shoes peeking behind text */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[28%]"
             style={{
               background:
-                'linear-gradient(to top, #120206 0%, rgba(20, 3, 8, 0.94) 22%, rgba(26, 4, 10, 0.72) 44%, rgba(32, 6, 12, 0.34) 68%, rgba(38, 7, 14, 0.08) 86%, transparent 100%)',
+                'linear-gradient(to top, #120206 0%, #120206 36%, rgba(18, 2, 6, 0.9) 50%, rgba(24, 4, 10, 0.62) 66%, rgba(30, 5, 12, 0.28) 82%, rgba(36, 6, 14, 0.06) 93%, transparent 100%)',
             }}
           />
 
           <motion.div
             animate={{ opacity: isClosed ? 1 : 0 }}
             transition={{ duration: 0.4 }}
-            className="pointer-events-none absolute inset-x-0 bottom-[2.2%] z-40 flex flex-col items-center px-5 text-center"
+            className="pointer-events-none absolute inset-x-0 z-40 flex flex-col items-center px-4 pb-[env(safe-area-inset-bottom)] text-center"
+            style={{ bottom: '2.4%' }}
           >
             <p
-              className="font-en text-[1.18rem] font-semibold leading-[1.2] tracking-[0.02em] text-[#FCE6AA] sm:text-[1.32rem]"
+              className="font-en text-[1.16rem] font-semibold leading-[1.2] tracking-[0.02em] text-[#FCE6AA] sm:text-[1.32rem]"
               style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.98))' }}
             >
               {WEDDING_TEXT.rathodWelcome}
@@ -453,7 +454,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]/90" />
               <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#FCE6AA]/70" />
             </div>
-            <p className="font-gujarati max-w-[380px] text-[11px] leading-relaxed font-medium text-[#FCE6AA]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[12.5px]">
+            <p className="font-gujarati max-w-[380px] text-[10.5px] leading-[1.45] font-medium text-[#FCE6AA]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[12px]">
               {WEDDING_TEXT.gujaratiWelcome}
             </p>
           </motion.div>
