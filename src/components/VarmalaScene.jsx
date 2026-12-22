@@ -39,13 +39,13 @@ function LiveFireworkBurst({ x, y, size, delay, repeatDelay }) {
       aria-hidden="true"
       className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
       style={{ left: x, top: y, width: size, height: size, mixBlendMode: 'screen' }}
-      initial={{ opacity: 0, scale: 0.15 }}
+      initial={{ opacity: 0, scale: 0.2 }}
       animate={{
-        opacity: [0, 0.95, 0.85, 0],
-        scale: [0.15, 0.9, 1.18, 1.32],
+        opacity: [0, 0.58, 0.45, 0],
+        scale: [0.2, 0.9, 1.15, 1.28],
       }}
       transition={{
-        duration: 2.2,
+        duration: 2.6,
         delay,
         repeat: Infinity,
         repeatDelay,
@@ -54,21 +54,21 @@ function LiveFireworkBurst({ x, y, size, delay, repeatDelay }) {
     >
       {/* Core warm champagne flash */}
       <div
-        className="absolute inset-0 rounded-full"
+        className="absolute inset-0 rounded-full blur-[2px]"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,248,210,0.85) 0%, rgba(255,204,102,0.34) 32%, rgba(242,160,64,0) 70%)',
+            'radial-gradient(circle, rgba(255,242,190,0.72) 0%, rgba(255,196,92,0.28) 36%, rgba(242,152,56,0) 74%)',
         }}
       />
-      {/* Sparkling golden rays */}
+      {/* Delicate golden spark rays */}
       {rays.map((deg) => (
         <span
           key={deg}
-          className="absolute top-1/2 left-1/2 h-[44%] w-[1.6px] origin-bottom -translate-x-1/2 -translate-y-full rounded-full"
+          className="absolute top-1/2 left-1/2 h-[42%] w-[1px] origin-bottom -translate-x-1/2 -translate-y-full rounded-full"
           style={{
             transform: `translate(-50%, -100%) rotate(${deg}deg)`,
             background:
-              'linear-gradient(to top, rgba(255,240,180,0) 0%, rgba(255,232,160,0.8) 55%, rgba(255,250,224,1) 100%)',
+              'linear-gradient(to top, rgba(255,232,160,0) 0%, rgba(255,222,138,0.52) 60%, rgba(255,246,204,0.88) 100%)',
           }}
         />
       ))}
@@ -213,69 +213,77 @@ export default function VarmalaScene() {
         </p>
       </motion.div>
 
-      {/* Soft grounded contact shadows right beneath shoes on the sunlit cream-marble stage */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[13.8%] left-[5.5%] z-20 h-6 w-[32%] rounded-full blur-[9px]"
-        style={{ background: 'radial-gradient(ellipse, rgba(52,24,16,0.58) 0%, transparent 74%)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[5.5%] bottom-[13.8%] z-20 h-6 w-[34%] rounded-full blur-[9px]"
-        style={{ background: 'radial-gradient(ellipse, rgba(52,24,16,0.58) 0%, transparent 74%)' }}
-      />
-
-      {/* VAIBHAV — Bottom Left, standing squarely on sunlit marble tiles facing RIGHT */}
+      {/* VAIBHAV — Bottom Left, facing RIGHT, smooth Slide 1-style dissolve into royal maroon velvet (zero legs/feet!) */}
       <motion.div
-        className="pointer-events-none absolute bottom-[15.2%] left-[3%] z-30 h-[42%] origin-bottom"
+        className="pointer-events-none absolute -bottom-[2%] left-0 z-30 h-[54%] origin-bottom"
         initial={{ opacity: 0, x: -22 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
       >
-        <motion.img
-          src={vaibhavVarmala}
-          alt="Vaibhav wearing cream sherwani and safa holding a wedding varmala"
-          className="h-full w-auto max-w-none select-none"
+        <div
+          className="h-full"
           style={{
-            filter:
-              'brightness(0.99) contrast(1.03) sepia(0.04) drop-shadow(0 6px 12px rgba(42,16,12,0.32))',
+            WebkitMaskImage:
+              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
+            maskImage:
+              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
           }}
-          animate={{ y: [0, -2.5, 0], rotate: [0, 0.5, 0] }}
-          transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
-          draggable={false}
-        />
+        >
+          <motion.img
+            src={vaibhavVarmala}
+            alt="Vaibhav wearing cream sherwani and safa holding a wedding varmala"
+            className="h-full w-auto max-w-none select-none"
+            style={{
+              filter:
+                'brightness(0.98) contrast(1.03) sepia(0.05) drop-shadow(0 10px 20px rgba(0,0,0,0.48))',
+            }}
+            animate={{ y: [0, -2.5, 0], rotate: [0, 0.45, 0] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+            draggable={false}
+          />
+        </div>
       </motion.div>
 
-      {/* SHREYA — Bottom Right, standing squarely on sunlit marble tiles facing LEFT */}
+      {/* SHREYA — Bottom Right, facing LEFT, smooth Slide 1-style dissolve into royal maroon velvet (zero legs/feet!) */}
       <motion.div
-        className="pointer-events-none absolute right-[3%] bottom-[15.2%] z-30 h-[38.8%] origin-bottom"
+        className="pointer-events-none absolute right-0 -bottom-[2%] z-30 h-[50.5%] origin-bottom"
         initial={{ opacity: 0, x: 22 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
       >
-        <motion.img
-          src={shreyaVarmala}
-          alt="Shreya wearing light pink chaniyacholi holding a wedding varmala"
-          className="h-full w-auto max-w-none select-none"
+        <div
+          className="h-full"
           style={{
-            filter:
-              'brightness(0.99) contrast(1.03) sepia(0.04) drop-shadow(0 6px 12px rgba(42,16,12,0.32))',
+            WebkitMaskImage:
+              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
+            maskImage:
+              'linear-gradient(to top, transparent 0%, transparent 16%, rgba(0,0,0,0.48) 26%, rgba(0,0,0,0.92) 38%, #000 46%)',
           }}
-          animate={{ y: [0, -2.5, 0], rotate: [0, -0.5, 0] }}
-          transition={{ duration: 4.1, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-          draggable={false}
-        />
+        >
+          <motion.img
+            src={shreyaVarmala}
+            alt="Shreya wearing light pink chaniyacholi holding a wedding varmala"
+            className="h-full w-auto max-w-none select-none"
+            style={{
+              filter:
+                'brightness(0.98) contrast(1.03) sepia(0.05) drop-shadow(0 10px 20px rgba(0,0,0,0.48))',
+            }}
+            animate={{ y: [0, -2.5, 0], rotate: [0, -0.45, 0] }}
+            transition={{ duration: 4.1, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
+            draggable={false}
+          />
+        </div>
       </motion.div>
 
-      {/* Subtle warm royal maroon velvet bottom finish strictly BELOW the couple's feet */}
+      {/* Warm royal maroon velvet bottom gradient matching Slide 1 & Slide 2 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[13.5%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[26%]"
         style={{
           background:
-            'linear-gradient(to top, #280811 0%, rgba(40, 8, 17, 0.88) 40%, rgba(48, 10, 22, 0.38) 76%, transparent 100%)',
+            'linear-gradient(to top, #280811 0%, #2B0913 24%, rgba(46, 10, 20, 0.74) 54%, rgba(56, 13, 25, 0.30) 78%, transparent 100%)',
         }}
       />
     </div>
