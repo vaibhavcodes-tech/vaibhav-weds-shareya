@@ -427,34 +427,34 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             </div>
           </motion.div>
 
-          {/* Immaculate solid-velvet bottom footer fading smoothly upward — zero legs/shoes peeking behind text */}
+          {/* Warm royal maroon velvet bottom footer fading smoothly upward — lighter & richer than black */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[28%]"
             style={{
               background:
-                'linear-gradient(to top, #120206 0%, #120206 36%, rgba(18, 2, 6, 0.9) 50%, rgba(24, 4, 10, 0.62) 66%, rgba(30, 5, 12, 0.28) 82%, rgba(36, 6, 14, 0.06) 93%, transparent 100%)',
+                'linear-gradient(to top, #280811 0%, #2B0913 34%, rgba(46, 10, 20, 0.88) 50%, rgba(56, 13, 25, 0.56) 66%, rgba(64, 16, 28, 0.24) 82%, rgba(72, 18, 30, 0.05) 93%, transparent 100%)',
             }}
           />
 
           <motion.div
             animate={{ opacity: isClosed ? 1 : 0 }}
             transition={{ duration: 0.4 }}
-            className="pointer-events-none absolute inset-x-0 z-40 flex flex-col items-center px-4 pb-[env(safe-area-inset-bottom)] text-center"
-            style={{ bottom: '2.4%' }}
+            className="pointer-events-none absolute inset-x-0 z-40 flex flex-col items-center px-3 pb-[env(safe-area-inset-bottom)] text-center"
+            style={{ bottom: '2.2%' }}
           >
             <p
-              className="font-en text-[1.16rem] font-semibold leading-[1.2] tracking-[0.02em] text-[#FCE6AA] sm:text-[1.32rem]"
-              style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.98))' }}
+              className="font-en text-[1.42rem] font-semibold leading-[1.2] tracking-[0.02em] text-[#FCE6AA] sm:text-[1.62rem]"
+              style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.9))' }}
             >
               {WEDDING_TEXT.rathodWelcome}
             </p>
-            <div className="my-1 flex items-center gap-2">
-              <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#FCE6AA]/70" />
-              <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]/90" />
-              <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#FCE6AA]/70" />
+            <div className="my-1.5 flex items-center gap-2.5">
+              <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#FCE6AA]/75" />
+              <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]/95" />
+              <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#FCE6AA]/75" />
             </div>
-            <p className="font-gujarati max-w-[380px] text-[10.5px] leading-[1.45] font-medium text-[#FCE6AA]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[12px]">
+            <p className="font-gujarati max-w-[440px] text-[12.5px] leading-[1.45] font-medium text-[#FCE6AA] drop-shadow-[0_2px_10px_rgba(0,0,0,0.92)] sm:text-[13.5px]">
               {WEDDING_TEXT.gujaratiWelcome}
             </p>
           </motion.div>
@@ -544,13 +544,13 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
           {/* Compact swinging brass Mandir Ghant hanging cleanly inside top archway (above crown!) */}
           {isMandir && <TempleBell />}
 
-          {/* Seamless multi-stop bottom gradient melting cream marble gently into dark velvet footer */}
+          {/* Seamless multi-stop bottom gradient melting cream marble gently into warm royal maroon velvet */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[25%]"
             style={{
               background:
-                'linear-gradient(to top, #120206 0%, rgba(20, 3, 8, 0.94) 30%, rgba(26, 4, 10, 0.72) 56%, rgba(32, 6, 12, 0.28) 78%, rgba(38, 7, 14, 0.06) 92%, transparent 100%)',
+                'linear-gradient(to top, #280811 0%, rgba(43, 9, 19, 0.94) 30%, rgba(52, 11, 22, 0.7) 56%, rgba(60, 14, 26, 0.28) 78%, rgba(68, 16, 28, 0.06) 92%, transparent 100%)',
             }}
           />
 
