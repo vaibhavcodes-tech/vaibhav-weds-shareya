@@ -143,12 +143,61 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
         }}
       />
 
-      {/* Shared 9:16 Cinema Column — unlocks smooth vertical scrolling into Slide 3 (Varmala) once inside mandir */}
+      {/* Luxury Desktop / Large iPad-Pro ambient royal side framing (completely hidden on mobile!) */}
       <div
-        className={`relative w-full max-w-[540px] bg-[#280811] sm:my-4 sm:rounded-[28px] sm:border sm:border-[#E4BE6D]/40 sm:shadow-[0_32px_96px_rgba(0,0,0,0.88)] ${
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-y-8 left-8 hidden w-[calc(50%-340px)] flex-col items-center justify-center xl:flex"
+      >
+        <div className="flex flex-col items-center text-center opacity-80">
+          <div className="mb-3 flex items-center gap-3">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#FCE6AA]/60" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#FCE6AA]/80" />
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#FCE6AA]/60" />
+          </div>
+          <p className="font-en flex items-center justify-center gap-2 text-[2.2rem] font-bold tracking-[0.04em] text-[#FCE6AA]/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            <span>V</span>
+            <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#FCE6AA]" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span>S</span>
+          </p>
+          <p className="font-hindi mt-1 text-[13px] tracking-[0.18em] text-[#FCE6AA]/70">
+            {WEDDING_TEXT.hindiTitle}
+          </p>
+        </div>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-y-8 right-8 hidden w-[calc(50%-340px)] flex-col items-center justify-center xl:flex"
+      >
+        <div className="flex flex-col items-center text-center opacity-80">
+          <div className="mb-3 flex items-center gap-3">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#FCE6AA]/60" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#FCE6AA]/80" />
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#FCE6AA]/60" />
+          </div>
+          <p className="font-en text-[1.75rem] font-semibold tracking-[0.03em] text-[#FCE6AA]/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            {WEDDING_TEXT.calendarMonthLabel}
+          </p>
+          <p className="font-gujarati mt-1.5 max-w-[200px] text-[11.5px] leading-relaxed text-[#FCE6AA]/65">
+            {WEDDING_TEXT.rathodWelcome}
+          </p>
+        </div>
+      </div>
+
+      {/* Subtle antique-gold outer desktop frame border (tablet landscape & desktop only) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-5 hidden rounded-[24px] border border-[#E4BE6D]/15 lg:block"
+      />
+
+      {/* Shared 9:16 Cinema Column — untouched on mobile (<640px); beautifully scaled for iPad/tablet & desktop */}
+      <div
+        className={`relative w-full max-w-[540px] bg-[#280811] sm:my-4 sm:rounded-[28px] sm:border sm:border-[#E4BE6D]/40 sm:shadow-[0_32px_96px_rgba(0,0,0,0.88)] md:my-6 md:max-w-[580px] md:rounded-[32px] lg:max-w-[600px] ${
           isMandir ? 'overflow-hidden' : 'flex-1 overflow-hidden sm:flex-none'
         }`}
-        style={isMandir ? undefined : { aspectRatio: '9 / 16', maxHeight: '100dvh' }}
+        style={isMandir ? undefined : { aspectRatio: '9 / 16', maxHeight: 'min(100dvh, 960px)' }}
       >
         {/* SLIDE 1 + SLIDE 2 STAGE WRAPPER (9:16) */}
         <div

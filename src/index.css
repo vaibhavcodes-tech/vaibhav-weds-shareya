@@ -27,6 +27,20 @@
     color: var(--royal-cream);
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(228, 190, 109, 0.45) #1d040a;
+  }
+
+  html::-webkit-scrollbar {
+    width: 8px;
+  }
+  html::-webkit-scrollbar-track {
+    background: #1d040a;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: rgba(228, 190, 109, 0.42);
+    border-radius: 9999px;
+    border: 2px solid #1d040a;
   }
 
   body {
