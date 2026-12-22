@@ -1,84 +1,21 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-
-/**
- * Plays a single warm, resonant brass Indian Mandir Ghant chime (Web Audio API).
- * Triggered ONLY when the guest taps/touches the temple bell inside Ganpati Mandir.
- */
-function playMandirBell(ctxRef) {
-  if (typeof window === 'undefined') return;
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return;
-
-  if (!ctxRef.current) {
-    ctxRef.current = new AudioCtx();
-  }
-  const ctx = ctxRef.current;
-  if (ctx.state === 'suspended') {
-    ctx.resume().catch(() => {});
-  }
-
-  const now = ctx.currentTime;
-  const master = ctx.createGain();
-  master.gain.value = 0.55;
-  master.connect(ctx.destination);
-
-  // Subtle brass striker clink
-  const ping = ctx.createOscillator();
-  const pingGain = ctx.createGain();
-  ping.type = 'triangle';
-  ping.frequency.setValueAtTime(1920, now);
-  ping.frequency.exponentialRampToValueAtTime(980, now + 0.045);
-  pingGain.gain.setValueAtTime(0.22, now);
-  pingGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-  ping.connect(pingGain);
-  pingGain.connect(master);
-  ping.start(now);
-  ping.stop(now + 0.07);
-
-  // Rich bronze temple bell harmonics with long warm shimmer decay
-  const fundamental = 440;
-  const partials = [
-    { ratio: 1.0, amp: 0.56, decay: 5.0 },
-    { ratio: 1.004, amp: 0.24, decay: 4.6 },
-    { ratio: 2.0, amp: 0.3, decay: 3.7 },
-    { ratio: 2.756, amp: 0.2, decay: 2.7 },
-    { ratio: 4.07, amp: 0.12, decay: 1.8 },
-    { ratio: 5.42, amp: 0.06, decay: 1.1 },
-  ];
-
-  partials.forEach(({ ratio, amp, decay }) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(fundamental * ratio, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(amp * 0.58, now + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
-
-    osc.connect(gain);
-    gain.connect(master);
-    osc.start(now);
-    osc.stop(now + decay + 0.08);
-  });
-}
+import { weddingAudio } from '../utils/weddingAudio';
 
 /**
  * Interactive sculpted antique-brass Indian Mandir Ghant (hanging temple bell):
  * - Longer ornate brass link chain hanging down gracefully right above Ganpati Bappa's crown
  * - Sways gently left & right continuously
  * - Subtle wordless pulsing golden dot & ripple rings (matching the door touch indicator!)
- * - Tapping swings wide with damped physics, expanding golden wave rings, and resonant bell sound
+ * - Tapping ducks background shloka music smoothly, swings the bell, and plays resonant brass bell sound
  */
 export default function TempleBell({ className = '' }) {
   const [ringCount, setRingCount] = useState(0);
-  const audioCtxRef = useRef(null);
 
   const handleRing = (e) => {
     e.stopPropagation();
     setRingCount((n) => n + 1);
-    playMandirBell(audioCtxRef);
+    weddingAudio.ringBellWithDucking();
   };
 
   return (
