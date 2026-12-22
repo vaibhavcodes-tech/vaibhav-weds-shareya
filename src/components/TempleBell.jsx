@@ -197,25 +197,25 @@ export default function TempleBell({ className = '' }) {
           />
         </svg>
 
-        {/* Wordless golden touch-ripple indicator (matches the door tap indicator!) */}
+        {/* Subtle wordless golden touch-ripple indicator (softened so focus stays on Ganpati Bappa) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-[82%] left-1/2 -translate-x-1/2 -translate-y-1/2"
         >
           <motion.span
-            className="absolute top-1/2 left-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFE59C]/80"
-            animate={{ scale: [0.55, 1.9], opacity: [0.85, 0] }}
-            transition={{ duration: 2.1, repeat: Infinity, ease: 'easeOut' }}
+            className="absolute top-1/2 left-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFE59C]/65"
+            animate={{ scale: [0.55, 1.75], opacity: [0.65, 0] }}
+            transition={{ duration: 2.3, repeat: Infinity, ease: 'easeOut' }}
           />
           <motion.span
-            className="absolute top-1/2 left-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFF3CB]/70"
-            animate={{ scale: [0.55, 1.9], opacity: [0.7, 0] }}
-            transition={{ duration: 2.1, delay: 0.9, repeat: Infinity, ease: 'easeOut' }}
+            className="absolute top-1/2 left-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFF3CB]/55"
+            animate={{ scale: [0.55, 1.75], opacity: [0.52, 0] }}
+            transition={{ duration: 2.3, delay: 1.0, repeat: Infinity, ease: 'easeOut' }}
           />
           <motion.span
-            className="block h-2.5 w-2.5 rounded-full bg-[#FFF2C4] shadow-[0_0_14px_rgba(255,216,102,0.95),0_0_24px_rgba(244,180,58,0.65)]"
-            animate={{ scale: [0.85, 1.2, 0.85], opacity: [0.75, 1, 0.75] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="block h-2 w-2 rounded-full bg-[#FFF2C4]/90 shadow-[0_0_10px_rgba(255,216,102,0.85)]"
+            animate={{ scale: [0.85, 1.15, 0.85], opacity: [0.65, 0.92, 0.65] }}
+            transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
           />
         </div>
       </motion.div>

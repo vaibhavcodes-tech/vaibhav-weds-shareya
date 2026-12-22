@@ -3,6 +3,7 @@ export const WEDDING_TEXT = {
   coupleTitle: 'VAIBHAV WEDS SHREYA',
   groom: 'Vaibhav',
   bride: 'Shreya',
+  rathodWelcome: 'The Rathod Family Welcomes You',
   gujaratiWelcome: 'પધારો... અમારા લગ્ન પ્રસંગે આપનું હાર્દિક સ્વાગત છે!',
   openButton: 'OPEN THE DOOR',
   ganpatiHindi: 'श्री गणेशाय नमः',

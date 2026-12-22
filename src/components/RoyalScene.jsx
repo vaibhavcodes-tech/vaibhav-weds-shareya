@@ -7,13 +7,16 @@ import familyGroup from '../assets/family-group.webp';
 import { WEDDING_TEXT } from '../data/weddingData';
 import TempleBell from './TempleBell';
 
-/** Exact measured coordinates of the 5 visible real clay diyas encircling the rangoli */
+/** Exact measured coordinates of all 8 real clay diyas encircling the rangoli */
 const RANGOLI_DIYAS = [
-  { id: 1, x: '14.0%', y: '69.9%', size: 22 },
-  { id: 2, x: '27.8%', y: '66.8%', size: 22 },
-  { id: 3, x: '50.0%', y: '65.9%', size: 25 },
-  { id: 4, x: '72.1%', y: '66.8%', size: 22 },
-  { id: 5, x: '85.9%', y: '69.9%', size: 22 },
+  { id: 1, x: '14.0%', y: '69.8%', size: 20 },
+  { id: 2, x: '27.8%', y: '66.8%', size: 20 },
+  { id: 3, x: '50.0%', y: '66.0%', size: 23 },
+  { id: 4, x: '72.1%', y: '66.8%', size: 20 },
+  { id: 5, x: '85.9%', y: '69.8%', size: 20 },
+  { id: 6, x: '21.1%', y: '74.0%', size: 22 },
+  { id: 7, x: '78.9%', y: '74.0%', size: 22 },
+  { id: 8, x: '50.0%', y: '75.7%', size: 25 },
 ];
 
 const MANDIR_LAMPS = [
@@ -23,11 +26,10 @@ const MANDIR_LAMPS = [
   { x: '84.5%', y: '49.1%', w: 80 },
 ];
 
+/** Clean live flame glows strictly on the two hanging brass lanterns */
 const PALACE_LIGHTS = [
   { x: '5.3%', y: '57.8%', w: 72 },
   { x: '94.7%', y: '57.8%', w: 72 },
-  { x: '5.2%', y: '82.8%', w: 78 },
-  { x: '94.8%', y: '82.8%', w: 78 },
 ];
 
 const SKY_STARS = [
@@ -118,7 +120,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
     }
     const timers = [];
     for (let i = 1; i <= RANGOLI_DIYAS.length; i++) {
-      timers.push(window.setTimeout(() => setLitCount(i), 500 + i * 320));
+      timers.push(window.setTimeout(() => setLitCount(i), 420 + i * 240));
     }
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [isMandir, isDiya, isPray, isClap]);
@@ -304,11 +306,11 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             }}
           />
 
-          {/* TOP HEADER — Consistent 2-font pairing: Tiro Devanagari Hindi (Hindi) + Cormorant Garamond (English) */}
+          {/* TOP HEADER — Clean breathing room above the palace domes */}
           <motion.div
             animate={{ opacity: isClosed ? 1 : 0, y: isClosed ? 0 : -14 }}
             transition={{ duration: 0.55 }}
-            className="pointer-events-none absolute inset-x-0 top-[2.8%] z-30 flex flex-col items-center px-5 text-center"
+            className="pointer-events-none absolute inset-x-0 top-[2.0%] z-30 flex flex-col items-center px-5 text-center"
           >
             <div className="mb-1 flex items-center gap-2.5">
               <span className="h-px w-9 bg-gradient-to-r from-transparent to-[#F0C86E]/90" />
@@ -364,11 +366,11 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
                   className="absolute inset-0 z-40 cursor-pointer touch-manipulation bg-transparent focus:outline-none"
                 />
 
-                {/* Subtle wordless pulsing golden ripple rings right between the door knockers */}
+                {/* Subtle wordless pulsing golden ripple rings centered between the carved door panels */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 z-30 -translate-x-1/2 -translate-y-1/2"
-                  style={{ top: '55.5%' }}
+                  style={{ top: '59.2%' }}
                 >
                   <motion.span
                     className="absolute top-1/2 left-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFE59C]/80"
@@ -390,9 +392,9 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             )}
           </AnimatePresence>
 
-          {/* Unified 3D family group — seamless bottom alpha dissolve so ZERO hard cutout edge shows! */}
+          {/* Unified 3D family group — lighter bottom alpha dissolve keeps lower outfits rich & vibrant */}
           <motion.div
-            className="pointer-events-none absolute left-1/2 bottom-[2.2%] z-30 w-[96%] origin-bottom -translate-x-1/2"
+            className="pointer-events-none absolute left-1/2 bottom-[3.6%] z-30 w-[96%] origin-bottom -translate-x-1/2"
             animate={
               isClosed
                 ? { opacity: 1, y: [0, -2, 0] }
@@ -408,9 +410,9 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               className="relative"
               style={{
                 WebkitMaskImage:
-                  'linear-gradient(to top, transparent 0%, transparent 4%, rgba(0,0,0,0.5) 13%, #000 28%)',
+                  'linear-gradient(to top, transparent 0%, transparent 2%, rgba(0,0,0,0.62) 11%, #000 22%)',
                 maskImage:
-                  'linear-gradient(to top, transparent 0%, transparent 4%, rgba(0,0,0,0.5) 13%, #000 28%)',
+                  'linear-gradient(to top, transparent 0%, transparent 2%, rgba(0,0,0,0.62) 11%, #000 22%)',
               }}
             >
               <img
@@ -418,29 +420,40 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
                 alt="Family welcoming guests together with Late Arvindbhai's framed photograph in front of the Rajwadi gate"
                 className="relative h-auto w-full select-none"
                 style={{
-                  filter: 'brightness(0.92) contrast(1.05) sepia(0.08) drop-shadow(0 10px 20px rgba(0,0,0,0.85))',
+                  filter: 'brightness(0.94) contrast(1.04) sepia(0.06) drop-shadow(0 10px 20px rgba(0,0,0,0.82))',
                 }}
                 draggable={false}
               />
             </div>
           </motion.div>
 
-          {/* Rich deep royal maroon bottom velvet fade — merges lower legs seamlessly with crisp text contrast */}
+          {/* Seamless multi-stop ease-out royal maroon velvet fade (zero hard horizontal band line!) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[28%]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[24%]"
             style={{
               background:
-                'linear-gradient(to top, #120206 0%, #1C040A 24%, rgba(26, 4, 10, 0.86) 48%, rgba(38, 7, 14, 0.34) 76%, transparent 100%)',
+                'linear-gradient(to top, #120206 0%, rgba(20, 3, 8, 0.94) 22%, rgba(26, 4, 10, 0.72) 44%, rgba(32, 6, 12, 0.34) 68%, rgba(38, 7, 14, 0.08) 86%, transparent 100%)',
             }}
           />
 
           <motion.div
             animate={{ opacity: isClosed ? 1 : 0 }}
             transition={{ duration: 0.4 }}
-            className="pointer-events-none absolute inset-x-0 bottom-[2.8%] z-40 flex flex-col items-center px-5 text-center"
+            className="pointer-events-none absolute inset-x-0 bottom-[2.2%] z-40 flex flex-col items-center px-5 text-center"
           >
-            <p className="font-gujarati max-w-[380px] text-[12px] leading-relaxed font-medium text-[#FCE6AA] drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[13.5px]">
+            <p
+              className="font-en text-[1.18rem] font-semibold leading-[1.2] tracking-[0.02em] text-[#FCE6AA] sm:text-[1.32rem]"
+              style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.98))' }}
+            >
+              {WEDDING_TEXT.rathodWelcome}
+            </p>
+            <div className="my-1 flex items-center gap-2">
+              <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#FCE6AA]/70" />
+              <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]/90" />
+              <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#FCE6AA]/70" />
+            </div>
+            <p className="font-gujarati max-w-[380px] text-[11px] leading-relaxed font-medium text-[#FCE6AA]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.98)] sm:text-[12.5px]">
               {WEDDING_TEXT.gujaratiWelcome}
             </p>
           </motion.div>
@@ -530,33 +543,33 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
           {/* Compact swinging brass Mandir Ghant hanging cleanly inside top archway (above crown!) */}
           {isMandir && <TempleBell />}
 
-          {/* Deep rich bottom gradient strictly below the front rangoli clay diya (y = 77%..100%) */}
+          {/* Seamless multi-stop bottom gradient melting cream marble gently into dark velvet footer */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[24%]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[25%]"
             style={{
               background:
-                'linear-gradient(to top, #120206 0%, #1C040A 38%, rgba(28, 5, 11, 0.88) 72%, transparent 100%)',
+                'linear-gradient(to top, #120206 0%, rgba(20, 3, 8, 0.94) 30%, rgba(26, 4, 10, 0.72) 56%, rgba(32, 6, 12, 0.28) 78%, rgba(38, 7, 14, 0.06) 92%, transparent 100%)',
             }}
           />
 
-          {/* Redesigned 2-font sacred typography block — unified #FCE6AA champagne-gold color */}
+          {/* Redesigned 2-font sacred typography block — symmetrical ornaments & unified #FCE6AA champagne gold */}
           <motion.div
             animate={{ opacity: isMandir ? 1 : 0, y: isMandir ? 0 : 12 }}
             transition={{ duration: 0.9, delay: 0.5 }}
-            className="pointer-events-none absolute inset-x-0 bottom-[2.6%] z-30 flex flex-col items-center px-5 text-center"
+            className="pointer-events-none absolute inset-x-0 bottom-[2.2%] z-30 flex flex-col items-center px-5 text-center"
           >
             <h2
-              className="font-hindi text-[1.48rem] leading-[1.2] tracking-wide text-[#FCE6AA] sm:text-[1.72rem]"
+              className="font-hindi text-[1.46rem] leading-[1.2] tracking-[0.04em] text-[#FCE6AA] sm:text-[1.7rem]"
               style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.94))' }}
             >
               {WEDDING_TEXT.ganpatiHindi}
             </h2>
 
             <div className="my-1.5 flex items-center gap-2.5">
-              <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#FCE6AA]/85" />
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#FCE6AA]/80" />
               <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]" />
-              <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#FCE6AA]/85" />
+              <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#FCE6AA]/80" />
             </div>
 
             <p className="font-hindi text-[11.5px] leading-[1.68] tracking-wide text-[#FCE6AA] drop-shadow-[0_2px_6px_rgba(0,0,0,0.96)] sm:text-[13px]">
@@ -565,9 +578,15 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               {WEDDING_TEXT.ganpatiShlokaLine2}
             </p>
 
-            <p className="font-en mt-1 text-[1.35rem] font-semibold leading-[1.3] tracking-[0.02em] text-[#FCE6AA] drop-shadow-[0_2px_8px_rgba(0,0,0,0.96)] sm:text-[1.55rem]">
+            <p className="font-en mt-2 text-[1.32rem] font-semibold leading-[1.28] tracking-[0.02em] text-[#FCE6AA] drop-shadow-[0_2px_8px_rgba(0,0,0,0.96)] sm:text-[1.52rem]">
               {WEDDING_TEXT.ganpatiSubtitle}
             </p>
+
+            <div className="mt-1.5 flex items-center gap-2.5">
+              <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#FCE6AA]/65" />
+              <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]/85" />
+              <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#FCE6AA]/65" />
+            </div>
           </motion.div>
         </motion.div>
       </div>
