@@ -370,33 +370,33 @@ export default function CalendarScrollScene() {
         />
       </motion.div>
 
-      {/* ADORABLE FLUFFY CLOUD THOUGHTS — zero dots touching heads, zero cutout overlap, stylish Baloo Bhai 2 Gujarati font */}
+      {/* Symmetrical fluffy cloud dialogues — equal height, centered text, zero overlap with scroll or kids */}
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Bhatriji's fluffy cloud (left open space above armchair — NO overlap with baby or scroll!) */}
+            {/* Bhatriji's fluffy cloud (left) */}
             <motion.div
               key="bhatriji-cloud"
               aria-label="Bhatriji says: please definitely come to my Kaku's wedding"
-              initial={{ opacity: 0, scale: 0.72, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -3, 0] }}
-              exit={{ opacity: 0, scale: 0.8, y: 6 }}
+              initial={{ opacity: 0, scale: 0.78, y: 6 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
+              exit={{ opacity: 0, scale: 0.82, y: 6 }}
               transition={{
                 opacity: { duration: 0.45, delay: 0.95 },
-                scale: { duration: 0.52, delay: 0.95, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: 0.5, delay: 0.95, ease: [0.22, 1, 0.36, 1] },
                 y: { duration: 3.1, delay: 1.5, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="pointer-events-none absolute bottom-[30.5%] left-[1.2%] z-40 w-[30.5%]"
+              className="pointer-events-none absolute bottom-[26.6%] left-[1.6%] z-40 w-[27.5%]"
             >
               <motion.div
                 animate={{
                   filter: [
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
-                    'drop-shadow(0 0 12px rgba(252,230,170,0.72)) drop-shadow(0 5px 12px rgba(0,0,0,0.42))',
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 0 11px rgba(252,230,170,0.68)) drop-shadow(0 5px 12px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
                   ],
                 }}
-                transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+                transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative flex w-full items-center justify-center"
                 style={{ aspectRatio: '210 / 120' }}
               >
@@ -415,7 +415,7 @@ export default function CalendarScrollScene() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <p className="font-gujarati-cute relative z-10 px-4 pt-1.5 text-center text-[9.5px] leading-[1.22] font-bold text-[#4A0E1C] sm:text-[11px] lg:text-[12.5px]">
+                <p className="font-gujarati-cute relative z-10 px-[12%] pt-[12%] pb-[8%] text-center text-[8.5px] leading-[1.28] font-bold text-[#4A0E1C] sm:text-[9.8px] lg:text-[11px]">
                   મારા કાકુના
                   <br />
                   લગ્નમાં જરૂર આવજો!
@@ -423,29 +423,29 @@ export default function CalendarScrollScene() {
               </motion.div>
             </motion.div>
 
-            {/* Jiyaan's fluffy cloud (right open space beside ear/above armchair — NO overlap with boy or scroll!) */}
+            {/* Jiyaan's fluffy cloud (right) */}
             <motion.div
               key="jiyaan-cloud"
               aria-label="Jiyaan says: please definitely come to my Mamu's wedding"
-              initial={{ opacity: 0, scale: 0.72, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -3, 0] }}
-              exit={{ opacity: 0, scale: 0.8, y: 6 }}
+              initial={{ opacity: 0, scale: 0.78, y: 6 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
+              exit={{ opacity: 0, scale: 0.82, y: 6 }}
               transition={{
                 opacity: { duration: 0.45, delay: 1.4 },
-                scale: { duration: 0.52, delay: 1.4, ease: [0.22, 1, 0.36, 1] },
+                scale: { duration: 0.5, delay: 1.4, ease: [0.22, 1, 0.36, 1] },
                 y: { duration: 3.3, delay: 1.95, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="pointer-events-none absolute right-[1.2%] bottom-[29%] z-40 w-[29%]"
+              className="pointer-events-none absolute right-[1.6%] bottom-[26.6%] z-40 w-[27.5%]"
             >
               <motion.div
                 animate={{
                   filter: [
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
-                    'drop-shadow(0 0 12px rgba(252,230,170,0.72)) drop-shadow(0 5px 12px rgba(0,0,0,0.42))',
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 0 11px rgba(252,230,170,0.68)) drop-shadow(0 5px 12px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
                   ],
                 }}
-                transition={{ duration: 1.9, delay: 0.65, repeat: Infinity, ease: 'easeInOut' }}
+                transition={{ duration: 2.0, delay: 0.65, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative flex w-full items-center justify-center"
                 style={{ aspectRatio: '210 / 120' }}
               >
@@ -464,7 +464,7 @@ export default function CalendarScrollScene() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <p className="font-gujarati-cute relative z-10 px-4 pt-1.5 text-center text-[9.5px] leading-[1.22] font-bold text-[#4A0E1C] sm:text-[11px] lg:text-[12.5px]">
+                <p className="font-gujarati-cute relative z-10 px-[12%] pt-[12%] pb-[8%] text-center text-[8.5px] leading-[1.28] font-bold text-[#4A0E1C] sm:text-[9.8px] lg:text-[11px]">
                   મારા મામુના
                   <br />
                   લગ્નમાં જરૂર આવજો!
