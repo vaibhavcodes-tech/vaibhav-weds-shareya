@@ -370,94 +370,106 @@ export default function CalendarScrollScene() {
         />
       </motion.div>
 
-      {/* ADORABLE GUJARATI THOUGHT BUBBLES — appear with gentle golden blink after calendar unrolls (no audio!) */}
+      {/* ADORABLE FLUFFY CLOUD THOUGHTS — zero dots touching heads, zero cutout overlap, stylish Baloo Bhai 2 Gujarati font */}
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Bhatriji's thought bubble (left — baby calling Vaibhav "Kaku") */}
+            {/* Bhatriji's fluffy cloud (left open space above armchair — NO overlap with baby or scroll!) */}
             <motion.div
-              key="bhatriji-thought"
+              key="bhatriji-cloud"
               aria-label="Bhatriji says: please definitely come to my Kaku's wedding"
-              initial={{ opacity: 0, scale: 0.65, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
-              exit={{ opacity: 0, scale: 0.75, y: 6 }}
+              initial={{ opacity: 0, scale: 0.72, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -3, 0] }}
+              exit={{ opacity: 0, scale: 0.8, y: 6 }}
               transition={{
                 opacity: { duration: 0.45, delay: 0.95 },
-                scale: { duration: 0.5, delay: 0.95, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 2.8, delay: 1.45, repeat: Infinity, ease: 'easeInOut' },
+                scale: { duration: 0.52, delay: 0.95, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 3.1, delay: 1.5, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="pointer-events-none absolute bottom-[29.2%] left-[2.5%] z-40 max-w-[33%]"
+              className="pointer-events-none absolute bottom-[30.5%] left-[1.2%] z-40 w-[30.5%]"
             >
               <motion.div
                 animate={{
-                  boxShadow: [
-                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
-                    '0 6px 18px rgba(0,0,0,0.48), 0 0 18px rgba(252,230,170,0.78)',
-                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
+                  filter: [
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
+                    'drop-shadow(0 0 12px rgba(252,230,170,0.72)) drop-shadow(0 5px 12px rgba(0,0,0,0.42))',
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
                   ],
                 }}
-                transition={{ duration: 1.7, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative rounded-2xl border border-[#C8963A]/90 px-2.5 py-1.5 text-center sm:px-3 sm:py-2"
-                style={{
-                  background: 'linear-gradient(180deg, #FFF9EB 0%, #F4DFB0 100%)',
-                }}
+                transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative flex w-full items-center justify-center"
+                style={{ aspectRatio: '210 / 120' }}
               >
-                <p className="font-gujarati text-[8.8px] leading-[1.35] font-bold text-[#4A0E1C] sm:text-[10.5px] md:text-[11px]">
-                  {WEDDING_TEXT.bhatrijiThought}
+                <svg viewBox="0 0 210 120" className="absolute inset-0 h-full w-full overflow-visible">
+                  <defs>
+                    <linearGradient id="cloudGradL" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFFDF5" />
+                      <stop offset="100%" stopColor="#F4DFB2" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M42 98 C22 98, 10 86, 12 70 C4 60, 8 42, 24 38 C28 22, 48 14, 66 22 C78 6, 108 4, 126 18 C144 10, 168 18, 174 34 C194 34, 204 52, 196 68 C202 84, 188 98, 168 98 Z"
+                    fill="url(#cloudGradL)"
+                    stroke="#C8963A"
+                    strokeWidth="2.4"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <p className="font-gujarati-cute relative z-10 px-4 pt-1.5 text-center text-[9.5px] leading-[1.22] font-bold text-[#4A0E1C] sm:text-[11px] lg:text-[12.5px]">
+                  મારા કાકુના
+                  <br />
+                  લગ્નમાં જરૂર આવજો!
                 </p>
               </motion.div>
-              {/* Thought cloud trailing dots curving gently toward Bhatriji */}
-              <span
-                aria-hidden="true"
-                className="mt-0.5 ml-[68%] block h-2 w-2 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_5px_rgba(0,0,0,0.4)]"
-              />
-              <span
-                aria-hidden="true"
-                className="mt-0.5 ml-[78%] block h-1.5 w-1.5 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
-              />
             </motion.div>
 
-            {/* Jiyaan's thought bubble (right — boy calling Vaibhav "Mamu") */}
+            {/* Jiyaan's fluffy cloud (right open space beside ear/above armchair — NO overlap with boy or scroll!) */}
             <motion.div
-              key="jiyaan-thought"
+              key="jiyaan-cloud"
               aria-label="Jiyaan says: please definitely come to my Mamu's wedding"
-              initial={{ opacity: 0, scale: 0.65, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
-              exit={{ opacity: 0, scale: 0.75, y: 6 }}
+              initial={{ opacity: 0, scale: 0.72, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -3, 0] }}
+              exit={{ opacity: 0, scale: 0.8, y: 6 }}
               transition={{
                 opacity: { duration: 0.45, delay: 1.4 },
-                scale: { duration: 0.5, delay: 1.4, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 3.1, delay: 1.9, repeat: Infinity, ease: 'easeInOut' },
+                scale: { duration: 0.52, delay: 1.4, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 3.3, delay: 1.95, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="pointer-events-none absolute right-[2.2%] bottom-[29.2%] z-40 max-w-[33%]"
+              className="pointer-events-none absolute right-[1.2%] bottom-[29%] z-40 w-[29%]"
             >
               <motion.div
                 animate={{
-                  boxShadow: [
-                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
-                    '0 6px 18px rgba(0,0,0,0.48), 0 0 18px rgba(252,230,170,0.78)',
-                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
+                  filter: [
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
+                    'drop-shadow(0 0 12px rgba(252,230,170,0.72)) drop-shadow(0 5px 12px rgba(0,0,0,0.42))',
+                    'drop-shadow(0 5px 10px rgba(0,0,0,0.42))',
                   ],
                 }}
-                transition={{ duration: 1.7, delay: 0.55, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative rounded-2xl border border-[#C8963A]/90 px-2.5 py-1.5 text-center sm:px-3 sm:py-2"
-                style={{
-                  background: 'linear-gradient(180deg, #FFF9EB 0%, #F4DFB0 100%)',
-                }}
+                transition={{ duration: 1.9, delay: 0.65, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative flex w-full items-center justify-center"
+                style={{ aspectRatio: '210 / 120' }}
               >
-                <p className="font-gujarati text-[8.8px] leading-[1.35] font-bold text-[#4A0E1C] sm:text-[10.5px] md:text-[11px]">
-                  {WEDDING_TEXT.jiyaanThought}
+                <svg viewBox="0 0 210 120" className="absolute inset-0 h-full w-full overflow-visible">
+                  <defs>
+                    <linearGradient id="cloudGradR" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFFDF5" />
+                      <stop offset="100%" stopColor="#F4DFB2" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M42 98 C22 98, 10 86, 12 70 C4 60, 8 42, 24 38 C28 22, 48 14, 66 22 C78 6, 108 4, 126 18 C144 10, 168 18, 174 34 C194 34, 204 52, 196 68 C202 84, 188 98, 168 98 Z"
+                    fill="url(#cloudGradR)"
+                    stroke="#C8963A"
+                    strokeWidth="2.4"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <p className="font-gujarati-cute relative z-10 px-4 pt-1.5 text-center text-[9.5px] leading-[1.22] font-bold text-[#4A0E1C] sm:text-[11px] lg:text-[12.5px]">
+                  મારા મામુના
+                  <br />
+                  લગ્નમાં જરૂર આવજો!
                 </p>
               </motion.div>
-              {/* Thought cloud trailing dots curving gently toward Jiyaan */}
-              <span
-                aria-hidden="true"
-                className="mt-0.5 ml-[22%] block h-2 w-2 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_5px_rgba(0,0,0,0.4)]"
-              />
-              <span
-                aria-hidden="true"
-                className="mt-0.5 ml-[12%] block h-1.5 w-1.5 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
-              />
             </motion.div>
           </>
         )}

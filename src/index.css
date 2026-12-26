@@ -69,7 +69,11 @@
   }
 
   .font-gujarati {
-    font-family: 'Noto Serif Gujarati', 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Rasa', 'Noto Serif Gujarati', 'Plus Jakarta Sans', serif;
+  }
+
+  .font-gujarati-cute {
+    font-family: 'Baloo Bhai 2', 'Noto Serif Gujarati', sans-serif;
   }
 
   .text-royal-gold {
