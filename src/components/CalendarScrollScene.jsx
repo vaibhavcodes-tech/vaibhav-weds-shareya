@@ -151,15 +151,11 @@ export default function CalendarScrollScene() {
         >
           {WEDDING_TEXT.calendarHeading}
         </h2>
-        <p
-          className="mt-1 text-[11px] font-medium tracking-[0.26em] text-[#FCE6AA]/90 uppercase sm:text-[12px]"
-          style={{
-            fontFamily: "'Tiro Devanagari Hindi', Georgia, serif",
-            filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.92))',
-          }}
-        >
-          {WEDDING_TEXT.calendarMonthLabel}
-        </p>
+        <div className="mt-1.5 flex items-center gap-2.5">
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#FCE6AA]/70" />
+          <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]/90" />
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#FCE6AA]/70" />
+        </div>
       </motion.div>
 
       {/* REALISTIC 3D ROYAL HEIRLOOM PARCHMENT SCROLL — centered cleanly inside the carved sandstone arch */}
