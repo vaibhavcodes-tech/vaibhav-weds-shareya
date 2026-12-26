@@ -128,9 +128,9 @@ export default function GeetGunjanScene() {
           </p>
         </motion.div>
 
-        {/* LARGE FOREGROUND HOSTS: Urvashi & Jiyaan in emerald-teal & ivory-emerald outfits (smooth bottom dissolve!) */}
+        {/* LARGE FOREGROUND HOSTS: Urvashi & Jiyaan at realistic foreground scale filling the center aisle */}
         <motion.div
-          className="pointer-events-none absolute bottom-[2.5%] left-1/2 z-30 h-[42%] origin-bottom -translate-x-1/2"
+          className="pointer-events-none absolute bottom-[1%] left-[48.5%] z-30 h-[51.5%] origin-bottom -translate-x-1/2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -140,9 +140,9 @@ export default function GeetGunjanScene() {
             className="h-full"
             style={{
               WebkitMaskImage:
-                'linear-gradient(to top, transparent 0%, transparent 12%, rgba(0,0,0,0.55) 24%, #000 34%)',
+                'linear-gradient(to top, transparent 0%, transparent 10%, rgba(0,0,0,0.58) 21%, #000 30%)',
               maskImage:
-                'linear-gradient(to top, transparent 0%, transparent 12%, rgba(0,0,0,0.55) 24%, #000 34%)',
+                'linear-gradient(to top, transparent 0%, transparent 10%, rgba(0,0,0,0.58) 21%, #000 30%)',
             }}
           >
             <motion.img
