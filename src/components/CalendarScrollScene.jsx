@@ -106,35 +106,9 @@ export default function CalendarScrollScene() {
   return (
     <div
       ref={sectionRef}
-      className="relative z-10 flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-[#280811] sm:aspect-auto sm:h-[100dvh] lg:h-auto lg:aspect-[9/16]"
+      className="relative z-10 aspect-[9/16] w-full overflow-hidden bg-[#280811] sm:h-[100dvh] sm:w-auto lg:h-auto lg:w-full"
     >
-      {/* Seamless full-bleed blurred backdrop on tablets only (zero hard side cuts, zero distortion!) */}
-      <img
-        src={calendarRoomBg}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full scale-125 object-cover object-center opacity-85 blur-3xl sm:block lg:hidden"
-        draggable={false}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 hidden sm:block lg:hidden"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 45%, transparent 32%, rgba(40,8,17,0.48) 100%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[22%] sm:block lg:hidden"
-        style={{ background: 'linear-gradient(to bottom, #280811 0%, #280811 32%, rgba(40,8,17,0.68) 68%, transparent 100%)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[16%] sm:block lg:hidden"
-        style={{ background: 'linear-gradient(to top, #280811 0%, rgba(40,8,17,0.72) 45%, transparent 100%)' }}
-      />
-      <div className="tablet-feather-edges relative z-10 h-full w-full sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full">
+      <div className="relative z-10 h-full w-full">
       {/* 3D Rajwadi Drawing Room Backdrop */}
       <img
         src={calendarRoomBg}
