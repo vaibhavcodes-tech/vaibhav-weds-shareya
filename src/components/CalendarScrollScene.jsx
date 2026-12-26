@@ -414,8 +414,13 @@ export default function CalendarScrollScene() {
                     strokeWidth="2.2"
                     strokeLinejoin="round"
                   />
+                  {/* Curved thought-bubble dots starting from bottom-center & arcing toward Bhatriji */}
+                  <circle cx="98" cy="92" r="8.5" fill="#FBF0D2" stroke="#C8963A" strokeWidth="2" />
+                  <circle cx="118" cy="111" r="6.8" fill="#FBF0D2" stroke="#C8963A" strokeWidth="1.9" />
+                  <circle cx="144" cy="126" r="5.2" fill="#FBF0D2" stroke="#C8963A" strokeWidth="1.8" />
+                  <circle cx="174" cy="136" r="3.8" fill="#FBF0D2" stroke="#C8963A" strokeWidth="1.6" />
                 </svg>
-                <p className="font-gujarati-cute relative z-10 px-[6%] pt-[6%] pb-[3%] text-center text-[7.8px] leading-[1.2] font-bold text-[#4A0E1C] sm:text-[9.2px] lg:text-[10.4px]">
+                <p className="font-gujarati-cute relative z-10 px-[6%] pt-[5%] pb-[6%] text-center text-[7.8px] leading-[1.2] font-bold text-[#4A0E1C] sm:text-[9.2px] lg:text-[10.4px]">
                   મારા કાકુના
                   <br />
                   લગ્નમાં જરૂર આવજો!
@@ -463,8 +468,13 @@ export default function CalendarScrollScene() {
                     strokeWidth="2.2"
                     strokeLinejoin="round"
                   />
+                  {/* Curved thought-bubble dots starting from bottom-center & arcing toward Jiyaan */}
+                  <circle cx="102" cy="92" r="8.5" fill="#FBF0D2" stroke="#C8963A" strokeWidth="2" />
+                  <circle cx="82" cy="111" r="6.8" fill="#FBF0D2" stroke="#C8963A" strokeWidth="1.9" />
+                  <circle cx="56" cy="126" r="5.2" fill="#FBF0D2" stroke="#C8963A" strokeWidth="1.8" />
+                  <circle cx="26" cy="136" r="3.8" fill="#FBF0D2" stroke="#C8963A" strokeWidth="1.6" />
                 </svg>
-                <p className="font-gujarati-cute relative z-10 px-[6%] pt-[6%] pb-[3%] text-center text-[7.8px] leading-[1.2] font-bold text-[#4A0E1C] sm:text-[9.2px] lg:text-[10.4px]">
+                <p className="font-gujarati-cute relative z-10 px-[6%] pt-[5%] pb-[6%] text-center text-[7.8px] leading-[1.2] font-bold text-[#4A0E1C] sm:text-[9.2px] lg:text-[10.4px]">
                   મારા મામુના
                   <br />
                   લગ્નમાં જરૂર આવજો!
