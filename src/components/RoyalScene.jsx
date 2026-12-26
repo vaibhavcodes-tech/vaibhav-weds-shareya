@@ -207,37 +207,37 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
               : 'h-[100dvh] lg:aspect-[9/16] lg:h-auto lg:max-h-[min(96dvh,960px)]'
           }`}
         >
-          {/* Seamless full-bleed blurred edge backdrop visible ONLY on tablets (fills side width with zero box/line!) */}
+          {/* Seamless full-bleed blurred edge backdrop visible ONLY on tablets (fills side width with zero hard cut!) */}
           <img
             src={isMandir ? mandir3d : palaceCutout}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden h-full w-full scale-110 object-cover object-center opacity-55 blur-2xl sm:block lg:hidden"
+            className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full scale-125 object-cover object-center opacity-85 blur-3xl sm:block lg:hidden"
             draggable={false}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden bg-[#280811]/35 sm:block lg:hidden"
+            className="pointer-events-none absolute inset-0 z-0 hidden sm:block lg:hidden"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 45%, transparent 32%, rgba(40,8,17,0.48) 100%)',
+            }}
           />
-          {/* Full-width top/bottom velvet blend on tablet so blurred side edges melt seamlessly */}
+          {/* Full-width bottom velvet blend on tablet (z-0 so NEVER covers Slide 2 text!) */}
           {isMandir && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[24%] sm:block lg:hidden"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[24%] sm:block lg:hidden"
               style={{
                 background:
-                  'linear-gradient(to top, #280811 0%, #280811 28%, rgba(40,8,17,0.75) 60%, transparent 100%)',
+                  'linear-gradient(to top, #280811 0%, #280811 28%, rgba(40,8,17,0.72) 62%, transparent 100%)',
               }}
             />
           )}
 
-          {/* Pixel-locked 9:16 inner stage so doors, diyas, lamps & cutouts stay 100% aligned with zero stretching */}
+          {/* Pixel-locked 9:16 inner stage ABOVE backdrop (z-10) with soft horizontal feather on tablets */}
           <div
-            className={`relative h-full w-full ${
-              isMandir
-                ? 'sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full'
-                : 'sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full'
-            }`}
+            className="tablet-feather-edges relative z-10 h-full w-full sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full"
           >
         {/* ============================================================== */}
         {/* LAYER A: RAJWADI PALACE + DOORS (SMOOTH SINGLE CAMERA DOLLY-IN) */}

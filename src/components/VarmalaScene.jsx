@@ -85,29 +85,33 @@ function LiveFireworkBurst({ x, y, size, delay, repeatDelay }) {
 export default function VarmalaScene() {
   return (
     <div className="relative z-10 flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-[#280811] sm:aspect-auto sm:h-[100dvh] lg:h-auto lg:aspect-[9/16]">
-      {/* Seamless full-bleed blurred backdrop on tablets only (zero box, zero distortion!) */}
+      {/* Seamless full-bleed blurred backdrop on tablets only (zero hard side cuts, zero distortion!) */}
       <img
         src={varmalaBg}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full scale-110 object-cover object-center opacity-55 blur-2xl sm:block lg:hidden"
+        className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full scale-125 object-cover object-center opacity-85 blur-3xl sm:block lg:hidden"
         draggable={false}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden bg-[#280811]/30 sm:block lg:hidden"
+        className="pointer-events-none absolute inset-0 z-0 hidden sm:block lg:hidden"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 45%, transparent 32%, rgba(40,8,17,0.48) 100%)',
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-[28%] sm:block lg:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[28%] sm:block lg:hidden"
         style={{ background: 'linear-gradient(to bottom, #280811 0%, #280811 26%, rgba(40,8,17,0.7) 64%, transparent 100%)' }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-[16%] sm:block lg:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[16%] sm:block lg:hidden"
         style={{ background: 'linear-gradient(to top, #280811 0%, rgba(40,8,17,0.72) 45%, transparent 100%)' }}
       />
-      <div className="relative h-full w-full sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full">
+      <div className="tablet-feather-edges relative z-10 h-full w-full sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full">
       {/* 3D Mountain Sunset Destination Wedding Backdrop */}
       <img
         src={varmalaBg}
