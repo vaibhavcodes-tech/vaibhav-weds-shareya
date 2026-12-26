@@ -370,7 +370,7 @@ export default function CalendarScrollScene() {
         />
       </motion.div>
 
-      {/* Symmetrical fluffy cloud dialogues — equal height, centered text, zero overlap with scroll or kids */}
+      {/* Compact symmetrical fluffy clouds — tight padding around text, clear gap from both kids & scroll finials */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -379,28 +379,28 @@ export default function CalendarScrollScene() {
               key="bhatriji-cloud"
               aria-label="Bhatriji says: please definitely come to my Kaku's wedding"
               initial={{ opacity: 0, scale: 0.78, y: 6 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
+              animate={{ opacity: 1, scale: 1, y: [0, -2, 0] }}
               exit={{ opacity: 0, scale: 0.82, y: 6 }}
               transition={{
                 opacity: { duration: 0.45, delay: 0.95 },
                 scale: { duration: 0.5, delay: 0.95, ease: [0.22, 1, 0.36, 1] },
                 y: { duration: 3.1, delay: 1.5, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="pointer-events-none absolute bottom-[26.6%] left-[1.6%] z-40 w-[27.5%]"
+              className="pointer-events-none absolute bottom-[27.6%] left-[1.4%] z-40 w-[24.5%]"
             >
               <motion.div
                 animate={{
                   filter: [
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
-                    'drop-shadow(0 0 11px rgba(252,230,170,0.68)) drop-shadow(0 5px 12px rgba(0,0,0,0.45))',
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 4px 8px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 0 10px rgba(252,230,170,0.68)) drop-shadow(0 4px 10px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 4px 8px rgba(0,0,0,0.45))',
                   ],
                 }}
                 transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative flex w-full items-center justify-center"
-                style={{ aspectRatio: '210 / 120' }}
+                style={{ aspectRatio: '200 / 88' }}
               >
-                <svg viewBox="0 0 210 120" className="absolute inset-0 h-full w-full overflow-visible">
+                <svg viewBox="0 0 200 88" className="absolute inset-0 h-full w-full overflow-visible">
                   <defs>
                     <linearGradient id="cloudGradL" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#FFFDF5" />
@@ -408,14 +408,14 @@ export default function CalendarScrollScene() {
                     </linearGradient>
                   </defs>
                   <path
-                    d="M42 98 C22 98, 10 86, 12 70 C4 60, 8 42, 24 38 C28 22, 48 14, 66 22 C78 6, 108 4, 126 18 C144 10, 168 18, 174 34 C194 34, 204 52, 196 68 C202 84, 188 98, 168 98 Z"
+                    d="M28 76 C12 76, 4 66, 8 52 C2 40, 10 24, 26 22 C34 10, 56 6, 74 14 C88 4, 118 4, 132 14 C150 6, 170 12, 176 24 C192 26, 198 42, 192 54 C196 68, 186 76, 170 76 Z"
                     fill="url(#cloudGradL)"
                     stroke="#C8963A"
-                    strokeWidth="2.4"
+                    strokeWidth="2.2"
                     strokeLinejoin="round"
                   />
                 </svg>
-                <p className="font-gujarati-cute relative z-10 px-[12%] pt-[12%] pb-[8%] text-center text-[8.5px] leading-[1.28] font-bold text-[#4A0E1C] sm:text-[9.8px] lg:text-[11px]">
+                <p className="font-gujarati-cute relative z-10 px-[6%] pt-[6%] pb-[3%] text-center text-[7.8px] leading-[1.2] font-bold text-[#4A0E1C] sm:text-[9.2px] lg:text-[10.4px]">
                   મારા કાકુના
                   <br />
                   લગ્નમાં જરૂર આવજો!
@@ -428,28 +428,28 @@ export default function CalendarScrollScene() {
               key="jiyaan-cloud"
               aria-label="Jiyaan says: please definitely come to my Mamu's wedding"
               initial={{ opacity: 0, scale: 0.78, y: 6 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
+              animate={{ opacity: 1, scale: 1, y: [0, -2, 0] }}
               exit={{ opacity: 0, scale: 0.82, y: 6 }}
               transition={{
                 opacity: { duration: 0.45, delay: 1.4 },
                 scale: { duration: 0.5, delay: 1.4, ease: [0.22, 1, 0.36, 1] },
                 y: { duration: 3.3, delay: 1.95, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="pointer-events-none absolute right-[1.6%] bottom-[26.6%] z-40 w-[27.5%]"
+              className="pointer-events-none absolute right-[1.4%] bottom-[27.6%] z-40 w-[24.5%]"
             >
               <motion.div
                 animate={{
                   filter: [
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
-                    'drop-shadow(0 0 11px rgba(252,230,170,0.68)) drop-shadow(0 5px 12px rgba(0,0,0,0.45))',
-                    'drop-shadow(0 5px 10px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 4px 8px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 0 10px rgba(252,230,170,0.68)) drop-shadow(0 4px 10px rgba(0,0,0,0.45))',
+                    'drop-shadow(0 4px 8px rgba(0,0,0,0.45))',
                   ],
                 }}
                 transition={{ duration: 2.0, delay: 0.65, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative flex w-full items-center justify-center"
-                style={{ aspectRatio: '210 / 120' }}
+                style={{ aspectRatio: '200 / 88' }}
               >
-                <svg viewBox="0 0 210 120" className="absolute inset-0 h-full w-full overflow-visible">
+                <svg viewBox="0 0 200 88" className="absolute inset-0 h-full w-full overflow-visible">
                   <defs>
                     <linearGradient id="cloudGradR" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#FFFDF5" />
@@ -457,14 +457,14 @@ export default function CalendarScrollScene() {
                     </linearGradient>
                   </defs>
                   <path
-                    d="M42 98 C22 98, 10 86, 12 70 C4 60, 8 42, 24 38 C28 22, 48 14, 66 22 C78 6, 108 4, 126 18 C144 10, 168 18, 174 34 C194 34, 204 52, 196 68 C202 84, 188 98, 168 98 Z"
+                    d="M28 76 C12 76, 4 66, 8 52 C2 40, 10 24, 26 22 C34 10, 56 6, 74 14 C88 4, 118 4, 132 14 C150 6, 170 12, 176 24 C192 26, 198 42, 192 54 C196 68, 186 76, 170 76 Z"
                     fill="url(#cloudGradR)"
                     stroke="#C8963A"
-                    strokeWidth="2.4"
+                    strokeWidth="2.2"
                     strokeLinejoin="round"
                   />
                 </svg>
-                <p className="font-gujarati-cute relative z-10 px-[12%] pt-[12%] pb-[8%] text-center text-[8.5px] leading-[1.28] font-bold text-[#4A0E1C] sm:text-[9.8px] lg:text-[11px]">
+                <p className="font-gujarati-cute relative z-10 px-[6%] pt-[6%] pb-[3%] text-center text-[7.8px] leading-[1.2] font-bold text-[#4A0E1C] sm:text-[9.2px] lg:text-[10.4px]">
                   મારા મામુના
                   <br />
                   લગ્નમાં જરૂર આવજો!
