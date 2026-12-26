@@ -5,33 +5,37 @@ import { GEET_GUNJAN_DATA } from '../data/weddingData';
 
 /** Subtle rising golden musical-note sparkles evoking melodies of Geet Gunjan (no audio) */
 const MUSIC_SPARKLES = [
-  { id: 1, x: '16%', y: '56%', glyph: '♪', delay: 0.2, dur: 4.8 },
-  { id: 2, x: '84%', y: '54%', glyph: '♫', delay: 1.4, dur: 5.2 },
+  { id: 1, x: '14%', y: '58%', glyph: '♪', delay: 0.2, dur: 4.8 },
+  { id: 2, x: '86%', y: '55%', glyph: '♫', delay: 1.4, dur: 5.2 },
   { id: 3, x: '28%', y: '44%', glyph: '♪', delay: 2.6, dur: 4.6 },
-  { id: 4, x: '74%', y: '42%', glyph: '♪', delay: 0.9, dur: 5.0 },
-  { id: 5, x: '50%', y: '40%', glyph: '♫', delay: 2.0, dur: 5.4 },
+  { id: 4, x: '72%', y: '42%', glyph: '♪', delay: 0.9, dur: 5.0 },
+  { id: 5, x: '50%', y: '38%', glyph: '♫', delay: 2.0, dur: 5.4 },
 ];
 
-const LAMP_GLOWS = [
-  { x: '14%', y: '38%', size: 58, delay: 0.2 },
-  { x: '86%', y: '38%', size: 58, delay: 0.8 },
-  { x: '50%', y: '33%', size: 96, delay: 0.4 },
+/** Warm breathing halos matched precisely to both golden chandeliers, center lantern & fairy lights */
+const ROOM_LIGHTS = [
+  { x: '17%', y: '27.5%', size: 84, delay: 0.2 },
+  { x: '83%', y: '27.5%', size: 84, delay: 0.8 },
+  { x: '50%', y: '36%', size: 62, delay: 0.45 },
+  { x: '11%', y: '43.5%', size: 46, delay: 1.1 },
+  { x: '89%', y: '43.5%', size: 46, delay: 0.6 },
 ];
 
 /**
- * Slide 5 — Geet Gunjan (Musical Evening)
- * Cozy Rajwadi mehfil room with Geetaben, Neela & ladies singing in the background,
- * and Urvashi (holding baby Bhatriji) + Jiyaan in fresh emerald & marigold festive outfits
- * warmly welcoming guests in the foreground.
+ * Slide 5 — ગીત ગુંજન (Musical Mehfil Evening)
+ * - Richly decorated Gujarati Rajwadi hall with twin chandeliers, floral-wrapped pillars & fairy lights
+ * - Background: Geetaben (left), 3 joyful ladies singing/playing dholak (center), Neela holding baby Bhatriji (right)
+ * - Foreground: Large Urvashi & Jiyaan in matching emerald/ivory festive outfits welcoming guests in Gujarati
+ * - Smooth #280811 velvet top merge (from Slide 4) & warm bottom dissolve behind the Gujarati welcome footer
  */
 export default function GeetGunjanScene() {
   return (
     <div className="relative z-10 aspect-[9/16] w-full overflow-hidden bg-[#280811] sm:h-[100dvh] sm:w-auto lg:h-auto lg:w-full">
       <div className="relative z-10 h-full w-full">
-        {/* 3D Rajwadi Geet Gunjan Mehfil Backdrop */}
+        {/* 3D Heavily Decorated Rajwadi Geet Gunjan Backdrop */}
         <img
           src={geetGunjanBg}
-          alt="Cozy Gujarati Rajwadi mehfil room with Geetaben, Neela and family ladies singing and playing dholak"
+          alt="Decorated Gujarati Rajwadi palace Geet Gunjan evening with Geetaben, Neela holding baby Bhatriji, and ladies playing dholak"
           className="h-full w-full object-cover object-center select-none"
           draggable={false}
         />
@@ -39,15 +43,15 @@ export default function GeetGunjanScene() {
         {/* Seamless top royal maroon velvet fade bridging directly from Slide 4 (ZERO seam/line!) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[25%]"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[23%]"
           style={{
             background:
-              'linear-gradient(to bottom, #280811 0%, #280811 34%, rgba(43, 9, 19, 0.86) 62%, rgba(48, 10, 22, 0.34) 85%, transparent 100%)',
+              'linear-gradient(to bottom, #280811 0%, #280811 32%, rgba(43, 9, 19, 0.84) 60%, rgba(48, 10, 22, 0.32) 84%, transparent 100%)',
           }}
         />
 
-        {/* Warm breathing fairy-light & brass lamp shimmer */}
-        {LAMP_GLOWS.map((l, i) => (
+        {/* Warm breathing chandelier, lantern & sconce glows */}
+        {ROOM_LIGHTS.map((l, i) => (
           <motion.div
             key={i}
             aria-hidden="true"
@@ -58,11 +62,11 @@ export default function GeetGunjanScene() {
               width: l.size,
               height: l.size,
               background:
-                'radial-gradient(circle, rgba(255,236,170,0.42) 0%, rgba(255,186,78,0.16) 48%, transparent 74%)',
+                'radial-gradient(circle, rgba(255,238,176,0.46) 0%, rgba(255,186,78,0.18) 48%, transparent 74%)',
               mixBlendMode: 'screen',
             }}
-            animate={{ opacity: [0.35, 0.78, 0.42, 0.82, 0.35], scale: [0.95, 1.08, 0.96, 1.06, 0.95] }}
-            transition={{ duration: 3.6, repeat: Infinity, delay: l.delay, ease: 'easeInOut' }}
+            animate={{ opacity: [0.38, 0.82, 0.45, 0.86, 0.38], scale: [0.95, 1.08, 0.96, 1.06, 0.95] }}
+            transition={{ duration: 3.4, repeat: Infinity, delay: l.delay, ease: 'easeInOut' }}
           />
         ))}
 
@@ -85,47 +89,26 @@ export default function GeetGunjanScene() {
           </motion.span>
         ))}
 
-        {/* TOP HEADER — Unified #FCE6AA champagne gold typography matching Slides 1–4 */}
+        {/* TOP HEADER — Pure Gujarati royal typography in unified #FCE6AA champagne gold */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute inset-x-0 top-[4.4%] z-30 flex flex-col items-center px-5 text-center"
+          className="pointer-events-none absolute inset-x-0 top-[4.6%] z-30 flex flex-col items-center px-5 text-center"
         >
           <div className="mb-1 flex items-center gap-2.5">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#FCE6AA]/85" />
+            <span className="h-px w-9 bg-gradient-to-r from-transparent to-[#FCE6AA]/85" />
             <span className="h-1.5 w-1.5 rotate-45 bg-[#FCE6AA] shadow-[0_0_8px_#F5D688]" />
-            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#FCE6AA]/85" />
+            <span className="h-px w-9 bg-gradient-to-l from-transparent to-[#FCE6AA]/85" />
           </div>
 
           <h2
-            className="font-en text-[2.05rem] font-bold leading-[1.14] tracking-[0.02em] text-[#FCE6AA] sm:text-[2.38rem]"
+            className="font-gujarati text-[2.3rem] font-bold leading-[1.15] tracking-wide text-[#FCE6AA] sm:text-[2.7rem]"
             style={{ filter: 'drop-shadow(0 3px 12px rgba(0,0,0,0.94))' }}
           >
             {GEET_GUNJAN_DATA.heading}
           </h2>
-
-          <p
-            className="font-hindi mt-0.5 text-[12px] tracking-[0.14em] text-[#FCE6AA]/92 sm:text-[13.5px]"
-            style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.94))' }}
-          >
-            {GEET_GUNJAN_DATA.hindiTitle}
-          </p>
-
-          <p
-            className="mt-1.5 text-[10.5px] font-medium tracking-[0.18em] text-[#FCE6AA] uppercase sm:text-[11.8px]"
-            style={{
-              fontFamily: "'Tiro Devanagari Hindi', Georgia, serif",
-              filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.94))',
-            }}
-          >
-            {GEET_GUNJAN_DATA.dateTime}
-          </p>
-
-          <p className="font-gujarati mt-0.5 text-[10px] tracking-wide text-[#FCE6AA]/86 drop-shadow-[0_2px_6px_rgba(0,0,0,0.94)] sm:text-[11px]">
-            {GEET_GUNJAN_DATA.venue}
-          </p>
 
           <div className="my-1 flex items-center gap-2">
             <span className="h-px w-7 bg-gradient-to-r from-transparent to-[#FCE6AA]/65" />
@@ -133,21 +116,21 @@ export default function GeetGunjanScene() {
             <span className="h-px w-7 bg-gradient-to-l from-transparent to-[#FCE6AA]/65" />
           </div>
 
-          <p className="font-gujarati max-w-[88%] text-[10.2px] leading-[1.35] text-[#FCE6AA]/92 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-[11.4px]">
-            {GEET_GUNJAN_DATA.welcomeLine}
+          <p
+            className="font-gujarati text-[12px] font-semibold tracking-wide text-[#FCE6AA] sm:text-[13.5px]"
+            style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.94))' }}
+          >
+            {GEET_GUNJAN_DATA.dateTime}
+          </p>
+
+          <p className="font-gujarati mt-0.5 text-[11px] font-medium tracking-wide text-[#FCE6AA]/88 drop-shadow-[0_2px_6px_rgba(0,0,0,0.94)] sm:text-[12.2px]">
+            {GEET_GUNJAN_DATA.venue}
           </p>
         </motion.div>
 
-        {/* Soft grounded carpet shadow right underneath Urvashi, Bhatriji, Jiyaan & dholak */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-[2.8%] left-1/2 z-20 h-7 w-[78%] -translate-x-1/2 rounded-full blur-[11px]"
-          style={{ background: 'radial-gradient(ellipse, rgba(24,6,10,0.68) 0%, transparent 74%)' }}
-        />
-
-        {/* LARGE FOREGROUND HOSTS: Urvashi (holding Bhatriji) + Jiyaan + decorated dholak & marigold bowl */}
+        {/* LARGE FOREGROUND HOSTS: Urvashi & Jiyaan in emerald-teal & ivory-emerald outfits (smooth bottom dissolve!) */}
         <motion.div
-          className="pointer-events-none absolute -bottom-[2%] left-1/2 z-30 h-[42%] origin-bottom -translate-x-1/2"
+          className="pointer-events-none absolute bottom-[2.5%] left-1/2 z-30 h-[42%] origin-bottom -translate-x-1/2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -157,18 +140,18 @@ export default function GeetGunjanScene() {
             className="h-full"
             style={{
               WebkitMaskImage:
-                'linear-gradient(to top, transparent 0%, rgba(0,0,0,0.55) 6%, #000 13%)',
+                'linear-gradient(to top, transparent 0%, transparent 12%, rgba(0,0,0,0.55) 24%, #000 34%)',
               maskImage:
-                'linear-gradient(to top, transparent 0%, rgba(0,0,0,0.55) 6%, #000 13%)',
+                'linear-gradient(to top, transparent 0%, transparent 12%, rgba(0,0,0,0.55) 24%, #000 34%)',
             }}
           >
             <motion.img
               src={geetGunjanHosts}
-              alt="Urvashi holding baby Bhatriji and Jiyaan welcoming guests to Geet Gunjan with a dholak and marigold basket"
+              alt="Urvashi and Jiyaan warmly welcoming guests with Namaste to Geet Gunjan"
               className="h-full w-auto max-w-none select-none"
               style={{
                 filter:
-                  'brightness(0.98) contrast(1.03) sepia(0.04) drop-shadow(0 10px 20px rgba(0,0,0,0.52))',
+                  'brightness(0.98) contrast(1.03) sepia(0.04) drop-shadow(0 10px 20px rgba(0,0,0,0.48))',
               }}
               animate={{ y: [0, -2.5, 0] }}
               transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
@@ -177,15 +160,42 @@ export default function GeetGunjanScene() {
           </div>
         </motion.div>
 
-        {/* Short warm royal maroon velvet bottom fade matching Slides 1–4 */}
+        {/* Rich warm royal maroon velvet bottom gradient matching Slide 1 */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[12%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[23%]"
           style={{
             background:
-              'linear-gradient(to top, #280811 0%, rgba(40, 8, 17, 0.76) 34%, rgba(48, 10, 22, 0.26) 72%, transparent 100%)',
+              'linear-gradient(to top, #280811 0%, #2B0913 32%, rgba(46, 10, 20, 0.58) 65%, transparent 100%)',
           }}
         />
+
+        {/* BOTTOM GUJARATI WELCOME FOOTER — crystal clear over solid #280811 velvet */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.85, delay: 0.2 }}
+          className="pointer-events-none absolute inset-x-0 bottom-[2.4%] z-40 flex flex-col items-center px-4 text-center"
+        >
+          <p
+            className="font-gujarati-cute text-[12px] font-semibold tracking-wide text-[#FCE6AA]/92 sm:text-[13.5px]"
+            style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.94))' }}
+          >
+            {GEET_GUNJAN_DATA.footerLine1}
+          </p>
+          <div className="my-1 flex items-center gap-2">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#FCE6AA]/75" />
+            <span className="h-1 w-1 rotate-45 bg-[#FCE6AA]" />
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#FCE6AA]/75" />
+          </div>
+          <p
+            className="font-gujarati text-[13.5px] font-bold leading-[1.35] tracking-wide text-[#FCE6AA] sm:text-[15.2px]"
+            style={{ filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.96))' }}
+          >
+            {GEET_GUNJAN_DATA.footerLine2}
+          </p>
+        </motion.div>
       </div>
     </div>
   );

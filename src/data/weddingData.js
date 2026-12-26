@@ -34,11 +34,11 @@ export const DECEMBER_2027_FUNCTIONS = [
 ];
 
 export const GEET_GUNJAN_DATA = {
-  heading: 'Geet Gunjan',
-  hindiTitle: 'गीत गुंजन',
-  dateTime: '10 December 2027 • 7:00 PM',
-  venue: 'Rathod Niwas • Rajwadi Courtyard',
-  welcomeLine: 'An evening of songs, dholak & joy — Urvashi, Jiyaan & little Bhatriji warmly welcome you!',
+  heading: 'ગીત ગુંજન',
+  dateTime: '૧૦ ડિસેમ્બર ૨૦૨૭ • સાંજે ૭:૦૦ વાગ્યે',
+  venue: 'રાઠોડ નિવાસ • રાજવાડી આંગણું',
+  footerLine1: 'સંગીત અને આનંદની આ મહેફિલમાં',
+  footerLine2: 'ઉર્વશી અને જિયાન આપનું હાર્દિક સ્વાગત કરે છે!',
 };
 
 /**
