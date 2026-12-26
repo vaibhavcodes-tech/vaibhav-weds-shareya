@@ -15,6 +15,8 @@ export const WEDDING_TEXT = {
   weddingDate: '13-12-2027',
   calendarHeading: 'Wedding Celebrations',
   calendarMonthLabel: 'December 2027',
+  bhatrijiThought: 'મારા કાકુના લગ્નમાં જરૂર આવજો!',
+  jiyaanThought: 'મારા મામુના લગ્નમાં જરૂર આવજો!',
   deepPragatyaLabel: 'दीया प्रगट्य • Lighting the Sacred Diyas',
   prayLabel: 'प्रार्थना • Praying to Lord Ganesha',
   clapLabel: 'गणपति बाप्पा मोरया • Joyful Aarti',

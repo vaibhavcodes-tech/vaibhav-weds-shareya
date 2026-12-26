@@ -348,6 +348,99 @@ export default function CalendarScrollScene() {
         />
       </motion.div>
 
+      {/* ADORABLE GUJARATI THOUGHT BUBBLES — appear with gentle golden blink after calendar unrolls (no audio!) */}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            {/* Bhatriji's thought bubble (left — baby calling Vaibhav "Kaku") */}
+            <motion.div
+              key="bhatriji-thought"
+              aria-label="Bhatriji says: please definitely come to my Kaku's wedding"
+              initial={{ opacity: 0, scale: 0.65, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
+              exit={{ opacity: 0, scale: 0.75, y: 6 }}
+              transition={{
+                opacity: { duration: 0.45, delay: 0.95 },
+                scale: { duration: 0.5, delay: 0.95, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 2.8, delay: 1.45, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="pointer-events-none absolute bottom-[29.2%] left-[2.5%] z-40 max-w-[33%]"
+            >
+              <motion.div
+                animate={{
+                  boxShadow: [
+                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
+                    '0 6px 18px rgba(0,0,0,0.48), 0 0 18px rgba(252,230,170,0.78)',
+                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
+                  ],
+                }}
+                transition={{ duration: 1.7, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative rounded-2xl border border-[#C8963A]/90 px-2.5 py-1.5 text-center sm:px-3 sm:py-2"
+                style={{
+                  background: 'linear-gradient(180deg, #FFF9EB 0%, #F4DFB0 100%)',
+                }}
+              >
+                <p className="font-gujarati text-[8.8px] leading-[1.35] font-bold text-[#4A0E1C] sm:text-[10.5px] md:text-[11px]">
+                  {WEDDING_TEXT.bhatrijiThought}
+                </p>
+              </motion.div>
+              {/* Thought cloud trailing dots curving gently toward Bhatriji */}
+              <span
+                aria-hidden="true"
+                className="mt-0.5 ml-[68%] block h-2 w-2 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_5px_rgba(0,0,0,0.4)]"
+              />
+              <span
+                aria-hidden="true"
+                className="mt-0.5 ml-[78%] block h-1.5 w-1.5 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
+              />
+            </motion.div>
+
+            {/* Jiyaan's thought bubble (right — boy calling Vaibhav "Mamu") */}
+            <motion.div
+              key="jiyaan-thought"
+              aria-label="Jiyaan says: please definitely come to my Mamu's wedding"
+              initial={{ opacity: 0, scale: 0.65, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -2.5, 0] }}
+              exit={{ opacity: 0, scale: 0.75, y: 6 }}
+              transition={{
+                opacity: { duration: 0.45, delay: 1.4 },
+                scale: { duration: 0.5, delay: 1.4, ease: [0.22, 1, 0.36, 1] },
+                y: { duration: 3.1, delay: 1.9, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="pointer-events-none absolute right-[2.2%] bottom-[29.2%] z-40 max-w-[33%]"
+            >
+              <motion.div
+                animate={{
+                  boxShadow: [
+                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
+                    '0 6px 18px rgba(0,0,0,0.48), 0 0 18px rgba(252,230,170,0.78)',
+                    '0 6px 16px rgba(0,0,0,0.45), 0 0 0px rgba(252,230,170,0.0)',
+                  ],
+                }}
+                transition={{ duration: 1.7, delay: 0.55, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative rounded-2xl border border-[#C8963A]/90 px-2.5 py-1.5 text-center sm:px-3 sm:py-2"
+                style={{
+                  background: 'linear-gradient(180deg, #FFF9EB 0%, #F4DFB0 100%)',
+                }}
+              >
+                <p className="font-gujarati text-[8.8px] leading-[1.35] font-bold text-[#4A0E1C] sm:text-[10.5px] md:text-[11px]">
+                  {WEDDING_TEXT.jiyaanThought}
+                </p>
+              </motion.div>
+              {/* Thought cloud trailing dots curving gently toward Jiyaan */}
+              <span
+                aria-hidden="true"
+                className="mt-0.5 ml-[22%] block h-2 w-2 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_5px_rgba(0,0,0,0.4)]"
+              />
+              <span
+                aria-hidden="true"
+                className="mt-0.5 ml-[12%] block h-1.5 w-1.5 rounded-full border border-[#C8963A]/85 bg-[#FAF0D4] shadow-[0_2px_4px_rgba(0,0,0,0.4)]"
+              />
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Soft warm royal maroon velvet bottom gradient melting carpet edge cleanly into #280811 */}
       <div
         aria-hidden="true"
