@@ -130,7 +130,7 @@ export default function GeetGunjanScene() {
 
         {/* LARGE FOREGROUND HOSTS: Urvashi & Jiyaan at realistic foreground scale filling the center aisle */}
         <motion.div
-          className="pointer-events-none absolute bottom-[1%] left-1/2 z-30 h-[51.5%] origin-bottom -translate-x-1/2"
+          className="pointer-events-none absolute bottom-[1%] left-1/2 z-30 h-[54%] origin-bottom -translate-x-1/2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
