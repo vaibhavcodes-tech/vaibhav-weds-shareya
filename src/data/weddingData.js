@@ -27,11 +27,19 @@ export const WEDDING_TEXT = {
  * Update the `day` / `title` values anytime to match your final muhurat dates!
  */
 export const DECEMBER_2027_FUNCTIONS = [
-  { day: 10, title: 'Ganesh Sthapana', color: '#D97A1E', badgeBg: '#FDE6C4' },
-  { day: 11, title: 'Haldi & Mehendi', color: '#C28A0C', badgeBg: '#FBF0BF' },
-  { day: 12, title: 'Sangeet Night', color: '#7B1E3A', badgeBg: '#F5D6DF' },
-  { day: 13, title: 'Shubh Vivah', color: '#6E0F24', badgeBg: '#E6B8C4', isMain: true },
+  { day: 10, title: 'Geet Gunjan', color: '#D97A1E', badgeBg: '#FDE6C4' },
+  { day: 11, title: 'Mandap Muhurat', color: '#C28A0C', badgeBg: '#FBF0BF' },
+  { day: 12, title: 'Dandiya Raas', color: '#7B1E3A', badgeBg: '#F5D6DF' },
+  { day: 13, title: 'Lagan (Shubh Vivah)', color: '#6E0F24', badgeBg: '#E6B8C4', isMain: true },
 ];
+
+export const GEET_GUNJAN_DATA = {
+  heading: 'Geet Gunjan',
+  hindiTitle: 'गीत गुंजन',
+  dateTime: '10 December 2027 • 7:00 PM',
+  venue: 'Rathod Niwas • Rajwadi Courtyard',
+  welcomeLine: 'An evening of songs, dholak & joy — Urvashi, Jiyaan & little Bhatriji warmly welcome you!',
+};
 
 /**
  * Distinct, age-appropriate animated cartoon family characters.

@@ -8,6 +8,7 @@ import { WEDDING_TEXT } from '../data/weddingData';
 import TempleBell from './TempleBell';
 import VarmalaScene from './VarmalaScene';
 import CalendarScrollScene from './CalendarScrollScene';
+import GeetGunjanScene from './GeetGunjanScene';
 
 /** Exact measured coordinates of all 8 real clay diyas encircling the rangoli */
 const RANGOLI_DIYAS = [
@@ -702,6 +703,21 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
 
         {/* SLIDE 4: SEAMLESSLY MERGED OLD-STYLE SCROLL CALENDAR (DECEMBER 2027) WITH PLAYING KIDS */}
         {isMandir && <CalendarScrollScene />}
+
+        {/* Solid feathered velvet mist bridge directly over the Slide 4 → Slide 5 join (ZERO seam/line!) */}
+        {isMandir && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none relative z-30 -my-3 h-6 w-full"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(40,8,17,0) 0%, #280811 32%, #280811 68%, rgba(40,8,17,0) 100%)',
+            }}
+          />
+        )}
+
+        {/* SLIDE 5: GEET GUNJAN (MUSICAL EVENING) */}
+        {isMandir && <GeetGunjanScene />}
       </div>
     </section>
   );
