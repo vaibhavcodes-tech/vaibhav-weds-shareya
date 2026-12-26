@@ -192,18 +192,53 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
         className="pointer-events-none fixed inset-5 hidden rounded-[24px] border border-[#E4BE6D]/15 lg:block"
       />
 
-      {/* Shared 9:16 Cinema Column — untouched on mobile (<640px); beautifully scaled for iPad/tablet & desktop */}
+      {/* Shared Cinema Column — edge-to-edge FULL SCREEN with zero box on mobile & tablet (<1024px); framed showcase on desktop (lg+) */}
       <div
-        className={`relative w-full max-w-[540px] bg-[#280811] sm:my-4 sm:rounded-[28px] sm:border sm:border-[#E4BE6D]/40 sm:shadow-[0_32px_96px_rgba(0,0,0,0.88)] md:my-6 md:max-w-[580px] md:rounded-[32px] lg:max-w-[600px] ${
-          isMandir ? 'overflow-hidden' : 'flex-1 overflow-hidden sm:flex-none'
+        className={`relative w-full bg-[#280811] lg:my-6 lg:max-w-[600px] lg:rounded-[32px] lg:border lg:border-[#E4BE6D]/40 lg:shadow-[0_32px_96px_rgba(0,0,0,0.88)] ${
+          isMandir ? 'overflow-hidden' : 'min-h-[100dvh] h-[100dvh] overflow-hidden lg:h-auto lg:min-h-0'
         }`}
-        style={isMandir ? undefined : { aspectRatio: '9 / 16', maxHeight: 'min(100dvh, 960px)' }}
+        style={isMandir ? undefined : { maxHeight: '100dvh' }}
       >
-        {/* SLIDE 1 + SLIDE 2 STAGE WRAPPER (9:16) */}
+        {/* SLIDE 1 + SLIDE 2 STAGE WRAPPER — full-screen 100dvh with seamless edge-bleed on tablet (no box, no distortion!) */}
         <div
-          className="relative z-20 w-full overflow-hidden"
-          style={isMandir ? { aspectRatio: '9 / 16' } : { height: '100%', width: '100%' }}
+          className={`relative z-20 flex w-full items-center justify-center overflow-hidden ${
+            isMandir
+              ? 'aspect-[9/16] sm:aspect-auto sm:h-[100dvh] lg:h-auto lg:aspect-[9/16]'
+              : 'h-[100dvh] lg:aspect-[9/16] lg:h-auto lg:max-h-[min(96dvh,960px)]'
+          }`}
         >
+          {/* Seamless full-bleed blurred edge backdrop visible ONLY on tablets (fills side width with zero box/line!) */}
+          <img
+            src={isMandir ? mandir3d : palaceCutout}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full scale-110 object-cover object-center opacity-55 blur-2xl sm:block lg:hidden"
+            draggable={false}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden bg-[#280811]/35 sm:block lg:hidden"
+          />
+          {/* Full-width top/bottom velvet blend on tablet so blurred side edges melt seamlessly */}
+          {isMandir && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-[24%] sm:block lg:hidden"
+              style={{
+                background:
+                  'linear-gradient(to top, #280811 0%, #280811 28%, rgba(40,8,17,0.75) 60%, transparent 100%)',
+              }}
+            />
+          )}
+
+          {/* Pixel-locked 9:16 inner stage so doors, diyas, lamps & cutouts stay 100% aligned with zero stretching */}
+          <div
+            className={`relative h-full w-full ${
+              isMandir
+                ? 'sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full'
+                : 'sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full'
+            }`}
+          >
         {/* ============================================================== */}
         {/* LAYER A: RAJWADI PALACE + DOORS (SMOOTH SINGLE CAMERA DOLLY-IN) */}
         {/* ============================================================== */}
@@ -666,6 +701,7 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
             )}
           </motion.div>
         </motion.div>
+          </div>
         </div>
 
         {/* Solid feathered velvet mist bridge directly over the Slide 2 → Slide 3 join (ZERO seam/line!) */}

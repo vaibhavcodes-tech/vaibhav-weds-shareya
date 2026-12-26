@@ -106,9 +106,31 @@ export default function CalendarScrollScene() {
   return (
     <div
       ref={sectionRef}
-      className="relative z-10 w-full overflow-hidden bg-[#280811]"
-      style={{ aspectRatio: '9 / 16' }}
+      className="relative z-10 flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-[#280811] sm:aspect-auto sm:h-[100dvh] lg:h-auto lg:aspect-[9/16]"
     >
+      {/* Seamless full-bleed blurred backdrop on tablets only (zero box, zero distortion!) */}
+      <img
+        src={calendarRoomBg}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full scale-110 object-cover object-center opacity-55 blur-2xl sm:block lg:hidden"
+        draggable={false}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden bg-[#280811]/30 sm:block lg:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-[22%] sm:block lg:hidden"
+        style={{ background: 'linear-gradient(to bottom, #280811 0%, #280811 32%, rgba(40,8,17,0.68) 68%, transparent 100%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-[16%] sm:block lg:hidden"
+        style={{ background: 'linear-gradient(to top, #280811 0%, rgba(40,8,17,0.72) 45%, transparent 100%)' }}
+      />
+      <div className="relative h-full w-full sm:w-auto sm:aspect-[9/16] lg:h-full lg:w-full">
       {/* 3D Rajwadi Drawing Room Backdrop */}
       <img
         src={calendarRoomBg}
@@ -450,6 +472,7 @@ export default function CalendarScrollScene() {
             'linear-gradient(to top, #280811 0%, rgba(40, 8, 17, 0.78) 25%, rgba(48, 10, 22, 0.28) 65%, transparent 100%)',
         }}
       />
+      </div>
     </div>
   );
 }
