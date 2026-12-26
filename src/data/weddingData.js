@@ -41,6 +41,14 @@ export const GEET_GUNJAN_DATA = {
   footerLine2: 'ઉર્વશી અને જિયાન આપનું હાર્દિક સ્વાગત કરે છે!',
 };
 
+export const MANDAP_MUHURAT_DATA = {
+  heading: 'મંડપ મુહૂર્ત',
+  dateTime: '૧૧ ડિસેમ્બર ૨૦૨૭ • સવારે ૯:૦૦ વાગ્યે',
+  venue: 'રાઠોડ નિવાસ • બહારનું આંગણું',
+  footerLine1: 'શુભ માંગલિક આ અવસરે',
+  footerLine2: 'અવનીશભાઈ, નીલાભાભી અને નાની ભત્રીજી આપનું હાર્દિક સ્વાગત કરે છે!',
+};
+
 /**
  * Distinct, age-appropriate animated cartoon family characters.
  * Zero image uploads required — every member has a unique outfit, hair, skin tone,

@@ -9,6 +9,7 @@ import TempleBell from './TempleBell';
 import VarmalaScene from './VarmalaScene';
 import CalendarScrollScene from './CalendarScrollScene';
 import GeetGunjanScene from './GeetGunjanScene';
+import MandapMuhuratScene from './MandapMuhuratScene';
 
 /** Exact measured coordinates of all 8 real clay diyas encircling the rangoli */
 const RANGOLI_DIYAS = [
@@ -718,6 +719,21 @@ export default function RoyalScene({ phase, mandirStage, onOpenDoor }) {
 
         {/* SLIDE 5: GEET GUNJAN (MUSICAL EVENING) */}
         {isMandir && <GeetGunjanScene />}
+
+        {/* Solid feathered velvet mist bridge directly over the Slide 5 → Slide 6 join (ZERO seam/line!) */}
+        {isMandir && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none relative z-30 -my-3 h-6 w-full"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(40,8,17,0) 0%, #280811 32%, #280811 68%, rgba(40,8,17,0) 100%)',
+            }}
+          />
+        )}
+
+        {/* SLIDE 6: MANDAP MUHURAT (MORNING COURTYARD CEREMONY) */}
+        {isMandir && <MandapMuhuratScene />}
       </div>
     </section>
   );
